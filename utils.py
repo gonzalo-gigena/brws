@@ -49,7 +49,6 @@ def find_table(content, table_name, playoffs=False):
 def find_all_tables(content, table_name, playoffs):
     data = {}
     for table_name, _ in TABLE_NAME_TO_ID.items():
-        print(table_name)
         df_table = find_table(content, table_name)
         data[table_name] = df_table
         if playoffs and table_name in TABLES_WITH_PLAYOFFS:
