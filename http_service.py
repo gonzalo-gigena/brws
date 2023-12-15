@@ -3,7 +3,7 @@ import re
 
 from utils import find_all_tables, find_table, remove_comments
 from team_constants import TABLE_NAME_TO_ID, TABLES_WITH_PLAYOFFS
-from data_types import TEAM_ABBREVIATIONS_TO_TEAM
+from data_types import Team
 
 from errors import InvalidTeamAbbrebiation, InvalidTableName, InvalidTableWithPlayoffs
 
@@ -15,7 +15,7 @@ class HTTPService:
 
     def team_table(self, table_name, team, season_end_year, playoffs):
 
-        if team not in TEAM_ABBREVIATIONS_TO_TEAM.keys():
+        if team not in Team:
             raise InvalidTeamAbbrebiation(team)
 
         if table_name not in TABLE_NAME_TO_ID.keys():
@@ -40,7 +40,7 @@ class HTTPService:
     
     def team_data(self, team, season_end_year, playoffs):
         
-        if team not in TEAM_ABBREVIATIONS_TO_TEAM.keys():
+        if team not in Team:
             raise InvalidTeamAbbrebiation(team)
 
         url = '{BASE_URL}/teams/{team}/{season_end_year}.html'.format(
@@ -48,7 +48,7 @@ class HTTPService:
             team=team,
             season_end_year=season_end_year,
         )
-
+        print(url)
         response = requests.get(url=url, allow_redirects=False)
         response.raise_for_status()
         content = remove_comments(response.content)
