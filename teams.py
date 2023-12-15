@@ -3,6 +3,7 @@ import requests
 from http_service import HTTPService
 from errors import InvalidSeason
 from team_constants import TABLE_NAME_TO_ID
+from data_types import Team
 
 
 def get_table(table_name, team , season_end_year, playoffs=False):
@@ -29,7 +30,7 @@ def get_all(team, season_end_year, playoffs=False):
 
     return data
 
-print(get_all('LAL',2023, playoffs=True))
+print(get_all(Team.LOS_ANGELES_LAKERS,2023, playoffs=True))
 
 
 #for table_name in TABLE_NAME_TO_ID.keys():
