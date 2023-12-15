@@ -1,11 +1,14 @@
 import requests
-import re
 
-from utils import find_all_tables, find_table, remove_comments
+from utils.common_utils import remove_comments
+from utils.team_utils import find_all_tables, find_table as t_find_table
+from utils.game_utils import  find_table as g_find_table
+
+
 from team_constants import TABLE_NAME_TO_ID, TABLES_WITH_PLAYOFFS
-from data_types import Team
+from data_types import Team, Months
 
-from errors import InvalidTeamAbbrebiation, InvalidTableName, InvalidTableWithPlayoffs
+from errors import InvalidTeamAbbrebiation, InvalidTableName, InvalidTableWithPlayoffs, InvalidMonth
 
 class HTTPService:
     BASE_URL = 'https://www.basketball-reference.com'
@@ -34,7 +37,7 @@ class HTTPService:
         response.raise_for_status()
         content = remove_comments(response.content)
 
-        df_table = find_table(content, table_name, playoffs)        
+        df_table = t_find_table(content, table_name, playoffs)        
 
         return df_table
     
@@ -48,7 +51,7 @@ class HTTPService:
             team=team,
             season_end_year=season_end_year,
         )
-        print(url)
+
         response = requests.get(url=url, allow_redirects=False)
         response.raise_for_status()
         content = remove_comments(response.content)
@@ -57,3 +60,22 @@ class HTTPService:
 
         return data
     
+    def schedule(self, season_end_year, month):
+        
+        if month not in Months:
+            raise InvalidMonth(month)
+
+        url = '{BASE_URL}/leagues/NBA_{season_end_year}_games-{month}.html'.format(
+            BASE_URL=HTTPService.BASE_URL,
+            season_end_year=season_end_year,
+            month=month,
+        )
+
+        response = requests.get(url=url, allow_redirects=False)
+        response.raise_for_status()
+        content = remove_comments(response.content)
+
+        df_table = g_find_table(content)
+
+        return df_table
+

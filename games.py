@@ -1,13 +1,14 @@
 import requests
 
+from data_types import Months
+
 from http_service import HTTPService
 from errors import InvalidSeason
-from team_constants import TABLE_NAME_TO_ID
 
-def by_season(season_end_year, month=None):
+def schedule(season_end_year, month):
     try:
         http_service = HTTPService()
-        data = http_service.team_table(table_name=table_name, team=team, season_end_year=season_end_year, playoffs=playoffs)
+        data = http_service.schedule(season_end_year=season_end_year, month=month)
     except requests.exceptions.HTTPError as http_error:
         if http_error.response.status_code == requests.codes.not_found:
             raise InvalidSeason(season_end_year=season_end_year)
@@ -15,3 +16,5 @@ def by_season(season_end_year, month=None):
             raise http_error
 
     return data
+
+print(schedule(2024, Months.OCTOBER))
