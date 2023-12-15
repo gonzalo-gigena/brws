@@ -28,5 +28,4 @@ def remove_elements(table, type, class_):
 
 def set_rank_as_index(df):
     if 'Rk' in df.columns:
-        print(df.columns)
         df.set_index('Rk', inplace=True)
