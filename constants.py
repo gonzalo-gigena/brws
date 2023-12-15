@@ -1,4 +1,4 @@
-TABLE_NAME_TO_ID = {
+TEAM_TABLE_NAME_TO_ID = {
     'roster':'roster',
     #'injury_report':'injuries',
     'team_and_opponent_stats': 'team_and_opponent',
@@ -13,7 +13,7 @@ TABLE_NAME_TO_ID = {
     'salaries': 'salaries2'
 }
 
-TABLES_WITH_PLAYOFFS = [
+TEAM_TABLES_WITH_PLAYOFFS = [
     'per_game',
     'totals',
     'per_36_minute',
@@ -23,3 +23,7 @@ TABLES_WITH_PLAYOFFS = [
     'play_by_play'
 ]
 
+LEAGUES_TABLE_NAME_TO_ID = {
+    'schedule': 'schedule',
+    'index': 'stats'   
+}

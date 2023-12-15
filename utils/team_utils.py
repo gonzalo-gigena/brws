@@ -1,11 +1,11 @@
 from bs4 import BeautifulSoup
 from utils.common_utils import remove_elements, convert_to_df
 
-from team_constants import TABLE_NAME_TO_ID, TABLES_WITH_PLAYOFFS
+from constants import TEAM_TABLES_WITH_PLAYOFFS, TEAM_TABLE_NAME_TO_ID
 
 
 def find_table(content, table_name, playoffs=False):
-    table_id = 'playoffs_' + TABLE_NAME_TO_ID[table_name] if playoffs else TABLE_NAME_TO_ID[table_name]
+    table_id = 'playoffs_' + TEAM_TABLE_NAME_TO_ID[table_name] if playoffs else TEAM_TABLE_NAME_TO_ID[table_name]
     
     soup = BeautifulSoup(content, 'html.parser')
     table = soup.find('table', id=table_id)
@@ -18,10 +18,10 @@ def find_table(content, table_name, playoffs=False):
 
 def find_all_tables(content, table_name, playoffs):
     data = {}
-    for table_name, _ in TABLE_NAME_TO_ID.items():
+    for table_name, _ in TEAM_TABLE_NAME_TO_ID.items():
         df_table = find_table(content, table_name)
         data[table_name] = df_table
-        if playoffs and table_name in TABLES_WITH_PLAYOFFS:
+        if playoffs and table_name in TEAM_TABLES_WITH_PLAYOFFS:
             try:
                 df_table = find_table(content, table_name, playoffs)
                 data['playoffs_'+table_name] = df_table

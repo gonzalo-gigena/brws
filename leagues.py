@@ -17,4 +17,14 @@ def schedule(season_end_year, month):
 
     return data
 
+def index():
+    try:
+        http_service = HTTPService()
+        data = http_service.index()
+    except requests.exceptions.HTTPError as http_error:
+        raise http_error
+
+    return data
+
 print(schedule(2024, Months.OCTOBER))
+print(index())
