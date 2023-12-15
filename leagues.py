@@ -1,6 +1,6 @@
 import requests
 
-from data_types import Months
+from data_types import Months,PlayerStatsTables
 
 from http_service import HTTPService
 from errors import InvalidSeason
@@ -26,5 +26,15 @@ def index():
 
     return data
 
+def player_stats(table_id, season_end_year):
+    try:
+        http_service = HTTPService()
+        data = http_service.player_stats(table_id=table_id, season_end_year=season_end_year)
+    except requests.exceptions.HTTPError as http_error:
+        raise http_error
+
+    return data
+
 print(schedule(2024, Months.OCTOBER))
 print(index())
+print(player_stats(PlayerStatsTables.TOTALS, 2024))

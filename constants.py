@@ -23,7 +23,13 @@ TEAM_TABLES_WITH_PLAYOFFS = [
     'play_by_play'
 ]
 
-LEAGUES_TABLE_NAME_TO_ID = {
-    'schedule': 'schedule',
-    'index': 'stats'   
+PLAYER_STATS_TABLE_ID_TO_URL = {
+    'totals_stats': 'totals',
+    'per_game_stats': 'per_game',
+    'per_minute_stats': 'per_minute',
+    'per_poss_stats': 'per_poss',
+    'advanced_stats': 'advanced',
+    'pbp_stats': 'play-by-play',
+    'shooting_stats': 'shooting',
+    'adj-shooting': 'adj_shooting',
 }

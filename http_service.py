@@ -5,8 +5,8 @@ from utils.team_utils import find_all_tables, find_table as t_find_table
 from utils.leagues_utils import  find_table as l_find_table
 
 
-from constants import TEAM_TABLES_WITH_PLAYOFFS, TEAM_TABLE_NAME_TO_ID, LEAGUES_TABLE_NAME_TO_ID
-from data_types import Team, Months
+from constants import TEAM_TABLES_WITH_PLAYOFFS, TEAM_TABLE_NAME_TO_ID, PLAYER_STATS_TABLE_ID_TO_URL
+from data_types import Team, Months, LeaguesTables, PlayerStatsTables
 
 from errors import InvalidTeamAbbrebiation, InvalidTableName, InvalidTableWithPlayoffs, InvalidMonth
 
@@ -77,7 +77,7 @@ class HTTPService:
 
         # removes extra lines inside table
         remove = lambda table: remove_elements(table, 'tr', 'thead') 
-        table_id = LEAGUES_TABLE_NAME_TO_ID['schedule']
+        table_id = LeaguesTables.SCHEDULE
 
         df_table = l_find_table(content, table_id, remove)
 
@@ -93,9 +93,36 @@ class HTTPService:
         response.raise_for_status()
         content = remove_comments(response.content)
 
-        table_id = LEAGUES_TABLE_NAME_TO_ID['index']
+        table_id = LeaguesTables.INDEX
         remove = lambda table: remove_elements(table, 'tr', 'over_header') 
 
         df_table = l_find_table(content,table_id,remove)
 
         return df_table
+
+    def player_stats(self, table_id, season_end_year):
+        if table_id not in PlayerStatsTables or str(table_id) not in PLAYER_STATS_TABLE_ID_TO_URL.keys():
+            raise InvalidTableName(table_id)
+        
+        table_url = PLAYER_STATS_TABLE_ID_TO_URL[str(table_id)]
+        
+        url = '{BASE_URL}/leagues/NBA_{season_end_year}_{table_url}.html'.format(
+            BASE_URL=HTTPService.BASE_URL,
+            season_end_year=season_end_year,
+            table_url=table_url,
+        )
+
+        response = requests.get(url=url, allow_redirects=False)
+        response.raise_for_status()
+    
+        content = remove_comments(response.content)
+        
+        def remove (table):
+            classes = ['over_header', 'thead', 'blank_table partial_table', 'blank_table partial_table', 'over_header thead']
+            for class_ in classes:
+                remove_elements(table, 'tr', class_) 
+
+        df_table = l_find_table(content,table_id,remove)
+
+        return df_table
+    
