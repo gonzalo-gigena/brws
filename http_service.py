@@ -6,7 +6,7 @@ from utils.leagues_utils import  find_table as l_find_table
 
 
 from constants import TEAM_TABLES_WITH_PLAYOFFS, TEAM_TABLE_NAME_TO_ID, PLAYER_STATS_TABLE_ID_TO_URL
-from data_types import Team, Months, LeaguesTables, PlayerStatsTables
+from data_types import Team, Months, LeaguesTables, PlayerStatsTables, StandingsTables
 
 from errors import InvalidTeamAbbrebiation, InvalidTableName, InvalidTableWithPlayoffs, InvalidMonth
 
@@ -75,11 +75,8 @@ class HTTPService:
         response.raise_for_status()
         content = remove_comments(response.content)
 
-        # removes extra lines inside table
-        remove = lambda table: remove_elements(table, 'tr', 'thead') 
         table_id = LeaguesTables.SCHEDULE
-
-        df_table = l_find_table(content, table_id, remove)
+        df_table = l_find_table(content, table_id)
 
         return df_table
 
@@ -94,9 +91,7 @@ class HTTPService:
         content = remove_comments(response.content)
 
         table_id = LeaguesTables.INDEX
-        remove = lambda table: remove_elements(table, 'tr', 'over_header') 
-
-        df_table = l_find_table(content,table_id,remove)
+        df_table = l_find_table(content,table_id)
 
         return df_table
 
@@ -114,15 +109,9 @@ class HTTPService:
 
         response = requests.get(url=url, allow_redirects=False)
         response.raise_for_status()
-    
         content = remove_comments(response.content)
-        
-        def remove (table):
-            classes = ['over_header', 'thead', 'blank_table partial_table', 'blank_table partial_table', 'over_header thead']
-            for class_ in classes:
-                remove_elements(table, 'tr', class_) 
 
-        df_table = l_find_table(content,table_id,remove)
+        df_table = l_find_table(content,table_id)
 
         return df_table
     
@@ -135,14 +124,26 @@ class HTTPService:
 
         response = requests.get(url=url, allow_redirects=False)
         response.raise_for_status()
-    
         content = remove_comments(response.content)
 
-        remove = lambda table: remove_elements(table, 'tr', 'over_header') 
-
         table_id = LeaguesTables.COACHES
-
-        df_table = l_find_table(content,table_id,remove)
+        df_table = l_find_table(content,table_id)
 
         return df_table
     
+    def standings(self, table_id, season_end_year):
+        if table_id not in StandingsTables:
+            raise InvalidTableName(table_id)
+         
+        url = '{BASE_URL}/leagues/NBA_{season_end_year}_standings.html'.format(
+            BASE_URL=HTTPService.BASE_URL,
+            season_end_year=season_end_year,
+        )
+
+        response = requests.get(url=url, allow_redirects=False)
+        response.raise_for_status()
+        content = remove_comments(response.content)
+
+        df_table = l_find_table(content,table_id)
+
+        return df_table

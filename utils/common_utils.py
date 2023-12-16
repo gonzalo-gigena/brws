@@ -21,7 +21,11 @@ def convert_to_df(table):
 
     return df
 
-def remove_elements(table, type, class_):
+def remove_elements(table, type, classes_):
+    for class_ in classes_:
+        remove_element(table, type, class_)
+
+def remove_element(table, type, class_):
     elements = table.find_all(type,class_=class_)
     for elem in elements:
         elem.decompose()

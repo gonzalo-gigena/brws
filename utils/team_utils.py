@@ -1,5 +1,5 @@
 from bs4 import BeautifulSoup
-from utils.common_utils import remove_elements, convert_to_df
+from utils.common_utils import remove_element, convert_to_df
 
 from constants import TEAM_TABLES_WITH_PLAYOFFS, TEAM_TABLE_NAME_TO_ID
 
@@ -11,7 +11,7 @@ def find_table(content, table_name, playoffs=False):
     table = soup.find('table', id=table_id)
     
     #Some tables have multiple headers 
-    remove_elements(table, 'tr', 'over_header')
+    remove_element(table, 'tr', 'over_header')
     df = convert_to_df(table)
 
     return df
