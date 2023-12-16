@@ -54,31 +54,6 @@ class Team(CustomEnum):
     VANCOUVER_GRIZZLIES = 'VAN'
     WASHINGTON_BULLETS = 'WSB'
 
-class Conference(Enum):
-    EASTERN = "EASTERN"
-    WESTERN = "WESTERN"
-
-
-class Division(Enum):
-    ATLANTIC = "ATLANTIC"
-    CENTRAL = "CENTRAL"
-    MIDWEST = "MIDWEST"
-    NORTHWEST = "NORTHWEST"
-    PACIFIC = "PACIFIC"
-    SOUTHEAST = "SOUTHEAST"
-    SOUTHWEST = "SOUTHWEST"
-
-
-DIVISIONS_TO_CONFERENCES = {
-    Division.ATLANTIC: Conference.EASTERN,
-    Division.CENTRAL: Conference.EASTERN,
-    Division.SOUTHEAST: Conference.EASTERN,
-    Division.MIDWEST: Conference.WESTERN,
-    Division.PACIFIC: Conference.WESTERN,
-    Division.SOUTHWEST: Conference.WESTERN,
-    Division.NORTHWEST : Conference.WESTERN
-}
-
 
 class Months(CustomEnum):
     OCTOBER = 'october'
@@ -90,3 +65,26 @@ class Months(CustomEnum):
     APRIL = 'april'
     MAY = 'may'
     JUNE = 'june'
+
+#Table name to id
+
+class LeaguesTables(CustomEnum):
+    SCHEDULE = 'schedule'
+    INDEX = 'stats'
+    COACHES = 'NBA_coaches'
+
+class StandingsTables(CustomEnum):
+    EASTERN_CONFERENCE = 'confs_standings_E'
+    WESTERN_CONFERENCE = 'confs_standings_W'
+    EXPANDED_STANDINGS = 'expanded_standings'
+    TEAM_VS_TEAM = 'team_vs_team'
+
+class PlayerStatsTables(CustomEnum):
+    TOTALS = 'totals_stats'
+    PER_GAME = 'per_game_stats'
+    PER_36_MIN = 'per_minute_stats'
+    PER_100_POSS = 'per_poss_stats'
+    ADVANCED = 'advanced_stats'
+    PLAY_BY_PLAY = 'pbp_stats'
+    SHOOTING = 'shooting_stats'
+    ADJUSTED_SHOOTING = 'adj-shooting'

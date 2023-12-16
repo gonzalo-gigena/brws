@@ -2,7 +2,7 @@ import requests
 
 from http_service import HTTPService
 from errors import InvalidSeason
-from team_constants import TABLE_NAME_TO_ID
+from constants import TEAM_TABLE_NAME_TO_ID
 from data_types import Team
 
 
