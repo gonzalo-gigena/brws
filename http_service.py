@@ -101,10 +101,10 @@ class HTTPService:
         return df_table
 
     def player_stats(self, table_id, season_end_year):
-        if table_id not in PlayerStatsTables or str(table_id) not in PLAYER_STATS_TABLE_ID_TO_URL.keys():
+        if table_id not in PlayerStatsTables or table_id not in PLAYER_STATS_TABLE_ID_TO_URL.keys():
             raise InvalidTableName(table_id)
         
-        table_url = PLAYER_STATS_TABLE_ID_TO_URL[str(table_id)]
+        table_url = PLAYER_STATS_TABLE_ID_TO_URL[table_id]
         
         url = '{BASE_URL}/leagues/NBA_{season_end_year}_{table_url}.html'.format(
             BASE_URL=HTTPService.BASE_URL,
@@ -121,6 +121,26 @@ class HTTPService:
             classes = ['over_header', 'thead', 'blank_table partial_table', 'blank_table partial_table', 'over_header thead']
             for class_ in classes:
                 remove_elements(table, 'tr', class_) 
+
+        df_table = l_find_table(content,table_id,remove)
+
+        return df_table
+    
+    def coaches(self, season_end_year):
+        
+        url = '{BASE_URL}/leagues/NBA_{season_end_year}_coaches.html'.format(
+            BASE_URL=HTTPService.BASE_URL,
+            season_end_year=season_end_year,
+        )
+
+        response = requests.get(url=url, allow_redirects=False)
+        response.raise_for_status()
+    
+        content = remove_comments(response.content)
+
+        remove = lambda table: remove_elements(table, 'tr', 'over_header') 
+
+        table_id = LeaguesTables.COACHES
 
         df_table = l_find_table(content,table_id,remove)
 

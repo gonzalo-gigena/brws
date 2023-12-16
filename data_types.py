@@ -105,3 +105,4 @@ class PlayerStatsTables(CustomEnum):
 class LeaguesTables(CustomEnum):
     SCHEDULE = 'schedule'
     INDEX = 'stats'
+    COACHES = 'NBA_coaches'

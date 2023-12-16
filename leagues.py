@@ -35,6 +35,17 @@ def player_stats(table_id, season_end_year):
 
     return data
 
-print(schedule(2024, Months.OCTOBER))
-print(index())
-print(player_stats(PlayerStatsTables.TOTALS, 2024))
+def coaches(season_end_year):
+    try:
+        http_service = HTTPService()
+        data = http_service.coaches(season_end_year=season_end_year)
+    except requests.exceptions.HTTPError as http_error:
+        raise http_error
+
+    return data
+
+
+#print(schedule(2024, Months.OCTOBER))
+#print(index())
+#print(player_stats(PlayerStatsTables.PER_GAME, 2024))
+print(coaches(2024))

@@ -1,3 +1,5 @@
+from data_types import PlayerStatsTables
+
 TEAM_TABLE_NAME_TO_ID = {
     'roster':'roster',
     #'injury_report':'injuries',
@@ -23,13 +25,12 @@ TEAM_TABLES_WITH_PLAYOFFS = [
     'play_by_play'
 ]
 
-PLAYER_STATS_TABLE_ID_TO_URL = {
-    'totals_stats': 'totals',
-    'per_game_stats': 'per_game',
-    'per_minute_stats': 'per_minute',
-    'per_poss_stats': 'per_poss',
-    'advanced_stats': 'advanced',
-    'pbp_stats': 'play-by-play',
-    'shooting_stats': 'shooting',
-    'adj-shooting': 'adj_shooting',
-}
+PLAYER_STATS_TABLE_ID_TO_URL = {}
+PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.TOTALS] = 'totals' 
+PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.PER_GAME] = 'per_game' 
+PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.PER_36_MIN] = 'per_minute' 
+PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.PER_100_POSS] = 'per_poss' 
+PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.ADVANCED] = 'advanced' 
+PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.PLAY_BY_PLAY] = 'play-by-play' 
+PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.SHOOTING] = 'shooting' 
+PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.ADJUSTED_SHOOTING] = 'adj_shooting'
