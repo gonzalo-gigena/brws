@@ -67,6 +67,27 @@ class Months(CustomEnum):
     JUNE = 'june'
 
 #Table name to id
+class TeamTables(CustomEnum):
+    ROSTER = 'roster'
+    #INJURY = 'injuries'
+    TEAM_AND_OPPONENT_STATS = 'team_and_opponent'
+    TEAM_MISC = 'team_misc'
+    PER_GAME = 'per_game'
+    TOTALS = 'totals'
+    PER_36_MINUTE = 'per_minute'
+    PER_100_POSS = 'per_poss'
+    ADVANCED = 'advanced'
+    ADJUSTED_SHOOTING ='adj_shooting'
+    SHOOTING = 'shooting'
+    PLAY_BY_PLAY = 'pbp'
+    SALARIES = 'salaries2'
+    PER_GAME_PLAYOFFS = 'playoffs_per_game'
+    TOTALS_PLAYOFFS = 'playoffs_totals'
+    PER_36_MINUTE_PLAYOFFS = 'playoffs_per_minute'
+    PER_100_POSS_PLAYOFFS = 'playoffs_per_poss'
+    ADVANCED_PLAYOFFS = 'playoffs_advanced'
+    SHOOTING_PLAYOFFS = 'playoffs_shooting'
+    PLAY_BY_PLAY_PLAYOFFS = 'playoffs_pbp'
 
 class LeaguesTables(CustomEnum):
     SCHEDULE = 'schedule'

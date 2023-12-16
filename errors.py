@@ -23,11 +23,6 @@ class InvalidTableName(Exception):
         message = "Table name {table_name} is invalid".format(table_name=table_name)
         super().__init__(message)
 
-class InvalidTableWithPlayoffs(Exception):
-    def __init__(self, table_name):
-        message = "Table name {table_name} has no playoffs".format(table_name=table_name)
-        super().__init__(message)
-
 class InvalidPlayerAndSeason(Exception):
     def __init__(self, player_identifier, season_end_year):
         message = "Player with identifier \"{player_identifier}\" in season ending in {season_end_year} is invalid" \

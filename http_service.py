@@ -1,14 +1,13 @@
 import requests
 
-from utils.common_utils import remove_comments, remove_elements
-from utils.team_utils import find_all_tables, find_table as t_find_table
-from utils.leagues_utils import  find_table as l_find_table
+from utils.common_utils import remove_comments, find_table
+from utils.team_utils import find_all_tables
 
 
-from constants import TEAM_TABLES_WITH_PLAYOFFS, TEAM_TABLE_NAME_TO_ID, PLAYER_STATS_TABLE_ID_TO_URL
-from data_types import Team, Months, LeaguesTables, PlayerStatsTables, StandingsTables
+from constants import PLAYER_STATS_TABLE_ID_TO_URL
+from data_types import Team, Months, LeaguesTables, PlayerStatsTables, StandingsTables, TeamTables
 
-from errors import InvalidTeamAbbrebiation, InvalidTableName, InvalidTableWithPlayoffs, InvalidMonth
+from errors import InvalidTeamAbbrebiation, InvalidTableName, InvalidMonth
 
 class HTTPService:
     BASE_URL = 'https://www.basketball-reference.com'
@@ -16,16 +15,13 @@ class HTTPService:
     def __init__(self):
         pass
 
-    def team_table(self, table_name, team, season_end_year, playoffs):
+    def team_table(self, table_id, team, season_end_year):
 
         if team not in Team:
             raise InvalidTeamAbbrebiation(team)
 
-        if table_name not in TEAM_TABLE_NAME_TO_ID.keys():
-            raise InvalidTableName(table_name)
-        
-        if playoffs and table_name not in TEAM_TABLES_WITH_PLAYOFFS:
-            raise InvalidTableWithPlayoffs(table_name)
+        if table_id not in TeamTables:
+            raise InvalidTableName(table_id)
 
         url = '{BASE_URL}/teams/{team}/{season_end_year}.html'.format(
             BASE_URL=HTTPService.BASE_URL,
@@ -37,7 +33,7 @@ class HTTPService:
         response.raise_for_status()
         content = remove_comments(response.content)
 
-        df_table = t_find_table(content, table_name, playoffs)        
+        df_table = find_table(content, table_id)        
 
         return df_table
     
@@ -56,7 +52,7 @@ class HTTPService:
         response.raise_for_status()
         content = remove_comments(response.content)
 
-        data = find_all_tables(content, team, playoffs)
+        data = find_all_tables(content)
 
         return data
     
@@ -76,7 +72,7 @@ class HTTPService:
         content = remove_comments(response.content)
 
         table_id = LeaguesTables.SCHEDULE
-        df_table = l_find_table(content, table_id)
+        df_table = find_table(content, table_id)
 
         return df_table
 
@@ -91,7 +87,7 @@ class HTTPService:
         content = remove_comments(response.content)
 
         table_id = LeaguesTables.INDEX
-        df_table = l_find_table(content,table_id)
+        df_table = find_table(content,table_id)
 
         return df_table
 
@@ -111,7 +107,7 @@ class HTTPService:
         response.raise_for_status()
         content = remove_comments(response.content)
 
-        df_table = l_find_table(content,table_id)
+        df_table = find_table(content,table_id)
 
         return df_table
     
@@ -127,7 +123,7 @@ class HTTPService:
         content = remove_comments(response.content)
 
         table_id = LeaguesTables.COACHES
-        df_table = l_find_table(content,table_id)
+        df_table = find_table(content,table_id)
 
         return df_table
     
@@ -144,6 +140,6 @@ class HTTPService:
         response.raise_for_status()
         content = remove_comments(response.content)
 
-        df_table = l_find_table(content,table_id)
+        df_table = find_table(content,table_id)
 
         return df_table
