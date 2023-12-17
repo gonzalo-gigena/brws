@@ -1,4 +1,4 @@
-from data_types import PlayerStatsTables,LeaguesTables, StandingsTables, TeamTables
+from data_types import PlayerStatsTables,LeaguesTables, StandingsTables, TeamTables, GameTables
 
 
 TABLE_HEADERS = {}
@@ -16,7 +16,6 @@ TABLE_HEADERS[LeaguesTables.SCHEDULE] = ['thead']
 TABLE_HEADERS[LeaguesTables.COACHES] =  ['thead']
 
 TABLE_HEADERS[StandingsTables.EXPANDED_STANDINGS] = ['over_header']
-
 TABLE_HEADERS[PlayerStatsTables.TOTALS] = ['thead']
 TABLE_HEADERS[PlayerStatsTables.PER_GAME] = ['thead']
 TABLE_HEADERS[PlayerStatsTables.PER_36_MIN] =  ['thead']
@@ -26,6 +25,8 @@ TABLE_HEADERS[PlayerStatsTables.PLAY_BY_PLAY] = ['over_header', 'thead']
 TABLE_HEADERS[PlayerStatsTables.SHOOTING] = ['over_header', 'thead']
 TABLE_HEADERS[PlayerStatsTables.ADJUSTED_SHOOTING] = ['over_header', 'thead', 'over_header thead', 'blank_table partial_table']
 
+TABLE_HEADERS[GameTables.LINE_SCORE] = ['over_header']
+TABLE_HEADERS[GameTables.FOUR_FACTORS] = ['over_header']
 
 PLAYER_STATS_TABLE_ID_TO_URL = {}
 PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.TOTALS] = 'totals' 

@@ -109,3 +109,7 @@ class PlayerStatsTables(CustomEnum):
     PLAY_BY_PLAY = 'pbp_stats'
     SHOOTING = 'shooting_stats'
     ADJUSTED_SHOOTING = 'adj-shooting'
+
+class GameTables(CustomEnum):
+    LINE_SCORE = 'line_score'
+    FOUR_FACTORS = 'four_factors'

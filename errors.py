@@ -13,6 +13,11 @@ class InvalidSeason(Exception):
         message = "Season end year of {season_end_year} is invalid".format(season_end_year=season_end_year)
         super().__init__(message)
 
+class InvalidGameReference(Exception):
+    def __init__(self, game_reference):
+        message = "Game reference {game_reference} is invalid".format(game_reference=game_reference)
+        super().__init__(message)
+
 class InvalidTeamAbbrebiation(Exception):
     def __init__(self, team):
         message = "Team with abbreviation {team} is invalid".format(team=team)

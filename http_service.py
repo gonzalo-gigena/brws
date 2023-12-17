@@ -5,7 +5,7 @@ from utils.team_utils import find_all_tables
 
 
 from constants import PLAYER_STATS_TABLE_ID_TO_URL
-from data_types import Team, Months, LeaguesTables, PlayerStatsTables, StandingsTables, TeamTables
+from data_types import Team, Months, LeaguesTables, PlayerStatsTables, StandingsTables, TeamTables, GameTables
 
 from errors import InvalidTeamAbbrebiation, InvalidTableName, InvalidMonth
 
@@ -37,7 +37,7 @@ class HTTPService:
 
         return df_table
     
-    def team_data(self, team, season_end_year, playoffs):
+    def team_data(self, team, season_end_year):
         
         if team not in Team:
             raise InvalidTeamAbbrebiation(team)
@@ -136,6 +136,23 @@ class HTTPService:
             season_end_year=season_end_year,
         )
 
+        response = requests.get(url=url, allow_redirects=False)
+        response.raise_for_status()
+        content = remove_comments(response.content)
+
+        df_table = find_table(content,table_id)
+
+        return df_table
+    
+    def game(self, table_id, game_reference):
+        if table_id not in GameTables:
+            raise InvalidTableName(table_id)
+         
+        url = '{BASE_URL}/boxscores/{game_reference}.html'.format(
+            BASE_URL=HTTPService.BASE_URL,
+            game_reference=game_reference,
+        )
+        
         response = requests.get(url=url, allow_redirects=False)
         response.raise_for_status()
         content = remove_comments(response.content)
