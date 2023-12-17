@@ -3,7 +3,6 @@ import requests
 from utils.common_utils import remove_comments, find_table
 from utils.team_utils import find_all_tables
 
-
 from constants import PLAYER_STATS_TABLE_ID_TO_URL
 from data_types import Team, Months, LeaguesTables, PlayerStatsTables, StandingsTables, TeamTables
 
