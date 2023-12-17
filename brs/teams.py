@@ -5,10 +5,10 @@ from errors import InvalidSeason
 from data_types import Team, TeamTables
 
 
-def get_table(table_id, team , season_end_year, playoffs=False):
+def get_table(table_id, team , season_end_year):
     try:
         http_service = HTTPService()
-        data = http_service.team_table(table_id=table_id, team=team, season_end_year=season_end_year, playoffs=playoffs)
+        data = http_service.team_table(table_id=table_id, team=team, season_end_year=season_end_year)
     except requests.exceptions.HTTPError as http_error:
         if http_error.response.status_code == requests.codes.not_found:
             raise InvalidSeason(season_end_year=season_end_year)
@@ -17,10 +17,10 @@ def get_table(table_id, team , season_end_year, playoffs=False):
 
     return data
 
-def get_all(team, season_end_year, playoffs=False):
+def get_all(team, season_end_year):
     try:
         http_service = HTTPService()
-        data = http_service.team_data(team=team, season_end_year=season_end_year,playoffs=playoffs)
+        data = http_service.team_data(team=team, season_end_year=season_end_year)
     except requests.exceptions.HTTPError as http_error:
         if http_error.response.status_code == requests.codes.not_found:
             raise InvalidSeason(season_end_year=season_end_year)
