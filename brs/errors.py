@@ -1,13 +1,3 @@
-class InvalidDate(Exception):
-    def __init__(self, day, month, year):
-        message = "Date with year set to {year}, month set to {month}, and day set to {day} is invalid"\
-            .format(
-                year=year,
-                month=month,
-                day=day,
-            )
-        super().__init__(message)
-
 class InvalidSeason(Exception):
     def __init__(self, season_end_year):
         message = "Season end year of {season_end_year} is invalid".format(season_end_year=season_end_year)
@@ -26,6 +16,16 @@ class InvalidTeamAbbrebiation(Exception):
 class InvalidTableName(Exception):
     def __init__(self, table_name):
         message = "Table name {table_name} is invalid".format(table_name=table_name)
+        super().__init__(message)
+
+class InvalidPeriodType(Exception):
+    def __init__(self, period_type):
+        message = "Period type {period_type} is invalid".format(period_type=period_type)
+        super().__init__(message)
+
+class TableHasNoPeriodOrLocation(Exception):
+    def __init__(self, table_d):
+        message = "Table name {table_d} has no period type or location".format(table_d=table_d)
         super().__init__(message)
 
 class InvalidPlayerAndSeason(Exception):

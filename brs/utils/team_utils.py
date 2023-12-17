@@ -1,8 +1,6 @@
-from bs4 import BeautifulSoup
 from utils.common_utils import find_table
 
 from data_types import TeamTables
-
 
 def find_all_tables(content):
     data = {}

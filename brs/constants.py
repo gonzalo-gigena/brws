@@ -1,6 +1,5 @@
 from data_types import PlayerStatsTables,LeaguesTables, StandingsTables, TeamTables, GameTables
 
-
 TABLE_HEADERS = {}
 
 TABLE_HEADERS[TeamTables.TEAM_MISC] = ['over_header'] 
@@ -27,6 +26,11 @@ TABLE_HEADERS[PlayerStatsTables.ADJUSTED_SHOOTING] = ['over_header', 'thead', 'o
 
 TABLE_HEADERS[GameTables.LINE_SCORE] = ['over_header']
 TABLE_HEADERS[GameTables.FOUR_FACTORS] = ['over_header']
+
+TABLE_HEADERS[GameTables.LINE_SCORE] = ['over_header']
+TABLE_HEADERS[GameTables.FOUR_FACTORS] = ['over_header']
+TABLE_HEADERS[GameTables.BASIC] = ['over_header', 'thead']
+TABLE_HEADERS[GameTables.ADVANCED] = ['over_header', 'thead']
 
 PLAYER_STATS_TABLE_ID_TO_URL = {}
 PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.TOTALS] = 'totals' 

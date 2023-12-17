@@ -1,12 +1,13 @@
 import requests
+from utils.boxscores_utils import find_boxscores
 
 from utils.common_utils import remove_comments, find_table
 from utils.team_utils import find_all_tables
 
 from constants import PLAYER_STATS_TABLE_ID_TO_URL
-from data_types import Team, Months, LeaguesTables, PlayerStatsTables, StandingsTables, TeamTables, GameTables
+from data_types import Team, Months, LeaguesTables, PlayerStatsTables, StandingsTables, TeamTables, GameTables, PeriodType
 
-from errors import InvalidTeamAbbrebiation, InvalidTableName, InvalidMonth
+from errors import InvalidTeamAbbrebiation, InvalidTableName, InvalidMonth, InvalidPeriodType, TableHasNoPeriodOrLocation
 
 class HTTPService:
     BASE_URL = 'https://www.basketball-reference.com'
@@ -143,9 +144,16 @@ class HTTPService:
 
         return df_table
     
-    def game(self, table_id, game_reference):
+    def game(self,table_id, game_reference, period_type, location):
+
+        if table_id in [GameTables.FOUR_FACTORS, GameTables.LINE_SCORE] and (period_type or location):
+            raise TableHasNoPeriodOrLocation(table_id)
+
         if table_id not in GameTables:
             raise InvalidTableName(table_id)
+        
+        if period_type and period_type != PeriodType.GAME and table_id == GameTables.ADVANCED:
+            raise InvalidPeriodType(period_type)
          
         url = '{BASE_URL}/boxscores/{game_reference}.html'.format(
             BASE_URL=HTTPService.BASE_URL,
@@ -156,6 +164,9 @@ class HTTPService:
         response.raise_for_status()
         content = remove_comments(response.content)
 
-        df_table = find_table(content,table_id)
+        if table_id in [GameTables.ADVANCED, GameTables.BASIC]:
+            df_table = find_boxscores(content, table_id, location, period_type)
+        else:
+            df_table = find_table(content,table_id)
 
         return df_table
