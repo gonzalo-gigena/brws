@@ -56,9 +56,14 @@ def standings(table_id, season_end_year):
 
 #print(schedule(2024, Months.OCTOBER))
 #print(index())
-#print(player_stats(PlayerStatsTables.PER_GAME, 2024))
 #print(coaches(2024))
-for enum in StandingsTables:
+
+for enum in PlayerStatsTables:
     print(enum)
-    print(standings(enum, 2024))
+    print(player_stats(enum, 2024))
     print()
+
+#for enum in StandingsTables:
+#    print(enum)
+#    print(standings(enum, 2024))
+#    print()

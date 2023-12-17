@@ -17,7 +17,7 @@ def get_table(table_id, team , season_end_year):
 
     return data
 
-def get_all(team, season_end_year):
+def get(team, season_end_year):
     try:
         http_service = HTTPService()
         data = http_service.team_data(team=team, season_end_year=season_end_year)
@@ -29,9 +29,6 @@ def get_all(team, season_end_year):
 
     return data
 
-#print(get_all(Team.LOS_ANGELES_LAKERS, 2023))
-#for table_id in TeamTables:
-#    df = get_table(table_id,Team.LOS_ANGELES_LAKERS, 2023)
-#    print(df)
-
-#print(get_table(TeamTables.TEAM_MISC,Team.LOS_ANGELES_LAKERS, 2023))
+for table_id in TeamTables:
+    df = get_table(table_id,Team.LOS_ANGELES_LAKERS, 2023)
+    print(df)
