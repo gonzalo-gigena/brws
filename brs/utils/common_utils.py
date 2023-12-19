@@ -13,7 +13,7 @@ def remove_comments(content):
     
     return new_content
 
-def convert_to_df(table, columns): 
+def convert_to_df(table): 
     table_str = str(table)
     table_io = StringIO(table_str)
     

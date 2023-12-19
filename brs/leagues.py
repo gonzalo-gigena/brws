@@ -2,7 +2,7 @@ import requests
 
 from data_types import Months,PlayerStatsTables, StandingsTables
 
-from http_service import HTTPService
+from utils.http_service import HTTPService
 from errors import InvalidSeason
 
 def schedule(season_end_year, month):

@@ -1,10 +1,6 @@
 from data_types import PlayerStatsTables,LeaguesTables, StandingsTables, TeamTables, GameTables
 
 CONFIG = {}
-
-
-TABLE_HEADERS = {}
-
 # -------------- TEAM TABLES --------------
 CONFIG[TeamTables.ROSTER] = {
     "COLUMNS" : 'No.,Player,Pos,HT,Wt,Birth Date,Nationality,Exp,College',

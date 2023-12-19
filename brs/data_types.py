@@ -1,4 +1,4 @@
-from enum import Enum, EnumMeta
+from enum import Enum
 
 class CustomEnum(Enum):
     def __contains__(cls, item):
@@ -69,7 +69,7 @@ class Months(CustomEnum):
 #Table name to id
 class TeamTables(CustomEnum):
     ROSTER = 'roster'
-    #INJURY = 'injuries'
+    INJURY = 'injuries'
     TEAM_AND_OPPONENT_STATS = 'team_and_opponent'
     TEAM_MISC = 'team_misc'
     PER_GAME = 'per_game'
@@ -117,8 +117,8 @@ class GameTables(CustomEnum):
     ADVANCED = 'advanced'
 
 class Location(CustomEnum):
-    HOME = "HOME"
-    AWAY = "AWAY"
+    HOME = "home"
+    AWAY = "away"
 
 class PeriodType(CustomEnum):
     GAME = 'game'
@@ -128,3 +128,4 @@ class PeriodType(CustomEnum):
     Q3 = 'q3'
     Q4 = 'q4' 
     H2 = 'h2'
+    OT = 'ot{num}'
