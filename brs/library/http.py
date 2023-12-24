@@ -1,0 +1,60 @@
+from abc import abstractmethod
+from bs4 import BeautifulSoup
+import requests
+
+from brs.library.debug.debug import DEBUG
+from brs.library.to_dataframe import convert_to_df, remove_comments
+
+
+class Response:
+    def __init__(self, content, url):
+        self._content = content
+        self._url = url
+
+    def _convert_to_df(self, table):
+        df_table = convert_to_df(table)
+        return df_table
+
+    def _find_table(self, table_id):
+        soup = BeautifulSoup(self._content, 'html.parser')
+        table = soup.find('table', id=table_id)
+
+        df_table = self._convert_to_df(table)
+        return df_table
+
+    def _find_tables(self, table_id):
+        soup = BeautifulSoup(self._content, 'html.parser')
+        tables = soup.find_all('table', id=table_id)
+        return tables
+
+    @abstractmethod
+    def load_response(self):
+        pass
+
+
+class HTTP:
+    __base_url = 'https://www.basketball-reference.com/{endpoint}'
+    _data = None
+    _response = None
+    _endpoint = None
+    _headers = None
+    _timeout = None
+
+    def send_request(self):
+        url = self.__base_url.format(endpoint=self._endpoint)
+
+        debug = DEBUG(self._endpoint.lower(), {}, url)
+        content = debug.get_content()
+
+        if not content:
+            response = requests.get(
+                url=url,
+                headers=self._headers,
+                timeout=self._timeout,
+            )
+            url = response.url
+            response.raise_for_status()
+            content = remove_comments(response.content)
+            debug.save_content(content)
+
+        self._response = self._response(content=content, url=url)

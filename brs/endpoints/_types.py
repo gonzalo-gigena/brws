@@ -1,15 +1,17 @@
 from enum import Enum
 
+
 class CustomEnum(Enum):
     def __contains__(cls, item):
         try:
             cls(item)
         except ValueError:
             return False
-        return True   
-    
+        return True
+
     def __str__(self):
         return self.value
+
 
 class Team(CustomEnum):
     ATLANTA_HAWKS = 'ATL'
@@ -66,7 +68,8 @@ class Months(CustomEnum):
     MAY = 'may'
     JUNE = 'june'
 
-#Table name to id
+
+# Table name to id
 class TeamTables(CustomEnum):
     ROSTER = 'roster'
     INJURY = 'injuries'
@@ -77,7 +80,7 @@ class TeamTables(CustomEnum):
     PER_36_MINUTE = 'per_minute'
     PER_100_POSS = 'per_poss'
     ADVANCED = 'advanced'
-    ADJUSTED_SHOOTING ='adj_shooting'
+    ADJUSTED_SHOOTING = 'adj_shooting'
     SHOOTING = 'shooting'
     PLAY_BY_PLAY = 'pbp'
     SALARIES = 'salaries2'
@@ -89,16 +92,19 @@ class TeamTables(CustomEnum):
     SHOOTING_PLAYOFFS = 'playoffs_shooting'
     PLAY_BY_PLAY_PLAYOFFS = 'playoffs_pbp'
 
+
 class LeaguesTables(CustomEnum):
     SCHEDULE = 'schedule'
     INDEX = 'stats'
     COACHES = 'NBA_coaches'
+
 
 class StandingsTables(CustomEnum):
     EASTERN_CONFERENCE = 'confs_standings_E'
     WESTERN_CONFERENCE = 'confs_standings_W'
     EXPANDED_STANDINGS = 'expanded_standings'
     TEAM_VS_TEAM = 'team_vs_team'
+
 
 class PlayerStatsTables(CustomEnum):
     TOTALS = 'totals_stats'
@@ -110,15 +116,18 @@ class PlayerStatsTables(CustomEnum):
     SHOOTING = 'shooting_stats'
     ADJUSTED_SHOOTING = 'adj-shooting'
 
+
 class GameTables(CustomEnum):
     LINE_SCORE = 'line_score'
     FOUR_FACTORS = 'four_factors'
     BASIC = 'basic'
     ADVANCED = 'advanced'
 
+
 class Location(CustomEnum):
     HOME = "home"
     AWAY = "away"
+
 
 class PeriodType(CustomEnum):
     GAME = 'game'
@@ -126,6 +135,6 @@ class PeriodType(CustomEnum):
     Q2 = 'q2'
     H1 = 'h1'
     Q3 = 'q3'
-    Q4 = 'q4' 
+    Q4 = 'q4'
     H2 = 'h2'
     OT = 'ot{num}'
