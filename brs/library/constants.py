@@ -160,12 +160,13 @@ CONFIG[GameTables.ADVANCED] = {
     "HEADERS" : ['over_header', 'thead']
 }
 
-PLAYER_STATS_TABLE_ID_TO_URL = {}
-PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.TOTALS] = 'totals' 
-PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.PER_GAME] = 'per_game' 
-PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.PER_36_MIN] = 'per_minute' 
-PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.PER_100_POSS] = 'per_poss' 
-PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.ADVANCED] = 'advanced' 
-PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.PLAY_BY_PLAY] = 'play-by-play' 
-PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.SHOOTING] = 'shooting' 
-PLAYER_STATS_TABLE_ID_TO_URL [PlayerStatsTables.ADJUSTED_SHOOTING] = 'adj_shooting'
+PLAYER_STATS_TABLE_ID_TO_URL = {
+    PlayerStatsTables.TOTALS.value: 'totals',
+    PlayerStatsTables.PER_GAME.value: 'per_game',
+    PlayerStatsTables.PER_36_MIN.value: 'per_minute',
+    PlayerStatsTables.PER_100_POSS.value: 'per_poss',
+    PlayerStatsTables.ADVANCED.value: 'advanced',
+    PlayerStatsTables.PLAY_BY_PLAY.value: 'play-by-play',
+    PlayerStatsTables.SHOOTING.value: 'shooting',
+    PlayerStatsTables.ADJUSTED_SHOOTING.value: 'adj_shooting'
+}
