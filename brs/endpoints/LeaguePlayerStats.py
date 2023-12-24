@@ -7,7 +7,7 @@ from brs.library.http import HTTP
 class LeaguePlayerStats(HTTP):
     __table_id = None
 
-    def __init__(self, season_end_year, table_id, headers=None, timeout=10):
+    def __init__(self, season_end_year, table_id):
         if table_id not in PlayerStatsTables:
             raise InvalidTableName(table_id)
         self.__table_id = table_id
@@ -18,10 +18,6 @@ class LeaguePlayerStats(HTTP):
             table_url=table_url,
         )
 
-        if headers is not None:
-            self._headers = headers
-        self._timeout = timeout
-
         self.get_request()
 
     def get_request(self):
@@ -29,7 +25,7 @@ class LeaguePlayerStats(HTTP):
         self.__load_response()
 
     def __load_response(self):
-        self._data = self._response.load_response(self.__table_id)
+        self._data = self._response.load_table(self.__table_id)
 
     def get_table(self):
         return self._data

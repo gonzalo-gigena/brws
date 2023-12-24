@@ -1,46 +1,37 @@
 from brs.endpoints._types import Team, TeamTables
 from brs.library.errors import InvalidTeamAbbreviation, InvalidTableName
-from brs.library.http import HTTP, Response
-
-
-class TeamResponse(Response):
-    """
-    Not all tables are always available, for instance injuries table
-    """
-    def load_response(self):
-        data = {}
-        for table_id in TeamTables:
-            try:
-                df_table = self._find_table(table_id)
-                data[table_id.name] = df_table
-            except:
-                pass
-        return data
+from brs.library.http import HTTP
 
 
 class TeamStats(HTTP):
 
-    def __init__(self, team, season_end_year, headers=None, timeout=10):
+    def __init__(self, team, season_end_year, tables=None):
+        if tables is None:
+            tables = []
         if team not in Team:
             raise InvalidTeamAbbreviation(team)
-        self._response = TeamResponse
+        for table in tables:
+            if table not in TeamTables:
+                raise InvalidTableName(table)
         self._endpoint = 'teams/{team}/{season_end_year}.html'.format(
             team=team,
             season_end_year=season_end_year
         )
 
-        if headers is not None:
-            self._headers = headers
-        self._timeout = timeout
+        self.get_request(tables)
 
-        self.get_request()
-
-    def get_request(self):
+    def get_request(self, tables):
         self.send_request()
-        self.__load_response()
+        if not tables:
+            self.__load_response()
+        else:
+            self.__load_partial_response(tables)
 
     def __load_response(self):
-        self._data = self._response.load_response()
+        self._data = self._response.load_tables(TeamTables)
+
+    def __load_partial_response(self, tables):
+        self._data = self._response.load_tables(tables)
 
     def get_tables(self):
         return self._data.keys()

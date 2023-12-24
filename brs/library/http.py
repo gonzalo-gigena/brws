@@ -26,18 +26,26 @@ class Response:
         tables = soup.find_all('table', id=table_id)
         return tables
 
-    def load_response(self, table_id):
+    def load_table(self, table_id):
         df_table = self._find_table(table_id)
         return df_table
+
+    def load_tables(self, tables):
+        data = {}
+        for table_id in tables:
+            try:
+                df_table = self._find_table(table_id)
+                data[table_id.name] = df_table
+            except:
+                pass
+        return data
 
 
 class HTTP:
     __base_url = 'https://www.basketball-reference.com/{endpoint}'
-    _data = None
+    _data = {}
     _response = Response
     _endpoint = None
-    _headers = None
-    _timeout = None
 
     def send_request(self):
         url = self.__base_url.format(endpoint=self._endpoint)
@@ -46,11 +54,7 @@ class HTTP:
         content = debug.get_content()
 
         if not content:
-            response = requests.get(
-                url=url,
-                headers=self._headers,
-                timeout=self._timeout,
-            )
+            response = requests.get(url=url)
             url = response.url
             response.raise_for_status()
             content = remove_comments(response.content)

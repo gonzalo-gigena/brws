@@ -5,7 +5,7 @@ from brs.library.http import HTTP
 
 class LeagueScheduleByMonth(HTTP):
 
-    def __init__(self, season_end_year, month, headers=None, timeout=10):
+    def __init__(self, season_end_year, month):
         if month not in Months:
             raise InvalidMonth(month)
 
@@ -14,10 +14,6 @@ class LeagueScheduleByMonth(HTTP):
             month=month
         )
 
-        if headers is not None:
-            self._headers = headers
-        self._timeout = timeout
-
         self.get_request()
 
     def get_request(self):
@@ -25,7 +21,7 @@ class LeagueScheduleByMonth(HTTP):
         self.__load_response()
 
     def __load_response(self):
-        self._data = self._response.load_response(LeaguesTables.SCHEDULE)
+        self._data = self._response.load_table(LeaguesTables.SCHEDULE)
 
     def get_table(self):
         return self._data

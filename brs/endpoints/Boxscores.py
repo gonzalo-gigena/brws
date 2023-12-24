@@ -11,7 +11,7 @@ class BoxscoreGameResponse(Response):
     for instance in the first nba season the four factors table does not exist
     """
 
-    def load_response(self):
+    def load_tables(self):
         data = {}
         simple_tables = [GameTables.LINE_SCORE, GameTables.FOUR_FACTORS]
         for table in simple_tables:
@@ -67,15 +67,11 @@ class BoxscoreGameResponse(Response):
 class BoxscoreGame(HTTP):
     __pattern = 'box-{location}-{period_type}-{table_id}'
 
-    def __init__(self, game_reference, headers=None, timeout=10):
+    def __init__(self, game_reference):
         self._response = BoxscoreGameResponse
         self._endpoint = 'boxscores/{game_reference}.html'.format(
             game_reference=game_reference
         )
-
-        if headers is not None:
-            self._headers = headers
-        self._timeout = timeout
 
         self.get_request()
 
@@ -84,7 +80,7 @@ class BoxscoreGame(HTTP):
         self.__load_response()
 
     def __load_response(self):
-        self._data = self._response.load_response()
+        self._data = self._response.load_tables()
 
     def get_tables(self):
         return self._data.keys()

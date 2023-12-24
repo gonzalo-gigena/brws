@@ -5,7 +5,7 @@ from brs.library.http import HTTP
 
 class TeamYByYStats(HTTP):
 
-    def __init__(self, team, table, stats_type, headers=None, timeout=10):
+    def __init__(self, team, table, stats_type):
         if team not in Team:
             raise InvalidTeamAbbreviation(team)
         if table not in TeamYByYStatsTables:
@@ -19,10 +19,6 @@ class TeamYByYStats(HTTP):
             stats_type=stats_type
         )
 
-        if headers is not None:
-            self._headers = headers
-        self._timeout = timeout
-
         self.get_request()
 
     def get_request(self):
@@ -30,7 +26,7 @@ class TeamYByYStats(HTTP):
         self.__load_response()
 
     def __load_response(self):
-        self._data = self._response.load_response('stats')
+        self._data = self._response.load_table('stats')
 
     def get_table(self):
         return self._data

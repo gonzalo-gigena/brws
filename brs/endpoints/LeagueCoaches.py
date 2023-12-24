@@ -4,14 +4,10 @@ from brs.library.http import HTTP
 
 class LeagueCoaches(HTTP):
 
-    def __init__(self, season_end_year, headers=None, timeout=10):
+    def __init__(self, season_end_year):
         self._endpoint = 'leagues/NBA_{season_end_year}_coaches.html'.format(
             season_end_year=season_end_year,
         )
-
-        if headers is not None:
-            self._headers = headers
-        self._timeout = timeout
 
         self.get_request()
 
@@ -20,7 +16,7 @@ class LeagueCoaches(HTTP):
         self.__load_response()
 
     def __load_response(self):
-        self._data = self._response.load_response(LeaguesTables.COACHES)
+        self._data = self._response.load_table(LeaguesTables.COACHES)
 
     def get_table(self):
         return self._data

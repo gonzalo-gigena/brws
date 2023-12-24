@@ -4,17 +4,13 @@ from brs.library.http import HTTP
 
 
 class TeamH2H(HTTP):
-    def __init__(self, team, headers=None, timeout=10):
+    def __init__(self, team):
         if team not in Team:
             raise InvalidTeamAbbreviation(team)
 
         self._endpoint = 'teams/{team}/head2head.html'.format(
             team=team,
         )
-
-        if headers is not None:
-            self._headers = headers
-        self._timeout = timeout
 
         self.get_request()
 
@@ -23,7 +19,7 @@ class TeamH2H(HTTP):
         self.__load_response()
 
     def __load_response(self):
-        self._data = self._response.load_response(TeamH2HTable.HEAD_2_HEAD)
+        self._data = self._response.load_table(TeamH2HTable.HEAD_2_HEAD)
 
     def get_table(self):
         return self._data

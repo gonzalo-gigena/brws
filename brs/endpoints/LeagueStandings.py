@@ -1,51 +1,42 @@
 from brs.endpoints._types import StandingsTables
 from brs.library.errors import InvalidTableName
-from brs.library.http import HTTP, Response
-
-
-class LeagueStandingsResponse(Response):
-    """
-    Depending on the season the game was played the amount of tables varies
-    """
-    def load_response(self):
-        data = {}
-        for table_id in StandingsTables:
-            try:
-                table = self._find_table(table_id)
-                data[table_id.name] = table
-            except:
-                pass
-        return data
+from brs.library.http import HTTP
 
 
 class LeagueStandings(HTTP):
-    def __init__(self, season_end_year, headers=None, timeout=10):
-        self._response = LeagueStandingsResponse
+    def __init__(self, season_end_year, tables=None):
+        if tables is None:
+            tables = []
+        for table in tables:
+            if table not in StandingsTables:
+                raise InvalidTableName(table)
         self._endpoint = 'leagues/NBA_{season_end_year}_standings.html'.format(
             season_end_year=season_end_year,
         )
 
-        if headers is not None:
-            self._headers = headers
-        self._timeout = timeout
+        self.get_request(tables)
 
-        self.get_request()
-
-    def get_request(self):
+    def get_request(self, tables):
         self.send_request()
-        self.__load_response()
+        if not tables:
+            self.__load_response()
+        else:
+            self.__load_partial_response(tables)
 
     def __load_response(self):
-        self._data = self._response.load_response()
+        self._data = self._response.load_tables(StandingsTables)
+
+    def __load_partial_response(self, tables):
+        self._data = self._response.load_tables(tables)
 
     def get_tables(self):
         return self._data.keys()
 
     def get_table(self, table_id):
-        if table_id not in StandingsTables and table_id not in self._data.keys():
+        if table_id not in StandingsTables or table_id not in self._data.keys():
             raise InvalidTableName(table_id)
         return self._data[table_id.name]
 
 
-standings = LeagueStandings(2024)
+standings = LeagueStandings(2024, [StandingsTables.WESTERN_CONFERENCE])
 print(standings.get_tables())

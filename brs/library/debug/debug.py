@@ -2,6 +2,7 @@ import os
 from urllib.parse import quote_plus
 from hashlib import md5
 
+
 class DEBUG:
     DEBUG = True
     endpoint = None

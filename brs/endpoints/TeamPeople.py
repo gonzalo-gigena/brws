@@ -7,7 +7,7 @@ from brs.library.http import HTTP
 class TeamPeople(HTTP):
     __table_id = None
 
-    def __init__(self, team, table_id, headers=None, timeout=10):
+    def __init__(self, team, table_id):
         if team not in Team:
             raise InvalidTeamAbbreviation(team)
         if table_id not in TeamPeopleTables:
@@ -20,10 +20,6 @@ class TeamPeople(HTTP):
             table_url=table_url,
         )
 
-        if headers is not None:
-            self._headers = headers
-        self._timeout = timeout
-
         self.get_request()
 
     def get_request(self):
@@ -31,7 +27,7 @@ class TeamPeople(HTTP):
         self.__load_response()
 
     def __load_response(self):
-        self._data = self._response.load_response(self.__table_id)
+        self._data = self._response.load_table(self.__table_id)
 
     def get_table(self):
         return self._data
