@@ -1,4 +1,3 @@
-from abc import abstractmethod
 from bs4 import BeautifulSoup
 import requests
 
@@ -27,15 +26,15 @@ class Response:
         tables = soup.find_all('table', id=table_id)
         return tables
 
-    @abstractmethod
-    def load_response(self):
-        pass
+    def load_response(self, table_id):
+        df_table = self._find_table(table_id)
+        return df_table
 
 
 class HTTP:
     __base_url = 'https://www.basketball-reference.com/{endpoint}'
     _data = None
-    _response = None
+    _response = Response
     _endpoint = None
     _headers = None
     _timeout = None

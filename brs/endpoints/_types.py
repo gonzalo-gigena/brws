@@ -151,3 +151,14 @@ class YByYStatsTypes(CustomEnum):
     BASIC = 'totals'
     RANKS = 'ranks'
     YEAR_OVER_YEAR = 'yr_yr'
+
+class TeamPeopleTables(CustomEnum):
+    PLAYERS = 'franchise_register'
+    COACHES = 'coaches'
+    EXECUTIVES = 'executives'
+
+class TeamDraftTable(CustomEnum):
+    DRAFT = 'draft'
+
+class TeamH2HTable(CustomEnum):
+    HEAD_2_HEAD = 'head2head'

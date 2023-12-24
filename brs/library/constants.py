@@ -1,4 +1,4 @@
-from data_types import PlayerStatsTables,LeaguesTables, StandingsTables, TeamTables, GameTables
+from brs.endpoints._types import PlayerStatsTables,LeaguesTables, StandingsTables, TeamTables, GameTables, TeamPeopleTables
 
 CONFIG = {}
 # -------------- TEAM TABLES --------------
@@ -169,4 +169,10 @@ PLAYER_STATS_TABLE_ID_TO_URL = {
     PlayerStatsTables.PLAY_BY_PLAY.value: 'play-by-play',
     PlayerStatsTables.SHOOTING.value: 'shooting',
     PlayerStatsTables.ADJUSTED_SHOOTING.value: 'adj_shooting'
+}
+
+PEOPLE_TABLE_ID_TO_URL = {
+    TeamPeopleTables.PLAYERS.value: 'players',
+    TeamPeopleTables.COACHES.value: 'coaches',
+    TeamPeopleTables.EXECUTIVES.value: 'executives',
 }

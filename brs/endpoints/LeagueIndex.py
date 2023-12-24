@@ -1,19 +1,10 @@
-import re
-
 from brs.endpoints._types import LeaguesTables
-from brs.library.http import HTTP, Response
-
-
-class LeagueIndexResponse(Response):
-    def load_response(self):
-        df_table = self._find_table(LeaguesTables.INDEX)
-        return df_table
+from brs.library.http import HTTP
 
 
 class LeagueIndex(HTTP):
 
     def __init__(self, headers=None, timeout=10):
-        self._response = LeagueIndexResponse
         self._endpoint = 'leagues'
 
         if headers is not None:
@@ -27,7 +18,7 @@ class LeagueIndex(HTTP):
         self.__load_response()
 
     def __load_response(self):
-        self._data = self._response.load_response()
+        self._data = self._response.load_response(LeaguesTables.INDEX)
 
     def get_table(self):
         return self._data

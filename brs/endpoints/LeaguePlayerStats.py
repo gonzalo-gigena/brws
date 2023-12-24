@@ -1,13 +1,7 @@
 from brs.endpoints._types import PlayerStatsTables
 from brs.library.constants import PLAYER_STATS_TABLE_ID_TO_URL
 from brs.library.errors import InvalidTableName
-from brs.library.http import HTTP, Response
-
-
-class LeaguePlayerStatsResponse(Response):
-    def load_response(self, table_id):
-        df_table = self._find_table(table_id)
-        return df_table
+from brs.library.http import HTTP
 
 
 class LeaguePlayerStats(HTTP):
@@ -16,9 +10,9 @@ class LeaguePlayerStats(HTTP):
     def __init__(self, season_end_year, table_id, headers=None, timeout=10):
         if table_id not in PlayerStatsTables:
             raise InvalidTableName(table_id)
-        self._table_id = table_id
+        self.__table_id = table_id
+
         table_url = PLAYER_STATS_TABLE_ID_TO_URL[table_id.value]
-        self._response = LeaguePlayerStatsResponse
         self._endpoint = 'leagues/NBA_{season_end_year}_{table_url}.html'.format(
             season_end_year=season_end_year,
             table_url=table_url,
