@@ -27,6 +27,16 @@ class InvalidPeriodType(Exception):
         message = "Period type {period_type} is invalid".format(period_type=period_type)
         super().__init__(message)
 
+
+class InvalidType(Exception):
+    def __init__(self, type, talble):
+        message = "Table {table} has no type {type}".format(
+            table=talble,
+            type=type
+        )
+        super().__init__(message)
+
+
 class InvalidLocation(Exception):
     def __init__(self, location):
         message = "Location {location} is invalid".format(location=location)

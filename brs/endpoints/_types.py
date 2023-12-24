@@ -138,3 +138,16 @@ class PeriodType(CustomEnum):
     Q4 = 'q4'
     H2 = 'h2'
     OT = 'ot{num}'
+
+
+class TeamYByYStatsTables(CustomEnum):
+    TEAM_STATS = 'stats_basic_'
+    STATS_PER_GAME = 'stats_per_game_'
+    OPPONENT_STATS = 'opp_stats_basic_'
+    OPPONENT_STATS_PER_GAME = 'opp_stats_per_game_'
+
+
+class YByYStatsTypes(CustomEnum):
+    BASIC = 'totals'
+    RANKS = 'ranks'
+    YEAR_OVER_YEAR = 'yr_yr'
