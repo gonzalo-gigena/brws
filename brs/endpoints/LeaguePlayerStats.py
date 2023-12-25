@@ -31,5 +31,6 @@ class LeaguePlayerStats(HTTP):
         return self._data
 
 
-playerStats = LeaguePlayerStats(2024, PlayerStatsTables.PER_GAME)
-print(playerStats.get_table())
+for table in PlayerStatsTables:
+    playerStats = LeaguePlayerStats(2024, table)
+    print(playerStats.get_table())

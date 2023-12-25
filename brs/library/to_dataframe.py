@@ -1,23 +1,20 @@
 import pandas as pd
 from io import StringIO
 
-desired_width = 320
-pd.set_option('display.width', desired_width)
-pd.set_option('display.max_columns', 10)
+pd.set_option('display.max_columns', None)
 
 
-def convert_to_df(table, config):
+def convert_to_df(table, extract_links):
     table_str = str(table)
     table_io = StringIO(table_str)
 
-    df = pd.read_html(table_io)[0]
-    # Assign new name to columns
-    new_colums = config['columns'].split(',')
-    df.columns = new_colums
+    df = pd.read_html(table_io, extract_links=extract_links)[0]
 
-    # Drop columns with name '-'
-    if config['drop'] != '':
-        df = df.drop(columns=config['drop'])
+    # Drop columns containing all NaNs
+    df = df.dropna(axis=1, how='all')
+
+    # Assign new name to columns
+    df.columns = get_columns(table)
 
     set_rank_as_index(df)
 
@@ -34,11 +31,8 @@ def get_columns(table):
     elements = table.find_all('th', attrs={"scope": "col"})
     for elem in elements:
         column = elem.text
-        if column == '\xa0':
-            columns.append('-')
-        else:
-            columns.append(column)
-    return ','.join(columns)
+        columns.append(column)
+    return columns
 
 
 def remove_elements(table, tag, class_):

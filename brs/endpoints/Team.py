@@ -1,5 +1,4 @@
 from brs.endpoints.types_ import Team, TeamTables
-from brs.library.constants import TEAM_CONFIG
 from brs.library.errors import InvalidTeamAbbreviation, InvalidTableName
 from brs.library.http import HTTP
 
@@ -11,14 +10,13 @@ class TeamStats(HTTP):
             tables = []
         if team not in Team:
             raise InvalidTeamAbbreviation(team)
-        for table in tables:
-            if table not in TeamTables:
-                raise InvalidTableName(table)
+        for elem in tables:
+            if elem not in TeamTables:
+                raise InvalidTableName(elem)
         self._endpoint = 'teams/{team}/{season_end_year}.html'.format(
             team=team,
             season_end_year=season_end_year
         )
-        self._config = TEAM_CONFIG
 
         self.get_request(tables)
 
@@ -45,3 +43,8 @@ class TeamStats(HTTP):
 
 
 lakers = TeamStats(Team.LOS_ANGELES_LAKERS, 2023)
+for table in TeamTables:
+    try:
+        print(lakers.get_table(table))
+    except:
+        pass

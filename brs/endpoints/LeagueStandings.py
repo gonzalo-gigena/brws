@@ -7,13 +7,12 @@ class LeagueStandings(HTTP):
     def __init__(self, season_end_year, tables=None):
         if tables is None:
             tables = []
-        for table in tables:
-            if table not in StandingsTables:
-                raise InvalidTableName(table)
+        for elem in tables:
+            if elem not in StandingsTables:
+                raise InvalidTableName(elem)
         self._endpoint = 'leagues/NBA_{season_end_year}_standings.html'.format(
             season_end_year=season_end_year,
         )
-
         self.get_request(tables)
 
     def get_request(self, tables):
@@ -33,10 +32,14 @@ class LeagueStandings(HTTP):
         return self._data.keys()
 
     def get_table(self, table_id):
-        if table_id not in StandingsTables or table_id not in self._data.keys():
+        if table_id not in StandingsTables and table_id not in self._data.keys():
             raise InvalidTableName(table_id)
         return self._data[table_id.name]
 
 
-standings = LeagueStandings(2024, [StandingsTables.WESTERN_CONFERENCE])
-print(standings.get_tables())
+standings = LeagueStandings(1950)
+for table in StandingsTables:
+    try:
+        print(standings.get_table(StandingsTables.EXPANDED_STANDINGS))
+    except Exception as e:
+        print(e)

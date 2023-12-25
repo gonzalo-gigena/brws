@@ -33,6 +33,6 @@ class TeamPeople(HTTP):
         return self._data
 
 
-MilYByY = TeamPeople(Team.MILWAUKEE_BUCKS, TeamPeopleTables.EXECUTIVES)
-
-print(MilYByY.get_table())
+for table in TeamPeopleTables:
+    MilYByY = TeamPeople(Team.MILWAUKEE_BUCKS, table)
+    print(MilYByY.get_table())

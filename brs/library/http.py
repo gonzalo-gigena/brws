@@ -6,21 +6,20 @@ from brs.library.to_dataframe import convert_to_df, remove_comments
 
 
 class Response:
-    def __init__(self, content, url, config):
+    def __init__(self, content, url):
         self._content = content
         self._url = url
-        self._config = config
 
     def _find_tables(self, table_id):
         soup = BeautifulSoup(self._content, 'html.parser')
         tables = soup.find_all('table', id=table_id)
         return tables
 
-    def load_table(self, table_id):
+    def load_table(self, table_id, extract_links=None):
         soup = BeautifulSoup(self._content, 'html.parser')
         table = soup.find('table', id=table_id)
 
-        df_table = convert_to_df(table, self._config[table_id.value])
+        df_table = convert_to_df(table, extract_links)
         return df_table
 
     def load_tables(self, tables):
@@ -40,7 +39,6 @@ class HTTP:
     _data = {}
     _response = Response
     _endpoint = None
-    _config= None
 
     def send_request(self):
         url = self.__base_url.format(endpoint=self._endpoint)
@@ -59,4 +57,4 @@ class HTTP:
                 # Handle request exceptions
                 print(f"Request error: {e}")
 
-        self._response = self._response(content=content, url=url, config=self._config)
+        self._response = self._response(content=content, url=url)
