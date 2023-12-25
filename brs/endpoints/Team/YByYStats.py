@@ -3,7 +3,7 @@ from brs.library.errors import InvalidTeamAbbreviation, InvalidTableName, Invali
 from brs.library.http import HTTP
 
 
-class TeamYByYStats(HTTP):
+class YByYStats(HTTP):
 
     def __init__(self, team, table, stats_type):
         if team not in Team:
@@ -32,6 +32,6 @@ class TeamYByYStats(HTTP):
         return self._data
 
 
-MilYByY = TeamYByYStats(Team.MILWAUKEE_BUCKS, TeamYByYStatsTables.OPPONENT_STATS, YByYStatsTypes.BASIC)
+MilYByY = YByYStats(Team.MILWAUKEE_BUCKS, TeamYByYStatsTables.OPPONENT_STATS, YByYStatsTypes.BASIC)
 
 print(MilYByY.get_table())

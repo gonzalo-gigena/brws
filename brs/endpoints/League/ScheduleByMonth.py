@@ -3,7 +3,7 @@ from brs.library.errors import InvalidMonth
 from brs.library.http import HTTP
 
 
-class LeagueScheduleByMonth(HTTP):
+class ScheduleByMonth(HTTP):
     def __init__(self, season_end_year, month):
         if month not in Months:
             raise InvalidMonth(month)
@@ -26,5 +26,5 @@ class LeagueScheduleByMonth(HTTP):
         return self._data
 
 
-schedule = LeagueScheduleByMonth(2024, Months.OCTOBER)
+schedule = ScheduleByMonth(2024, Months.OCTOBER)
 print(schedule.get_table()['Date'])

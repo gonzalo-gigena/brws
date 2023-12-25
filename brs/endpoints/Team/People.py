@@ -4,7 +4,7 @@ from brs.library.errors import InvalidTeamAbbreviation, InvalidTableName
 from brs.library.http import HTTP
 
 
-class TeamPeople(HTTP):
+class People(HTTP):
     __table_id = None
 
     def __init__(self, team, table_id):
@@ -34,5 +34,5 @@ class TeamPeople(HTTP):
 
 
 for table in TeamPeopleTables:
-    MilYByY = TeamPeople(Team.MILWAUKEE_BUCKS, table)
+    MilYByY = People(Team.MILWAUKEE_BUCKS, table)
     print(MilYByY.get_table())

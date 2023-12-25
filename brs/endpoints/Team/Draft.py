@@ -1,17 +1,14 @@
-from brs.endpoints.types_ import Team
+from brs.endpoints.types_ import Team, TeamDraftTable
 from brs.library.errors import InvalidTeamAbbreviation
 from brs.library.http import HTTP
 
 
-class TeamIndex(HTTP):
-    __team = None
-
+class Draft(HTTP):
     def __init__(self, team):
         if team not in Team:
             raise InvalidTeamAbbreviation(team)
 
-        self.__team = team
-        self._endpoint = 'teams/{team}'.format(
+        self._endpoint = 'teams/{team}/draft.html'.format(
             team=team,
         )
 
@@ -22,12 +19,12 @@ class TeamIndex(HTTP):
         self.__load_response()
 
     def __load_response(self):
-        self._data = self._response.load_table(self.__team)
+        self._data = self._response.load_table(TeamDraftTable.DRAFT)
 
     def get_table(self):
         return self._data
 
 
-MilIndex = TeamIndex(Team.MILWAUKEE_BUCKS)
+MilDraft = Draft(Team.MILWAUKEE_BUCKS)
 
-print(MilIndex.get_table())
+print(MilDraft.get_table())

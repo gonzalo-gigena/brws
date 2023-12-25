@@ -2,7 +2,7 @@ from brs.endpoints.types_ import LeaguesTables
 from brs.library.http import HTTP
 
 
-class LeagueIndex(HTTP):
+class Index(HTTP):
 
     def __init__(self):
         self._endpoint = 'leagues'
@@ -19,5 +19,5 @@ class LeagueIndex(HTTP):
         return self._data
 
 
-index = LeagueIndex()
+index = Index()
 print(index.get_table())

@@ -2,7 +2,7 @@ from brs.endpoints.types_ import LeaguesTables
 from brs.library.http import HTTP
 
 
-class LeagueCoaches(HTTP):
+class Coaches(HTTP):
 
     def __init__(self, season_end_year):
         self._endpoint = 'leagues/NBA_{season_end_year}_coaches.html'.format(
@@ -22,5 +22,5 @@ class LeagueCoaches(HTTP):
         return self._data
 
 
-leagueCoaches = LeagueCoaches(2024)
+leagueCoaches = Coaches(2024)
 print(leagueCoaches.get_table())

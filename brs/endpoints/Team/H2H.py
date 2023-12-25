@@ -3,7 +3,7 @@ from brs.library.errors import InvalidTeamAbbreviation
 from brs.library.http import HTTP
 
 
-class TeamH2H(HTTP):
+class H2H(HTTP):
     def __init__(self, team):
         if team not in Team:
             raise InvalidTeamAbbreviation(team)
@@ -25,6 +25,6 @@ class TeamH2H(HTTP):
         return self._data
 
 
-MilH2H = TeamH2H(Team.MILWAUKEE_BUCKS)
+MilH2H = H2H(Team.MILWAUKEE_BUCKS)
 
 print(MilH2H.get_table())

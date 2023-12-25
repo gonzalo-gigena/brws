@@ -4,7 +4,7 @@ from brs.library.errors import InvalidTableName
 from brs.library.http import HTTP
 
 
-class LeaguePlayerStats(HTTP):
+class PlayerStats(HTTP):
     __table_id = None
 
     def __init__(self, season_end_year, table_id):
@@ -32,5 +32,5 @@ class LeaguePlayerStats(HTTP):
 
 
 for table in PlayerStatsTables:
-    playerStats = LeaguePlayerStats(2024, table)
+    playerStats = PlayerStats(2024, table)
     print(playerStats.get_table())

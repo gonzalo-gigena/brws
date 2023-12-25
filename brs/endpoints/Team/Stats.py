@@ -3,7 +3,7 @@ from brs.library.errors import InvalidTeamAbbreviation, InvalidTableName
 from brs.library.http import HTTP
 
 
-class TeamStats(HTTP):
+class Stats(HTTP):
 
     def __init__(self, team, season_end_year, tables=None):
         if tables is None:
@@ -42,7 +42,7 @@ class TeamStats(HTTP):
         return self._data[table_id.name]
 
 
-lakers = TeamStats(Team.LOS_ANGELES_LAKERS, 2023)
+lakers = Stats(Team.LOS_ANGELES_LAKERS, 2023)
 for table in TeamTables:
     try:
         print(lakers.get_table(table))

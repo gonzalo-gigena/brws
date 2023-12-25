@@ -3,7 +3,7 @@ from brs.library.errors import InvalidTableName
 from brs.library.http import HTTP
 
 
-class LeagueStandings(HTTP):
+class Standings(HTTP):
     def __init__(self, season_end_year, tables=None):
         if tables is None:
             tables = []
@@ -37,7 +37,7 @@ class LeagueStandings(HTTP):
         return self._data[table_id.name]
 
 
-standings = LeagueStandings(1950)
+standings = Standings(1950)
 for table in StandingsTables:
     try:
         print(standings.get_table(StandingsTables.EXPANDED_STANDINGS))
