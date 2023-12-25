@@ -1,4 +1,5 @@
-from brs.endpoints._types import Team, TeamTables
+from brs.endpoints.types_ import Team, TeamTables
+from brs.library.constants import TEAM_CONFIG
 from brs.library.errors import InvalidTeamAbbreviation, InvalidTableName
 from brs.library.http import HTTP
 
@@ -17,6 +18,7 @@ class TeamStats(HTTP):
             team=team,
             season_end_year=season_end_year
         )
+        self._config = TEAM_CONFIG
 
         self.get_request(tables)
 
@@ -42,6 +44,4 @@ class TeamStats(HTTP):
         return self._data[table_id.name]
 
 
-lakers = TeamStats(Team.LOS_ANGELES_LAKERS, 2024)
-
-print(lakers.get_table(TeamTables.INJURY))
+lakers = TeamStats(Team.LOS_ANGELES_LAKERS, 2023)

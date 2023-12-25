@@ -1,4 +1,4 @@
-from brs.endpoints._types import LeaguesTables
+from brs.endpoints.types_ import LeaguesTables
 from brs.library.http import HTTP
 
 

@@ -1,6 +1,6 @@
 import re
 
-from brs.endpoints._types import GameTables, Location, PeriodType
+from brs.endpoints.types_ import GameTables, Location, PeriodType
 from brs.library.errors import InvalidTableName, InvalidPeriodType, InvalidLocation
 from brs.library.http import HTTP, Response
 

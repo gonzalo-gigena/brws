@@ -1,4 +1,4 @@
-from brs.endpoints._types import StandingsTables
+from brs.endpoints.types_ import StandingsTables
 from brs.library.errors import InvalidTableName
 from brs.library.http import HTTP
 

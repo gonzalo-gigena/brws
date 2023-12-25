@@ -1,10 +1,9 @@
-from brs.endpoints._types import LeaguesTables, Months
+from brs.endpoints.types_ import LeaguesTables, Months
 from brs.library.errors import InvalidMonth
 from brs.library.http import HTTP
 
 
 class LeagueScheduleByMonth(HTTP):
-
     def __init__(self, season_end_year, month):
         if month not in Months:
             raise InvalidMonth(month)
@@ -21,11 +20,11 @@ class LeagueScheduleByMonth(HTTP):
         self.__load_response()
 
     def __load_response(self):
-        self._data = self._response.load_table(LeaguesTables.SCHEDULE)
+        self._data = self._response.load_table(LeaguesTables.SCHEDULE, extract_links='body')
 
     def get_table(self):
         return self._data
 
 
 schedule = LeagueScheduleByMonth(2024, Months.OCTOBER)
-print(schedule.get_table())
+print(schedule.get_table()['Date'])

@@ -1,4 +1,4 @@
-from brs.endpoints._types import Team, TeamPeopleTables
+from brs.endpoints.types_ import Team, TeamPeopleTables
 from brs.library.constants import PEOPLE_TABLE_ID_TO_URL
 from brs.library.errors import InvalidTeamAbbreviation, InvalidTableName
 from brs.library.http import HTTP

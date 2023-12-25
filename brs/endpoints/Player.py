@@ -1,4 +1,4 @@
-from brs.endpoints._types import PlayersTable
+from brs.endpoints.types_ import PlayersTable
 from brs.library.errors import InvalidTableName
 from brs.library.http import HTTP
 

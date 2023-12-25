@@ -1,4 +1,4 @@
-from brs.endpoints._types import Team, TeamDraftTable
+from brs.endpoints.types_ import Team, TeamDraftTable
 from brs.library.errors import InvalidTeamAbbreviation
 from brs.library.http import HTTP
 

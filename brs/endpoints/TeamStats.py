@@ -1,4 +1,4 @@
-from brs.endpoints._types import Team, TeamYByYStatsTables, YByYStatsTypes
+from brs.endpoints.types_ import Team, TeamYByYStatsTables, YByYStatsTypes
 from brs.library.errors import InvalidTeamAbbreviation, InvalidTableName, InvalidType
 from brs.library.http import HTTP
 

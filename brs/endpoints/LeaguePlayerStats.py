@@ -1,4 +1,4 @@
-from brs.endpoints._types import PlayerStatsTables
+from brs.endpoints.types_ import PlayerStatsTables
 from brs.library.constants import PLAYER_STATS_TABLE_ID_TO_URL
 from brs.library.errors import InvalidTableName
 from brs.library.http import HTTP

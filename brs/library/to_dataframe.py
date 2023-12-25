@@ -1,34 +1,27 @@
 import pandas as pd
 from io import StringIO
 
+desired_width = 320
+pd.set_option('display.width', desired_width)
+pd.set_option('display.max_columns', 10)
 
-def convert_to_df(table):
+
+def convert_to_df(table, config):
     table_str = str(table)
     table_io = StringIO(table_str)
 
     df = pd.read_html(table_io)[0]
-    # Some tables have empty columns
-    df.dropna(how='all', axis=1, inplace=True)
+    # Assign new name to columns
+    new_colums = config['columns'].split(',')
+    df.columns = new_colums
 
-    # print(get_columns(table))
-    # df.columns = columns
+    # Drop columns with name '-'
+    if config['drop'] != '':
+        df = df.drop(columns=config['drop'])
+
     set_rank_as_index(df)
 
     return df
-
-
-"""
-def find_table(content, table_id):
-    soup = BeautifulSoup(content, 'html.parser')
-    table = soup.find('table', id=table_id)
-
-    remove_elements(table, 'tr', CONFIG[table_id]["HEADERS"])
-
-    columns = CONFIG[table_id]["COLUMNS"].split(',')
-    df = convert_to_df(table, columns)
-
-    return df
-"""
 
 
 def set_rank_as_index(df):
@@ -42,7 +35,7 @@ def get_columns(table):
     for elem in elements:
         column = elem.text
         if column == '\xa0':
-            columns.append(' ')
+            columns.append('-')
         else:
             columns.append(column)
     return ','.join(columns)
