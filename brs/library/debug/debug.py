@@ -19,7 +19,6 @@ class DEBUG:
     def get_content(self):
         contents = None
         if self.DEBUG:
-            print("DEBUG MODE")
 
             # Sort parameters by key... for some reason this matters for some requests...
             self.parameters = sorted(self.parameters.items(), key=lambda kv: kv[0])
@@ -30,7 +29,7 @@ class DEBUG:
                 for key, val in self.parameters
             )
             self.url = "{}?{}".format(self.base_url, parameter_string)
-            print(self.url)
+            #print(self.url)
             file_name = "{}-{}.txt".format(
                 '-'.join(self.endpoint.split('/')), md5(parameter_string.encode("utf-8")).hexdigest()
             )
@@ -43,14 +42,14 @@ class DEBUG:
                 os.makedirs(file_path)
             self.file_path = os.path.join(file_path, file_name)
 
-            print(self.file_path)
+            #print(self.file_path)
             if os.path.isfile(self.file_path):
                 f = open(self.file_path, "r")
                 contents = f.read()
                 f.close()
-                print("loading from file...")
+                #print("loading from file...")
 
-            return contents
+        return contents
 
     def save_content(self, content):
         if self.DEBUG:

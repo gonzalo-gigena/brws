@@ -10,14 +10,18 @@ class Response:
         self._content = content
         self._url = url
 
-    def _find_tables(self, table_id):
+    def _find_elements(self, elem_type, attrs):
         soup = BeautifulSoup(self._content, 'html.parser')
-        tables = soup.find_all('table', id=table_id)
-        return tables
+        elem = soup.find_all(elem_type, attrs=attrs)
+        return elem
+
+    def _find_element(self, elem_type, attrs):
+        soup = BeautifulSoup(self._content, 'html.parser')
+        elem = soup.find(elem_type, attrs=attrs)
+        return elem
 
     def load_table(self, table_id, extract_links=None):
-        soup = BeautifulSoup(self._content, 'html.parser')
-        table = soup.find('table', id=table_id)
+        table = self._find_element('table', {'id': table_id})
 
         df_table = convert_to_df(table, extract_links)
         return df_table
@@ -45,7 +49,6 @@ class HTTP:
 
         debug = DEBUG(self._endpoint.lower(), {}, url)
         content = debug.get_content()
-
         if not content:
             try:
                 response = requests.get(url=url)

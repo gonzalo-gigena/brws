@@ -29,9 +29,18 @@ class InvalidPeriodType(Exception):
 
 
 class InvalidType(Exception):
-    def __init__(self, type, talble):
+    def __init__(self, type, table):
         message = "Table {table} has no type {type}".format(
-            table=talble,
+            table=table,
+            type=type
+        )
+        super().__init__(message)
+
+
+class InvalidLeague(Exception):
+    def __init__(self, table):
+        message = "League {table} is invalid".format(
+            table=table,
             type=type
         )
         super().__init__(message)

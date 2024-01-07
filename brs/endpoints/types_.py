@@ -1,16 +1,10 @@
-from enum import Enum
+from brs.library.base_enum import CustomEnum
 
 
-class CustomEnum(Enum):
-    def __contains__(cls, item):
-        try:
-            cls(item)
-        except ValueError:
-            return False
-        return True
-
-    def __str__(self):
-        return self.value
+class Leagues(CustomEnum):
+    NATIONAL_BASKETBALL_ASSOCIATION = 'NBA'
+    AMERICAN_BASKETBALL_ASSOCIATION = 'ABA'
+    BASKETBALL_ASSOCIATION_OF_AMERICA = 'BAA'
 
 
 class Team(CustomEnum):
@@ -55,18 +49,6 @@ class Team(CustomEnum):
     ST_LOUIS_HAWKS = 'STL'
     VANCOUVER_GRIZZLIES = 'VAN'
     WASHINGTON_BULLETS = 'WSB'
-
-
-class Months(CustomEnum):
-    OCTOBER = 'october'
-    NOVEMBER = 'november'
-    DECEMBER = 'december'
-    JANUARY = 'january'
-    FEBRUARY = 'february'
-    MARCH = 'march'
-    APRIL = 'april'
-    MAY = 'may'
-    JUNE = 'june'
 
 
 # Table name to id
