@@ -34,7 +34,7 @@ class ScheduleByMonth(HTTP):
 
     def __load_response(self):
         self._data = self._response.load_table(table_id=LeaguesTables.SCHEDULE, extract_links='body')
-        self._months = self._response.get_months()
+        self.__months = self._response.get_months()
 
     def get_table(self):
         return self._data

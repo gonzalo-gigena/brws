@@ -1,6 +1,9 @@
-from brs.endpoints.types_ import GameTables, Location, PeriodType
-from brs.library.errors import InvalidTableName, InvalidPeriodType, InvalidLocation
+import re
+
+from brs.endpoints.types_ import GameTables, PeriodType
+from brs.library.errors import InvalidTableName
 from brs.library.http import HTTP, Response
+from brs.library.to_dataframe import convert_to_df
 
 
 class StatsResponse(Response):
@@ -16,59 +19,43 @@ class StatsResponse(Response):
 
     def load_tables(self):
         data = {}
-        simple_tables = [GameTables.LINE_SCORE, GameTables.FOUR_FACTORS]
-        for table in simple_tables:
-            try:
-                data[table.value] = self._find_element('table', {'id': table})
-            except Exception as e:
-                print(e)
+        # simple_tables = [GameTables.LINE_SCORE, GameTables.FOUR_FACTORS]
+        # for table in simple_tables:
+        #    try:
+        #        data[table.value] = self._find_element('table', {'id': table})
+        #    except Exception as e:
+        #        print(e)
 
-        table_name = 'box-{}-{}-{}'
-        for location in Location:
-            for period_type in PeriodType:
+        for period_type in PeriodType:
 
-                game_tables = [GameTables.BASIC]
-                if period_type == PeriodType.GAME:
-                    game_tables.append(GameTables.ADVANCED)
+            game_tables = [GameTables.BASIC]
+            if period_type == PeriodType.GAME:
+                game_tables.append(GameTables.ADVANCED)
 
-                for game_table in game_tables:
-                    try:
-                        # This is for q1, q2, h1, q3, q4 , h2, game_basic and game_advanced
-                        if period_type == PeriodType.OT:
-                            start = 1
-                            while True:
-                                # WHen there are no ot it throws an exception
-                                ot = PeriodType.OT.value.format(num=start)
-                                ot_boxscore = self.__find_boxscores(game_table, location, ot)
-                                data_key = table_name.format(location, ot, game_table)
-                                data[data_key] = ot_boxscore
-                                start = start + 1
-                        boxscore = self.__find_boxscores(game_table, location, period_type)
-                        data_key = table_name.format(location, period_type, game_table)
-                        data[data_key] = boxscore
-                    except:
-                        pass
+            for game_table in game_tables:
+                # This is for q1, q2, h1, q3, q4 , h2, game_basic and game-advanced
+                try:
+                    name_and_tables = self.__find_boxscores(game_table, period_type)
+                    for table_name, table in name_and_tables:
+                        data[table_name] = table
+                except Exception as e:
+                    print(e)
         return data
 
-    def __find_boxscores(self, table_id, location, period_type):
+    def __find_boxscores(self, table_id, period_type):
 
         pattern = '^box-[a-zA-Z]+-{period_type}-{table_id}'.format(
             period_type=period_type,
             table_id=table_id
         )
 
-        index = 0
-        if location == Location.HOME:
-            index = -1
+        table_elements = self._find_elements('table', {'id': re.compile(pattern)})
+        name_and_tables = [(element.get('id'), convert_to_df(element, None)) for element in table_elements]
 
-        table = self._find_elements('table', {'id': re.compile(pattern)})[index]
-        df = self._convert_to_df(table)
-
-        return df
+        return name_and_tables
 
 
 class GameStats(HTTP):
-    __pattern = 'box-{location}-{period_type}-{table_id}'
     __filters = []
 
     def __init__(self, game_reference):
@@ -81,11 +68,11 @@ class GameStats(HTTP):
 
     def get_request(self):
         self.send_request()
-        # self.__load_response()
+        self.__load_response()
 
     def __load_response(self):
         self._data = self._response.load_tables()
-        self.__filters = self._response.get_filters()
+        # self.__filters = self._response.get_filters()
 
     def get_tables(self):
         return self._data.keys()
@@ -93,17 +80,8 @@ class GameStats(HTTP):
     def get_filters(self):
         return self.__filters
 
-    def get_table(self, table_id, location, period_type):
-        if table_id not in GameTables and table_id not in self._data.keys():
-            raise InvalidTableName(table_id)
-        if period_type not in PeriodType:
-            raise InvalidPeriodType(period_type)
-        if location not in Location:
-            raise InvalidLocation(location)
+    def get_table(self, table_name):
+        if table_name not in self._data.keys():
+            raise InvalidTableName(table_name)
 
-        data_key = self.__pattern.format(
-            location=location,
-            period_type=period_type,
-            table_id=table_id
-        )
-        return self._data[data_key]
+        return self._data[table_name]

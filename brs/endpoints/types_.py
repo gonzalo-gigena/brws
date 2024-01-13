@@ -119,7 +119,7 @@ class PeriodType(CustomEnum):
     Q3 = 'q3'
     Q4 = 'q4'
     H2 = 'h2'
-    OT = 'ot{num}'
+    OT = 'ot\d+'
 
 
 class TeamYByYStatsTables(CustomEnum):
