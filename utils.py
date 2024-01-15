@@ -17,14 +17,8 @@ def req(num_request):
 
 
 def calculate_time():
-    files = os.listdir('./schedule_by_month')
-
-    num_of_games = 0
-    # Print the list of files
-    for file in files:
-        df = pd.read_csv('./schedule_by_month/' + file)
-        row_count = len(df)
-        num_of_games = row_count + num_of_games
+    df = pd.read_csv('./schedule.csv')
+    num_of_games = len(df)
 
     games_processed = len(os.listdir('./games'))
 
@@ -74,7 +68,7 @@ def get_team(s):
     return team
 
 
-def get_game_reference(s):
+def get_reference(s):
     tuple_value = ast.literal_eval(s)
     if tuple_value[1] == '' or tuple_value[1] is None:
         return None
@@ -90,3 +84,10 @@ def first_elem(s, type_of='string'):
     if type_of == 'int':
         return int(tuple_value[0].replace(',', ''))
     return tuple_value[0]
+
+def data_from_table_name(table_name):
+    splits = table_name.split('-')
+    team = splits[1]
+    period = splits[2]
+    type_ = splits [3]
+    return team, period, type_

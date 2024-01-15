@@ -6,12 +6,10 @@ pd.set_option('display.max_columns', None)
 
 def convert_to_df(table, extract_links):
     remove_elements(table, 'tr', {'class': 'thead'})
+    remove_elements(table, 'tfoot')
     table_str = str(table)
     table_io = StringIO(table_str)
-
     df = pd.read_html(table_io, extract_links=extract_links)[0]
-    # Drop columns containing all NaNs
-    df = df.dropna(axis=1, how='all')
 
     # Assign new name to columns
     df.columns = get_columns(table)
@@ -35,7 +33,7 @@ def get_columns(table):
     return columns
 
 
-def remove_elements(table, tag, attrs):
+def remove_elements(table, tag, attrs=None):
     elements = table.find_all(tag, attrs=attrs)
     for elem in elements:
         elem.decompose()

@@ -3,7 +3,7 @@ import pandas as pd
 
 from brs.endpoints.League.ScheduleByMonth import ScheduleByMonth
 from brs.endpoints.Playoffs import Playoffs
-from utils import req, get_date, get_team, first_elem, get_game_reference, get_leagues
+from utils import req, get_date, get_team, first_elem, get_reference, get_leagues
 
 
 def check_integrity():
@@ -71,7 +71,7 @@ def merge_schedule():
         year = int(splits[1])
         season = f'{year - 1}-{year}'
         for index in df.index:
-            game_reference = get_game_reference(df[' '][index])
+            game_reference = get_reference(df[' '][index])
             playoffs = False
             series = None
             if game_reference in df_playoffs['Game Reference'].values:
@@ -102,7 +102,7 @@ def merge_schedule():
 
 
 # check_integrity()
-get_schedule()
+#get_schedule()
 
 #get_playoffs()
 merge_schedule()

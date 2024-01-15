@@ -16,6 +16,12 @@ class StatsResponse(Response):
         filter_elements = self._find_element('div', attrs={'class': 'filter'}).find_all('a')
         filters = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in filter_elements]
         return filters
+    
+    def get_scores(self):
+        scorebox_div = self._find_element('div', attrs={'class': 'scorebox'})
+        score_divs = scorebox_div.find_all('div', attrs={'class':'scores'})
+        scores = [div.find_next_sibling('div').get_text(strip=True) for div in score_divs]
+        return scores
 
     def load_tables(self):
         data = {}
@@ -50,13 +56,14 @@ class StatsResponse(Response):
         )
 
         table_elements = self._find_elements('table', {'id': re.compile(pattern)})
-        name_and_tables = [(element.get('id'), convert_to_df(element, None)) for element in table_elements]
+        name_and_tables = [(element.get('id'), convert_to_df(element, extract_links='body')) for element in table_elements]
 
         return name_and_tables
 
 
 class GameStats(HTTP):
     __filters = []
+    __scores = []
 
     def __init__(self, game_reference):
         self._response = StatsResponse
@@ -72,13 +79,17 @@ class GameStats(HTTP):
 
     def __load_response(self):
         self._data = self._response.load_tables()
-        # self.__filters = self._response.get_filters()
+        #self.__filters = self._response.get_filters()
+        #self.__scores = self._response.get_scores()
 
     def get_tables(self):
         return self._data.keys()
 
     def get_filters(self):
         return self.__filters
+
+    def get_scores(self):
+        return self.__scores
 
     def get_table(self, table_name):
         if table_name not in self._data.keys():
