@@ -16,3 +16,17 @@ PEOPLE_TABLE_ID_TO_URL = {
     TeamPeopleTables.COACHES.value: 'coaches',
     TeamPeopleTables.EXECUTIVES.value: 'executives',
 }
+
+BOXSCORES_COMMON_COL = ['Player Name','Player Reference', 'Starter', 'MP']
+
+BOXSCORES_BASIC_COL = [
+    'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FTA', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-'
+]
+
+BOXSCORES_ADVANCED_COL = [
+    'TS%', 'eFG%', '3PAr', 'FTr', 'ORB%', 'DRB%', 'TRB%', 'AST%', 'STL%', 'BLK%', 'TOV%', 'USG%', 'ORtg', 'DRtg', 'BPM'
+]
+
+SCHEDULE_COL = [
+    'League', 'Season', 'Date', 'Start (ET)', 'Visitor', 'Visitor PTS', 'Visitor Record', 'Home', 'Home PTS', 'Home Record', 'Game Reference', 'OT', 'Attendance', 'Arena'
+]

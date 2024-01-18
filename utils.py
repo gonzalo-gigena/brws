@@ -3,9 +3,8 @@ from time import sleep
 import pandas as pd
 import ast
 
-from brs.endpoints.types_ import Leagues
-
 SLEEP_TIME = 70
+DEBUG_STORAGE = './brs/library/debug/debug_storage'
 
 
 def req(num_request):
@@ -15,39 +14,32 @@ def req(num_request):
         sleep(SLEEP_TIME)
     return count
 
+def fetched():
+    games = []
+    for root, dirs, files in os.walk(DEBUG_STORAGE):
+        for file in files:
+            parts = file.replace('.', '-').split('-')
+            if parts[0] == 'boxscores':
+                games.append(parts[1])
+    return games
+
 
 def calculate_time():
     df = pd.read_csv('./schedule.csv')
-    num_of_games = len(df)
-
-    games_processed = len(os.listdir('./games'))
+    filtered = df[df['Game Reference'].notna()]
+    num_of_games = len(filtered)
+    
+    fetched_games = len(fetched())
 
     print(f'Total number of games {num_of_games}')
-    print(f'Total number of processed {games_processed}')
-    print(f'{(games_processed / num_of_games) * 100:.2f}%')
+    print(f'Total number of games fetched {fetched_games}')
+    print(f'{(fetched_games / num_of_games) * 100:.2f}%')
 
-    seconds = ((num_of_games - games_processed) / 20 * SLEEP_TIME)
+    seconds = ((num_of_games - fetched_games) / 20 * SLEEP_TIME)
     hours = int(seconds // 3600)
     minutes = int((seconds % 3600) // 60)
     seconds = int(seconds % 60)
     print(f'Time -> {hours}:{minutes}:{seconds}')
-
-
-def get_leagues(year):
-    if 1947 <= year <= 1949:
-        return [Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA]
-    elif 1968 <= year <= 1976:
-        return [Leagues.NATIONAL_BASKETBALL_ASSOCIATION, Leagues.AMERICAN_BASKETBALL_ASSOCIATION]
-
-    return [Leagues.NATIONAL_BASKETBALL_ASSOCIATION]
-
-
-def generate_directories(directories):
-    for directory in directories:
-        cwd = os.getcwd()
-        new_dir = os.path.join(cwd, directory)
-        if not os.path.exists(new_dir):
-            os.mkdir(new_dir)
 
 
 def get_date(s):
@@ -84,10 +76,3 @@ def first_elem(s, type_of='string'):
     if type_of == 'int':
         return int(tuple_value[0].replace(',', ''))
     return tuple_value[0]
-
-def data_from_table_name(table_name):
-    splits = table_name.split('-')
-    team = splits[1]
-    period = splits[2]
-    type_ = splits [3]
-    return team, period, type_

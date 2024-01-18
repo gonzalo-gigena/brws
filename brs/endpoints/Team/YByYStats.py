@@ -1,17 +1,13 @@
 from brs.endpoints.types_ import Team, TeamYByYStatsTables, YByYStatsTypes
-from brs.library.errors import InvalidTeamAbbreviation, InvalidTableName, InvalidType
-from brs.library.http import HTTP
+from brs.library.http import Endpoint
 
 
-class YByYStats(HTTP):
+class YByYStats(Endpoint):
 
     def __init__(self, team, table, stats_type):
-        if team not in Team:
-            raise InvalidTeamAbbreviation(team)
-        if table not in TeamYByYStatsTables:
-            raise InvalidTableName(table)
-        if stats_type not in YByYStatsTypes:
-            raise InvalidType(stats_type, table)
+        self._check_team(team)
+        self._check_table(table, TeamYByYStatsTables)
+        self._check_type(stats_type, table, YByYStatsTypes)
 
         self._endpoint = 'teams/{team}/{table}{stats_type}.html'.format(
             team=team,
@@ -19,17 +15,8 @@ class YByYStats(HTTP):
             stats_type=stats_type
         )
 
+        self._table = 'stats'
         self.get_request()
-
-    def get_request(self):
-        self.send_request()
-        self.__load_response()
-
-    def __load_response(self):
-        self._data = self._response.load_table('stats')
-
-    def get_table(self):
-        return self._data
 
 
 MilYByY = YByYStats(Team.MILWAUKEE_BUCKS, TeamYByYStatsTables.OPPONENT_STATS, YByYStatsTypes.BASIC)

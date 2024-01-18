@@ -1,4 +1,4 @@
-from brs.library.http import HTTP, Response
+from brs.library.http import Endpoint, Response
 
 
 class PBPResponse(Response):
@@ -12,7 +12,7 @@ class PBPResponse(Response):
         return data
 
 
-class PBP(HTTP):
+class PBP(Endpoint):
 
     def __init__(self, game_reference):
         self._response = PBPResponse
@@ -21,13 +21,3 @@ class PBP(HTTP):
         )
 
         self.get_request()
-
-    def get_request(self):
-        self.send_request()
-        # self.__load_response()
-
-    def __load_response(self):
-        self._data = self._response.load_tables()
-
-    def get_table(self):
-        return self._data

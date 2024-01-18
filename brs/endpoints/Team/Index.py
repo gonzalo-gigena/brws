@@ -1,31 +1,18 @@
 from brs.endpoints.types_ import Team
-from brs.library.errors import InvalidTeamAbbreviation
-from brs.library.http import HTTP
+from brs.library.http import Endpoint
 
 
-class Index(HTTP):
-    __team = None
+class Index(Endpoint):
 
     def __init__(self, team):
-        if team not in Team:
-            raise InvalidTeamAbbreviation(team)
+        self._check_team(team)
 
-        self.__team = team
+        self._table = team
         self._endpoint = 'teams/{team}'.format(
             team=team,
         )
 
         self.get_request()
-
-    def get_request(self):
-        self.send_request()
-        self.__load_response()
-
-    def __load_response(self):
-        self._data = self._response.load_table(self.__team)
-
-    def get_table(self):
-        return self._data
 
 
 MilIndex = Index(Team.MILWAUKEE_BUCKS)

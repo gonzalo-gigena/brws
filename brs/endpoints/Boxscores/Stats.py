@@ -1,8 +1,7 @@
 import re
 
 from brs.endpoints.types_ import GameTables, PeriodType
-from brs.library.errors import InvalidTableName
-from brs.library.http import HTTP, Response
+from brs.library.http import Endpoint, Response
 from brs.library.to_dataframe import convert_to_df
 
 
@@ -61,7 +60,7 @@ class StatsResponse(Response):
         return name_and_tables
 
 
-class GameStats(HTTP):
+class GameStats(Endpoint):
     __filters = []
     __scores = []
 
@@ -70,29 +69,13 @@ class GameStats(HTTP):
         self._endpoint = 'boxscores/{game_reference}.html'.format(
             game_reference=game_reference
         )
-
-        self.get_request()
-
-    def get_request(self):
-        self.send_request()
-        self.__load_response()
-
-    def __load_response(self):
-        self._data = self._response.load_tables()
+        self._send_request()
+        #self.get_request()
         #self.__filters = self._response.get_filters()
         #self.__scores = self._response.get_scores()
-
-    def get_tables(self):
-        return self._data.keys()
 
     def get_filters(self):
         return self.__filters
 
     def get_scores(self):
         return self.__scores
-
-    def get_table(self, table_name):
-        if table_name not in self._data.keys():
-            raise InvalidTableName(table_name)
-
-        return self._data[table_name]

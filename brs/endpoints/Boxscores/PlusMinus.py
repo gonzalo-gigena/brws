@@ -1,4 +1,4 @@
-from brs.library.http import HTTP, Response
+from brs.library.http import Endpoint, Response
 
 
 class PlusMinusResponse(Response):
@@ -12,7 +12,7 @@ class PlusMinusResponse(Response):
         return data
 
 
-class PlusMinus(HTTP):
+class PlusMinus(Endpoint):
 
     def __init__(self, game_reference):
         self._response = PlusMinusResponse
@@ -21,13 +21,3 @@ class PlusMinus(HTTP):
         )
 
         self.get_request()
-
-    def get_request(self):
-        self.send_request()
-        # self.__load_response()
-
-    def __load_response(self):
-        self._data = self._response.load_tables()
-
-    def get_table(self):
-        return self._data

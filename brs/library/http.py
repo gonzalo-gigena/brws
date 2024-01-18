@@ -1,8 +1,11 @@
 from bs4 import BeautifulSoup
 import requests
+from brs.endpoints.types_ import Leagues, Team
 
 from brs.library.debug.debug import DEBUG
+from brs.library.errors import InvalidLeague, InvalidTableName, InvalidTeamAbbreviation, InvalidType
 from brs.library.to_dataframe import convert_to_df, remove_comments
+from brs.library.utils import get_leagues
 
 
 class Response:
@@ -43,21 +46,74 @@ class HTTP:
     _data = {}
     _response = Response
     _endpoint = None
+    _fetched = False
+    
+    def fetched(self):
+        return self._fetched
 
-    def send_request(self):
+    def _send_request(self):
         url = self.__base_url.format(endpoint=self._endpoint)
 
-        debug = DEBUG(self._endpoint.lower(), {}, url)
+        debug = DEBUG(self._endpoint.lower(), url)
         content = debug.get_content()
-        if not content:
-            try:
+        try:
+            if not content:
                 response = requests.get(url=url)
                 url = response.url
                 response.raise_for_status()
+                self._fetched = True
                 content = remove_comments(response.content)
                 debug.save_content(content)
-            except requests.RequestException as e:
-                # Handle request exceptions
-                print(f"Request error: {e}")
+            
+            #self._response = self._response(content=content, url=url)
+            
+        except requests.RequestException as e:
+            # Handle request exceptions
+            print(f"Request error: {e}")
 
-        self._response = self._response(content=content, url=url)
+class Endpoint(HTTP):
+    _table = None
+    _tables = []
+    _extract_links = None
+
+    def _check_league(league, year):
+        if league not in Leagues or league not in get_leagues(year):
+            raise InvalidLeague(league)
+
+    def _check_table(table, tables):
+        if table not in tables:
+            raise InvalidTableName(table)
+        
+    def _check_tables(tables, enum):
+        for table in tables:
+            if table not in enum:
+                raise InvalidTableName(table)
+    
+    def _check_team(team):
+        if team not in Team:
+            raise InvalidTeamAbbreviation(team)
+    
+    def _check_type(type_, table, tables):
+        if type_ not in tables:
+            raise InvalidType(type_, table)
+
+    def get_tables(self):
+        return self._data.keys()
+    
+    def get_table(self, table_name=None):
+        if not table_name:
+            return self._data
+        if table_name not in self._data.keys():
+            raise InvalidTableName(table_name)
+
+        return self._data[table_name]
+    
+    def get_request(self):
+        self._send_request()
+        self._load_response()
+
+    def _load_response(self):
+        if self._table:
+            self._data = self._response.load_table(self._table, self._extract_links)
+        else:
+            self._data = self._response.load_tables(self._tables)

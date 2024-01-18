@@ -3,7 +3,9 @@ import pandas as pd
 
 from brs.endpoints.League.ScheduleByMonth import ScheduleByMonth
 from brs.endpoints.Playoffs import Playoffs
-from utils import req, get_date, get_team, first_elem, get_reference, get_leagues
+from brs.library.constants import SCHEDULE_COL
+from brs.library.utils import get_leagues
+from utils import req, get_date, get_team, first_elem, get_reference
 
 
 def check_integrity():
@@ -55,9 +57,7 @@ def get_schedule():
 
 
 def merge_schedule():
-    columns = ['League', 'Season', 'Date', 'Start (ET)', 'Visitor', 'Visitor PTS', 'Visitor Record', 'Home', 'Home PTS',
-               'Home Record', 'Game Reference', 'OT', 'Attendance', 'Arena']
-    schedule = pd.DataFrame(columns=columns)
+    schedule = pd.DataFrame(columns=SCHEDULE_COL)
 
     files = os.listdir('./schedule_by_month')
 

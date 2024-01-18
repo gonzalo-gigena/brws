@@ -4,7 +4,9 @@ from time import time
 from concurrent.futures import ProcessPoolExecutor
 
 from brs.endpoints.Boxscores.Stats import GameStats
-from utils import req, data_from_table_name, calculate_time
+from brs.library.constants import BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL, BOXSCORES_COMMON_COL
+from brs.library.utils import data_from_table_name
+from utils import req, fetched, calculate_time
 
 def get_games():
     num_requests = 0
@@ -14,46 +16,39 @@ def get_games():
     
     for index in filtered.index:
         game_reference = filtered['Game Reference'][index]
-        path = './games/' + game_reference + '.csv'
-        if not os.path.exists(path):
-            num_requests = req(num_requests)
+        fetched = GameStats(game_reference).fetched()
+        if fetched:
             date = filtered['Date'][index]
             print(date, game_reference)
-            GameStats(game_reference)
-            with open('./games/' + game_reference + '.csv', 'w') as file:
-                pass
+            num_requests = req(num_requests)
 
 
 def create_rows(game_reference):
     stats = GameStats(game_reference)
     print(game_reference)
     
-    basic_columns = ['MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT',
-        'FTA', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-'
-    ]
-    advanced_columns = [
-        'MP', 'TS%', 'eFG%', '3PAr', 'FTr', 'ORB%', 'DRB%', 'TRB%',
-        'AST%', 'STL%', 'BLK%', 'TOV%', 'USG%', 'ORtg', 'DRtg', 'BPM'
-    ]
-    
-    basic = []
-    advanced = []
+    basic_rows = []
+    advanced_rows = []
  
     tables = stats.get_tables()
     for table_name in tables:
         table = stats.get_table(table_name)
         team, period, type_ = data_from_table_name(table_name)
+        
         rows = []
-        row_col = basic_columns if type_ =='basic' else advanced_columns
-        table_col = table.columns
+        row_columns = BOXSCORES_BASIC_COL if type_ =='basic' else BOXSCORES_ADVANCED_COL
+        table_columns = table.columns
+        
         for index in table.index:
-            player_col = 'Starters' if 'Starters' in table_col else 'Player'
+            player_col = 'Starters' if 'Starters' in table_columns else 'Player'
             starter = True if index < 5 else False
             if player_col == 'Player':
                 starter = None
+            
             player_name = table[player_col][index][0]
             player_reference = table[player_col][index][1].replace('.', '/').split('/')[3]
-            
+            mp = table['MP'][index][0]
+
             new_row = {
                 'Player Name': player_name,
                 'Player Reference': player_reference,
@@ -61,39 +56,35 @@ def create_rows(game_reference):
                 'Team': team,
                 'Period': period,
                 'Starter': starter,
+                'MP': mp
             }
 
-            for column in row_col:
-                new_row[column] = None if column not in table_col else table[column][index][0]
+            for column in row_columns:
+                new_row[column] = None if column not in table_columns else table[column][index][0]
             rows.append(new_row)
+        
         if type_ == 'basic':
-            basic = basic + rows
+            basic_rows = basic_rows + rows
         else:
-            advanced = advanced + rows
-    return basic, advanced
+            advanced_rows = advanced_rows + rows
+        
+    return basic_rows, advanced_rows
 
 def game_data():
-    columns_basic = [
-        'Player Name','Player Reference', 'Starter', 'MP', 'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT',
-        'FTA', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-'
-    ]
-    games_basic = pd.DataFrame(columns=columns_basic)
+    games_basic = pd.DataFrame(columns=BOXSCORES_COMMON_COL+BOXSCORES_BASIC_COL)
+    games_advanced = pd.DataFrame(columns=BOXSCORES_COMMON_COL+BOXSCORES_ADVANCED_COL)
     
-    columns_advanced = [
-        'Player Name','Player Reference', 'Starter', 'MP', 'TS%', 'eFG%', '3PAr', 'FTr', 'ORB%', 'DRB%', 'TRB%',
-        'AST%', 'STL%', 'BLK%', 'TOV%', 'USG%', 'ORtg', 'DRtg', 'BPM'
-    ]
-    games_advanced = pd.DataFrame(columns=columns_advanced)
-    
-    fetched_games = [reference.split('.')[0] for reference in os.listdir('./games')][:100]
-    #fetched_games = ['195012170FTW']
+    fetched_games = fetched()
+    fetched_games.sort(reverse=True)
     start_time = time()
-    with ProcessPoolExecutor(max_workers=10) as executor:
+    with ProcessPoolExecutor(max_workers=8) as executor:
         # Submit tasks to the process pool
         new_rows = list(executor.map(create_rows, fetched_games))
         for basic, advanced in new_rows:
-            games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
-            games_advanced = pd.concat([games_advanced, pd.DataFrame(advanced)], ignore_index=True)
+            if len(basic):
+                games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
+            if len(games_advanced):
+                games_advanced = pd.concat([games_advanced, pd.DataFrame(advanced)], ignore_index=True)
 
     games_basic.to_csv('games-basic.csv', index=False)
     games_advanced.to_csv('games-advanced.csv', index=False)
@@ -101,7 +92,7 @@ def game_data():
     print(end_time-start_time)
 
 if __name__ == '__main__':
-    # calculate_time()
+    calculate_time()
     get_games()
     #game_data()
     #calculate_time()

@@ -1,40 +1,22 @@
 from brs.endpoints.types_ import StandingsTables
-from brs.library.errors import InvalidTableName
-from brs.library.http import HTTP
+from brs.library.http import Endpoint
 
 
-class Standings(HTTP):
-    def __init__(self, season_end_year, tables=None):
-        if tables is None:
-            tables = []
-        for elem in tables:
-            if elem not in StandingsTables:
-                raise InvalidTableName(elem)
-        self._endpoint = 'leagues/NBA_{season_end_year}_standings.html'.format(
+class Standings(Endpoint):
+    def __init__(self, league, season_end_year, tables=None):
+        self._check_league(league, season_end_year)
+        self._check_tables(tables, StandingsTables)        
+        
+        
+        self._endpoint = 'leagues/{league}_{season_end_year}_standings.html'.format(
             season_end_year=season_end_year,
         )
-        self.get_request(tables)
-
-    def get_request(self, tables):
-        self.send_request()
-        if not tables:
-            self.__load_response()
+        
+        if tables is not None:
+            self._tables = tables
         else:
-            self.__load_partial_response(tables)
-
-    def __load_response(self):
-        self._data = self._response.load_tables(StandingsTables)
-
-    def __load_partial_response(self, tables):
-        self._data = self._response.load_tables(tables)
-
-    def get_tables(self):
-        return self._data.keys()
-
-    def get_table(self, table_id):
-        if table_id not in StandingsTables and table_id not in self._data.keys():
-            raise InvalidTableName(table_id)
-        return self._data[table_id.name]
+            self._tables = StandingsTables
+        self.get_request(tables)
 
 
 standings = Standings(1950)

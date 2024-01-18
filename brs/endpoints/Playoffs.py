@@ -1,5 +1,4 @@
-from brs.endpoints.types_ import Leagues
-from brs.library.http import HTTP, Response
+from brs.library.http import Endpoint, Response
 import pandas as pd
 
 
@@ -31,7 +30,7 @@ class PlayoffsResponse(Response):
         return data
 
 
-class Playoffs(HTTP):
+class Playoffs(Endpoint):
     def __init__(self, league, season_end_year):
         self._response = PlayoffsResponse
         self._endpoint = 'playoffs/{league}_{season_end_year}.html'.format(
@@ -40,14 +39,3 @@ class Playoffs(HTTP):
         )
 
         self.get_request()
-
-    def get_request(self):
-        self.send_request()
-        self.__load_response()
-
-    def __load_response(self):
-        self._data = self._response.load_tables()
-
-    def get_data(self):
-        return self._data
-

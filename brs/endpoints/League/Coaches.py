@@ -1,25 +1,19 @@
 from brs.endpoints.types_ import LeaguesTables
-from brs.library.http import HTTP
+from brs.library.http import Endpoint
+from brs.library.utils import get_leagues
 
 
-class Coaches(HTTP):
+class Coaches(Endpoint):
 
-    def __init__(self, season_end_year):
-        self._endpoint = 'leagues/NBA_{season_end_year}_coaches.html'.format(
+    def __init__(self, league, season_end_year):
+        self._check_league(league, season_end_year)
+
+        self._endpoint = 'leagues/{league}_{season_end_year}_coaches.html'.format(
             season_end_year=season_end_year,
         )
-
+        
+        self._table = LeaguesTables.COACHES
         self.get_request()
-
-    def get_request(self):
-        self.send_request()
-        self.__load_response()
-
-    def __load_response(self):
-        self._data = self._response.load_table(LeaguesTables.COACHES)
-
-    def get_table(self):
-        return self._data
 
 
 leagueCoaches = Coaches(2024)

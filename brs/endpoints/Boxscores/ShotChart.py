@@ -1,6 +1,6 @@
 import re
 
-from brs.library.http import HTTP, Response
+from brs.library.http import Endpoint, Response
 
 
 class ShotChartResponse(Response):
@@ -17,8 +17,7 @@ class ShotChartResponse(Response):
         return data
 
 
-class ShotChart(HTTP):
-    __filters = []
+class ShotChart(Endpoint):
 
     def __init__(self, game_reference):
         self._response = ShotChartResponse
@@ -27,17 +26,3 @@ class ShotChart(HTTP):
         )
 
         self.get_request()
-
-    def get_request(self):
-        self.send_request()
-        self.__load_response()
-
-    def __load_response(self):
-        self._data = self._response.load_tables()
-
-    def get_data(self):
-        return self._data
-
-
-chart = ShotChart('202012220BRK')
-print(chart.get_data().keys())

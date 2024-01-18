@@ -1,34 +1,22 @@
 from brs.endpoints.types_ import PlayerStatsTables
 from brs.library.constants import PLAYER_STATS_TABLE_ID_TO_URL
-from brs.library.errors import InvalidTableName
-from brs.library.http import HTTP
+from brs.library.http import Endpoint
 
 
-class PlayerStats(HTTP):
-    __table_id = None
+class PlayerStats(Endpoint):
 
-    def __init__(self, season_end_year, table_id):
-        if table_id not in PlayerStatsTables:
-            raise InvalidTableName(table_id)
-        self.__table_id = table_id
+    def __init__(self, league, season_end_year, table_id):
+        self._check_league(league, season_end_year)
+        self._check_table(table_id, PlayerStatsTables)
 
         table_url = PLAYER_STATS_TABLE_ID_TO_URL[table_id.value]
-        self._endpoint = 'leagues/NBA_{season_end_year}_{table_url}.html'.format(
+        self._endpoint = 'leagues/{league}_{season_end_year}_{table_url}.html'.format(
             season_end_year=season_end_year,
             table_url=table_url,
         )
 
+        self._table = table_id
         self.get_request()
-
-    def get_request(self):
-        self.send_request()
-        self.__load_response()
-
-    def __load_response(self):
-        self._data = self._response.load_table(self.__table_id)
-
-    def get_table(self):
-        return self._data
 
 
 for table in PlayerStatsTables:
