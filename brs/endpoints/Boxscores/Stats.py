@@ -62,15 +62,14 @@ class StatsResponse(Response):
 
 
 class GameStats(Endpoint):
-    __filters = []
-    __scores = []
 
     def __init__(self, game_reference, load=False, rewrite=False):
-        self._response = StatsResponse
-        
-        self._endpoint = 'boxscores/{game_reference}.html'.format(
+        self.__scores = []
+        self.__filters = []
+        endpoint = 'boxscores/{game_reference}.html'.format(
             game_reference=game_reference
         )
+        super().__init__(endpoint, response=StatsResponse)
         
         self.get_request(load, rewrite)
         #self.__filters = self._response.get_filters()

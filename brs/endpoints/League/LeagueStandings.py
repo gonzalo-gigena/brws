@@ -3,20 +3,16 @@ from brs.library.endpoint import Endpoint
 
 
 class Standings(Endpoint):
-    def __init__(self, league, season_end_year, tables=None):
+    def __init__(self, league, season_end_year, tables=None, load=False, rewrite=False):
         self._check_league(league, season_end_year)
         self._check_tables(tables, StandingsTables)        
         
-        
-        self._endpoint = 'leagues/{league}_{season_end_year}_standings.html'.format(
+        endpoint = 'leagues/{league}_{season_end_year}_standings.html'.format(
             season_end_year=season_end_year,
         )
-        
-        if tables is not None:
-            self._tables = tables
-        else:
-            self._tables = StandingsTables
-        self.get_request(tables)
+        super().__init__(endpoint, tables=tables or StandingsTables)
+
+        self.get_request(load, rewrite)
 
 
 standings = Standings(1950)

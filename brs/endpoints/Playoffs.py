@@ -33,11 +33,11 @@ class PlayoffsResponse(Response):
 
 
 class Playoffs(Endpoint):
-    def __init__(self, league, season_end_year):
-        self._response = PlayoffsResponse
-        self._endpoint = 'playoffs/{league}_{season_end_year}.html'.format(
+    def __init__(self, league, season_end_year, load=False, rewrite=False):
+        endpoint = 'playoffs/{league}_{season_end_year}.html'.format(
             league=league,
             season_end_year=season_end_year
         )
-
-        self.get_request()
+        super().__init__(endpoint, response=PlayoffsResponse)
+        
+        self.get_request(load, rewrite)

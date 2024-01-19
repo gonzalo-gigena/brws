@@ -20,10 +20,11 @@ class ShotChartResponse(Response):
 
 class ShotChart(Endpoint):
 
-    def __init__(self, game_reference):
-        self._response = ShotChartResponse
-        self._endpoint = 'boxscores/shot-chart/{game_reference}.html'.format(
+    def __init__(self, game_reference, load=False, rewrite=False):
+        endpoint = 'boxscores/shot-chart/{game_reference}.html'.format(
             game_reference=game_reference
         )
+        super().__init__(endpoint, response=ShotChartResponse)
+        
+        self.get_request(load, rewrite)
 
-        self.get_request()

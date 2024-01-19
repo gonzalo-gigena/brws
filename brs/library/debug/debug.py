@@ -1,46 +1,32 @@
 import os
 
+from brs.library.errors import EmptyContent
 
 class DEBUG:
-    DEBUG = True
-    file_path = None
-    directory_name = 'debug_storage'
+    __DIRECTORY_NAME = 'debug_storage'
 
-    def __init__(self, endpoint, base_url, rewrite):
+    def __init__(self, endpoint):
         self.endpoint = endpoint
-        self.base_url = base_url
-        self.rewrite = rewrite
-
-        file_name = "{}.txt".format(
-            '-'.join(self.endpoint.split('/'))
-        )
-
-        file_path = os.path.join(
-            os.path.dirname(os.path.abspath(__file__)), self.directory_name
-        )
-
+        self.__file_name = "{}.txt".format('-'.join(self.endpoint.split('/')))
+        self.__file_path = self._create_directory()
+    
+    def _create_directory(self):
+        file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), self.__DIRECTORY_NAME)
         if not os.path.exists(file_path):
             os.makedirs(file_path)
-        self.file_path = os.path.join(file_path, file_name)
-        
+        return os.path.join(file_path, self.__file_name)
+
     def get_content(self):
         contents = None
-        
-        if self.rewrite:
-            return contents
-        
-        if self.DEBUG:
-            if os.path.isfile(self.file_path):
-                f = open(self.file_path, "r")
+        if os.path.isfile(self.__file_path):
+            with open(self.__file_path, "r") as f:
                 contents = f.read()
-                f.close()
-
+            if contents is None or len(contents) == 0:
+                raise EmptyContent(True)
         return contents
 
     def save_content(self, content):
-        if self.DEBUG or self.rewrite:
-            if content is None or len(content) == 0:
-                raise Exception("No content to save")
-            f = open(self.file_path, "w")
+        if content is None or len(content) == 0:
+            raise EmptyContent(False)
+        with open(self.__file_path, "w") as f:
             f.write(content)
-            f.close()

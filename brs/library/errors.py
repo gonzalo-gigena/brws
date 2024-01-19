@@ -69,3 +69,9 @@ class InvalidMonth(Exception):
     def __init__(self, month):
         message = "Month {month} is invalid".format(month=month)
         super().__init__(message)
+
+class EmptyContent(Exception):
+    def __init__(self, load):
+        s = 'load' if load else 'save'
+        message = "No content to {s}"
+        super().__init__(message)

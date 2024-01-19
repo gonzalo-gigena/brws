@@ -5,9 +5,11 @@ from brs.library.utils import get_leagues
 
 
 class Endpoint(HTTP):
-    _table = None
-    _tables = {}
-    _extract_links = None
+    def __init__(self, endpoint, response=None, table=None, tables=None, extract_links=None):
+        super().__init__(endpoint, response)
+        self._table = table
+        self._tables = tables
+        self._extract_links = extract_links
 
     def _check_league(self, league, year):
         if league not in Leagues or league not in get_leagues(year):

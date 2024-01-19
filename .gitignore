@@ -244,3 +244,6 @@ fabric.properties
 /game*/
 /schedule_by_month
 *.csv
+
+# Ignore .DS_STORE files
+.DS_STORE

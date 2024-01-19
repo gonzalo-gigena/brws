@@ -3,17 +3,15 @@ from brs.library.endpoint import Endpoint
 
 
 class Player(Endpoint):
-    def __init__(self, player_reference, tables=None):
+    def __init__(self, player_reference, tables=None, load=False, rewrite=False):
         self._check_tables(tables, PlayersTable)
 
-        self._endpoint = 'players/a/{player_reference}.html'.format(
+        endpoint = 'players/a/{player_reference}.html'.format(
             player_reference=player_reference,
         )
-        if tables is not None:
-            self._tables = tables
-        else:
-            self._tables = PlayersTable
-        self.get_request()
+        super().__init__(endpoint, tabls=tables or PlayersTable)
+
+        self.get_request(load, rewrite)
 
 
 Kareem = Player('abdulka01', [PlayersTable.SALARY])

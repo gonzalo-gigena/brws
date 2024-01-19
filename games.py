@@ -13,7 +13,6 @@ def get_games():
     schedule = pd.read_csv('./schedule.csv')
     filtered = schedule[schedule['Game Reference'].notna()]
     filtered = filtered.sort_values(by='Date', ascending=False)
-
     for index in filtered.index:
         game_reference = filtered['Game Reference'][index]
         was_fetched = GameStats(game_reference).fetched()
@@ -81,9 +80,6 @@ def game_data():
     start_time = time()
 
     new_rows = Parallel(n_jobs=-1)(delayed(create_rows)(game_reference) for game_reference in fetched_games[:100])
-    # with ProcessPoolExecutor(max_workers=8) as executor:
-    #    # Submit tasks to the process pool
-    #    new_rows = list(executor.map(create_rows, fetched_games))
     for basic, advanced in new_rows:
         if len(basic):
             games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
@@ -98,6 +94,6 @@ def game_data():
 
 
 if __name__ == '__main__':
-    calculate_time()
+    #calculate_time()
     get_games()
     # game_data()

@@ -15,10 +15,10 @@ class PBPResponse(Response):
 
 class PBP(Endpoint):
 
-    def __init__(self, game_reference):
-        self._response = PBPResponse
-        self._endpoint = 'boxscores/pbp/{game_reference}.html'.format(
+    def __init__(self, game_reference, load=False, rewrite=False):
+        endpoint = 'boxscores/pbp/{game_reference}.html'.format(
             game_reference=game_reference
         )
+        super().__init__(endpoint, response=PBPResponse)
 
-        self.get_request()
+        self.get_request(load, rewrite)
