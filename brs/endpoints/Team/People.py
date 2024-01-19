@@ -1,6 +1,6 @@
 from brs.endpoints.types_ import Team, TeamPeopleTables
 from brs.library.constants import PEOPLE_TABLE_ID_TO_URL
-from brs.library.http import Endpoint
+from brs.library.endpoint import Endpoint
 
 
 class People(Endpoint):

@@ -1,5 +1,7 @@
-from brs.library.http import Endpoint, Response
 import pandas as pd
+
+from brs.library.response import Response
+from brs.library.endpoint import Endpoint
 
 
 class PlayoffsResponse(Response):

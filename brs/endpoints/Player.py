@@ -1,5 +1,5 @@
 from brs.endpoints.types_ import PlayersTable
-from brs.library.http import Endpoint
+from brs.library.endpoint import Endpoint
 
 
 class Player(Endpoint):

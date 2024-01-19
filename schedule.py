@@ -4,7 +4,7 @@ import pandas as pd
 from brs.endpoints.League.ScheduleByMonth import ScheduleByMonth
 from brs.endpoints.Playoffs import Playoffs
 from brs.library.constants import SCHEDULE_COL
-from brs.library.utils import get_leagues
+from brs.library.utils import data_from_file_name, get_leagues
 from utils import req, get_date, get_team, first_elem, get_reference
 
 
@@ -61,22 +61,25 @@ def merge_schedule():
 
     files = os.listdir('./schedule_by_month')
 
+    df_playoffs = pd.read_csv('./playoffs.csv')
+    playoffs_games = df_playoffs['Game Reference'].values
+
     for file in files:
+        print(file)
         new_rows = []
         df = pd.read_csv('./schedule_by_month/' + file)
-        df_playoffs = pd.read_csv('./playoffs.csv')
-        print(file)
-        splits = file.split('-')
-        league = splits[0]
-        year = int(splits[1])
-        season = f'{year - 1}-{year}'
+
+        league, season = data_from_file_name(file)
+
         for index in df.index:
             game_reference = get_reference(df[' '][index])
             playoffs = False
             series = None
-            if game_reference in df_playoffs['Game Reference'].values:
+            
+            if game_reference in playoffs_games:
                 playoffs = True
                 series = df_playoffs.loc[df_playoffs['Game Reference'] == game_reference, 'Series'].values[0]
+            
             new_row = {
                 'League': league,
                 'Season': season,
@@ -96,13 +99,15 @@ def merge_schedule():
                 'Series': series
             }
             new_rows.append(new_row)
+
         schedule = pd.concat([schedule, pd.DataFrame(new_rows)], ignore_index=True)
+    
     schedule = schedule.sort_values(by='Date', ascending=False)
     schedule.to_csv('schedule.csv', index=False)
 
 
-# check_integrity()
-#get_schedule()
-
-#get_playoffs()
-merge_schedule()
+if __name__ == '__main__':
+    # check_integrity()
+    #get_schedule()
+    #get_playoffs()
+    merge_schedule()

@@ -1,6 +1,7 @@
 import re
 
-from brs.library.http import Endpoint, Response
+from brs.library.response import Response
+from brs.library.endpoint import Endpoint
 
 
 class ShotChartResponse(Response):

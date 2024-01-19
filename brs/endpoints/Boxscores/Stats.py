@@ -1,7 +1,8 @@
 import re
 
 from brs.endpoints.types_ import GameTables, PeriodType
-from brs.library.http import Endpoint, Response
+from brs.library.response import Response
+from brs.library.endpoint import Endpoint
 from brs.library.to_dataframe import convert_to_df
 
 
@@ -22,7 +23,7 @@ class StatsResponse(Response):
         scores = [div.find_next_sibling('div').get_text(strip=True) for div in score_divs]
         return scores
 
-    def load_tables(self):
+    def load_tables(self, tables):
         data = {}
         # simple_tables = [GameTables.LINE_SCORE, GameTables.FOUR_FACTORS]
         # for table in simple_tables:
@@ -64,13 +65,14 @@ class GameStats(Endpoint):
     __filters = []
     __scores = []
 
-    def __init__(self, game_reference):
+    def __init__(self, game_reference, load=False, rewrite=False):
         self._response = StatsResponse
+        
         self._endpoint = 'boxscores/{game_reference}.html'.format(
             game_reference=game_reference
         )
-        self._send_request()
-        #self.get_request()
+        
+        self.get_request(load, rewrite)
         #self.__filters = self._response.get_filters()
         #self.__scores = self._response.get_scores()
 

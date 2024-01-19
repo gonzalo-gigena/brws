@@ -3,7 +3,7 @@ from time import sleep
 import pandas as pd
 import ast
 
-SLEEP_TIME = 70
+SLEEP_TIME = 65
 DEBUG_STORAGE = './brs/library/debug/debug_storage'
 
 
@@ -14,13 +14,34 @@ def req(num_request):
         sleep(SLEEP_TIME)
     return count
 
+
+def last_3_to_upper(original_string):
+    # Slice the string up to the last 3 characters
+    first_part = original_string[:-3]
+
+    # Convert the last 3 characters to uppercase
+    last_part_upper = original_string[-3:].upper()
+
+    # Concatenate the two parts
+    result_string = first_part + last_part_upper
+    return result_string
+
+
+def is_file_empty(file_path):
+    return os.path.getsize(file_path) == 0
+
+
 def fetched():
     games = []
     for root, dirs, files in os.walk(DEBUG_STORAGE):
         for file in files:
+            #path = os.path.join(root, file)
+            #if is_file_empty(path):
+            #    os.remove(path)
+            #    continue
             parts = file.replace('.', '-').split('-')
             if parts[0] == 'boxscores':
-                games.append(parts[1])
+                games.append(last_3_to_upper(parts[1]))
     return games
 
 
@@ -28,7 +49,7 @@ def calculate_time():
     df = pd.read_csv('./schedule.csv')
     filtered = df[df['Game Reference'].notna()]
     num_of_games = len(filtered)
-    
+
     fetched_games = len(fetched())
 
     print(f'Total number of games {num_of_games}')

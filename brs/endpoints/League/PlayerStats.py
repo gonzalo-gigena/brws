@@ -1,6 +1,6 @@
 from brs.endpoints.types_ import PlayerStatsTables
 from brs.library.constants import PLAYER_STATS_TABLE_ID_TO_URL
-from brs.library.http import Endpoint
+from brs.library.endpoint import Endpoint
 
 
 class PlayerStats(Endpoint):

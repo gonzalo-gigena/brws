@@ -22,3 +22,14 @@ def data_from_table_name(table_name):
     type_ = parts [3]
     
     return team, period, type_
+
+# For Schedule
+def data_from_file_name(file):
+    parts = file.split('-')
+    
+    league = parts[0]
+    year = int(parts[1])
+    season = f'{year - 1}-{year}'
+
+    return league, season
+    
