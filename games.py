@@ -94,6 +94,6 @@ def game_data():
 
 
 if __name__ == '__main__':
-    #calculate_time()
+    calculate_time()
     get_games()
     # game_data()

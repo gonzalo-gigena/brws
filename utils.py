@@ -3,7 +3,7 @@ from time import sleep
 import pandas as pd
 import ast
 
-SLEEP_TIME = 65
+SLEEP_TIME = 70
 DEBUG_STORAGE = './brs/library/debug/debug_storage'
 
 

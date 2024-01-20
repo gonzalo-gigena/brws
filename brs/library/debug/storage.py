@@ -2,8 +2,8 @@ import os
 
 from brs.library.errors import EmptyContent
 
-class DEBUG:
-    __DIRECTORY_NAME = 'debug_storage'
+class Storage:
+    __DIRECTORY_NAME = 'storage'
 
     def __init__(self, endpoint):
         self.endpoint = endpoint
@@ -16,7 +16,7 @@ class DEBUG:
             os.makedirs(file_path)
         return os.path.join(file_path, self.__file_name)
 
-    def get_content(self):
+    def get(self):
         contents = None
         if os.path.isfile(self.__file_path):
             with open(self.__file_path, "r") as f:
@@ -25,7 +25,7 @@ class DEBUG:
                 raise EmptyContent(True)
         return contents
 
-    def save_content(self, content):
+    def save(self, content):
         if content is None or len(content) == 0:
             raise EmptyContent(False)
         with open(self.__file_path, "w") as f:
