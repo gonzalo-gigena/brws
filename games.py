@@ -95,5 +95,7 @@ def game_data():
 
 if __name__ == '__main__':
     calculate_time()
-    get_games()
+    GameStats('202401130MEM')
+    #fetched()
+    #get_games()
     # game_data()

@@ -5,8 +5,8 @@ from brs.library.utils import get_leagues
 
 
 class Endpoint(HTTP):
-    def __init__(self, endpoint, response=None, table=None, tables=None, extract_links=None):
-        super().__init__(endpoint, response)
+    def __init__(self, endpoint, output, response=None, table=None, tables=None, extract_links=None):
+        super().__init__(endpoint, response, output)
         self._table = table
         self._tables = tables
         self._extract_links = extract_links

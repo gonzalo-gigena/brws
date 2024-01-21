@@ -4,7 +4,7 @@ import pandas as pd
 import ast
 
 SLEEP_TIME = 70
-DEBUG_STORAGE = './brs/library/debug/debug_storage'
+STORAGE_DIRECTORY = './storage'
 
 
 def req(num_request):
@@ -33,15 +33,15 @@ def is_file_empty(file_path):
 
 def fetched():
     games = []
-    for root, dirs, files in os.walk(DEBUG_STORAGE):
+    for root, dirs, files in os.walk(STORAGE_DIRECTORY):
         for file in files:
-            #path = os.path.join(root, file)
-            #if is_file_empty(path):
-            #    os.remove(path)
-            #    continue
-            parts = file.replace('.', '-').split('-')
+            path = os.path.join(root, file)
+            if is_file_empty(path):
+                print(f'Empty file: {file}')
+                continue
+            parts = file.split('-')
             if parts[0] == 'boxscores':
-                games.append(last_3_to_upper(parts[1]))
+                games.append(last_3_to_upper(parts[1].split('.')[0]))
     return games
 
 
