@@ -13,7 +13,6 @@ class Storage:
     
     def _create_directory(self):
         file_path = os.path.join(self.output, self.__DIRECTORY_NAME)
-        print(file_path)
         if not os.path.exists(file_path):
             os.makedirs(file_path)
         return os.path.join(file_path, self.__file_name)

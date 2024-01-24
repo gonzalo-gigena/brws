@@ -23,7 +23,7 @@ def get_games():
 
 
 def create_rows(game_reference):
-    stats = GameStats(game_reference)
+    stats = GameStats(game_reference, load=True)
     print(game_reference)
 
     basic_rows = []
@@ -62,12 +62,10 @@ def create_rows(game_reference):
             for column in row_columns:
                 new_row[column] = None if column not in table_columns else table[column][index][0]
             rows.append(new_row)
-
         if type_ == 'basic':
             basic_rows = basic_rows + rows
         else:
             advanced_rows = advanced_rows + rows
-
     return basic_rows, advanced_rows
 
 
@@ -76,14 +74,14 @@ def game_data():
     games_advanced = pd.DataFrame(columns=BOXSCORES_COMMON_COL + BOXSCORES_ADVANCED_COL)
 
     fetched_games = fetched()
-    fetched_games.sort()
+    fetched_games.sort(reverse=True)
     start_time = time()
 
     new_rows = Parallel(n_jobs=-1)(delayed(create_rows)(game_reference) for game_reference in fetched_games[:100])
     for basic, advanced in new_rows:
         if len(basic):
             games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
-        if len(games_advanced):
+        if len(advanced):
             games_advanced = pd.concat([games_advanced, pd.DataFrame(advanced)], ignore_index=True)
 
     games_basic.to_csv('basic.csv', index=False)
@@ -95,7 +93,6 @@ def game_data():
 
 if __name__ == '__main__':
     calculate_time()
-    GameStats('202401130MEM')
     #fetched()
-    #get_games()
-    # game_data()
+    get_games()
+    #game_data()

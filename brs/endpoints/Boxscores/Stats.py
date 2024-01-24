@@ -69,7 +69,7 @@ class GameStats(Endpoint):
         endpoint = 'boxscores/{game_reference}.html'.format(
             game_reference=game_reference
         )
-        super().__init__(endpoint, output, response=StatsResponse,)
+        super().__init__(endpoint, output, response=StatsResponse)
         self.get_request(load, rewrite)
         #self.__filters = self._response.get_filters()
         #self.__scores = self._response.get_scores()
