@@ -3,7 +3,7 @@ from brws.endpoints.Boxscores.Stats import GameStats
 
 def test_game_stats():
     game_reference = '202401170TOR'
-    game = GameStats(game_reference, load=True, rewrite=True)
+    game = GameStats(game_reference, load=True)
     assert game.get_scores() == ['24-17', '16-25']
     
     tables = game.get_tables()
