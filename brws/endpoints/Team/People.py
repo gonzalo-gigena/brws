@@ -4,20 +4,17 @@ from brws.library.endpoint import Endpoint
 
 
 class People(Endpoint):
-    __table_id = None
 
-    def __init__(self, team, table_id):
+    def __init__(self, team, table_id, output=None, load=False, rewrite=False):
         self._check_team(team)
         self._check_table(table_id, TeamPeopleTables)
 
         table_url = PEOPLE_TABLE_ID_TO_URL[table_id.value]
-        self._endpoint = 'teams/{team}/{table_url}.html'.format(
-            team=team,
-            table_url=table_url,
-        )
+        self._endpoint = f'teams/{team}/{table_url}.html'
+        super().__init__(output)
 
         self._table = table_id
-        self.get_request()
+        self.get_request(load, rewrite)
 
 for table in TeamPeopleTables:
     MilYByY = People(Team.MILWAUKEE_BUCKS, table)

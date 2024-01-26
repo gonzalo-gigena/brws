@@ -30,5 +30,5 @@ class Response:
                 data[table_id.name] = df_table
             except Exception as e:
                 # Handle specific exceptions if needed
-                print(f"Error loading table {table_id.name}: {e}")
+                print(f'Error loading table {table_id.name}: {e}')
         return data

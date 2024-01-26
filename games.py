@@ -1,5 +1,5 @@
-import pandas as pd
 from time import time
+import pandas as pd
 from joblib import Parallel, delayed
 
 from brws.endpoints.Boxscores.Stats import GameStats
@@ -41,13 +41,13 @@ def create_rows(game_reference):
         for index in table.index:
             # Old games have a column named Players instead of starters
             player_col = 'Starters' if 'Starters' in table_columns else 'Player'
-            starter = True if index < 5 else False
+            starter = index < 5
             if player_col == 'Player':
                 starter = None
 
             player_name = table[player_col][index][0]
             player_reference = table[player_col][index][1].replace('.', '/').split('/')[3]
-            mp = table['MP'][index][0]
+            minutes_played = table['MP'][index][0]
 
             new_row = {
                 'Player Name': player_name,
@@ -56,7 +56,7 @@ def create_rows(game_reference):
                 'Team': team,
                 'Period': period,
                 'Starter': starter,
-                'MP': mp
+                'MP': minutes_played
             }
 
             for column in row_columns:

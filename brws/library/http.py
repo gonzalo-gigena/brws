@@ -1,6 +1,6 @@
-import requests
+import inspect
 import os
-import inspect 
+import requests
 
 from brws.library.response import Response
 from brws.library.storage import Storage
@@ -9,10 +9,10 @@ from brws.library.to_dataframe import remove_comments
 
 class HTTP:
     __BASE_URL = 'https://www.basketball-reference.com/{endpoint}'
+    _endpoint = None
 
-    def __init__(self, endpoint, response, output):
+    def __init__(self, response, output):
         self._output = output or self._calling_directory()
-        self._endpoint = endpoint
         self._fetched = False
         self._response = response or Response
         self._data = None
@@ -21,15 +21,15 @@ class HTTP:
 
     def fetched(self):
         return self._fetched
-    
+
     def _write_request(self):
-        response = requests.get(url=self._url)
+        response = requests.get(url=self._url, timeout=10)
         response.raise_for_status()
         content = remove_comments(response.content)
         self._storage.save(content)
         self._fetched = True
         return content
-    
+
     def _load_request(self):
         content = self._storage.get()
         if not content:

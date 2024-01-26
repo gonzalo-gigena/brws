@@ -3,15 +3,14 @@ from brws.library.endpoint import Endpoint
 
 
 class Draft(Endpoint):
-    def __init__(self, team):
+    def __init__(self, team, output=None, load=False, rewrite=False):
         self._check_team(team)
 
-        self._endpoint = 'teams/{team}/draft.html'.format(
-            team=team,
-        )
+        self._endpoint = f'teams/{team}/draft.html'
+        super().__init__(output)
 
         self._table = TeamDraftTable.DRAFT
-        self.get_request()
+        self.get_request(load, rewrite)
 
 
 MilDraft = Draft(Team.MILWAUKEE_BUCKS)

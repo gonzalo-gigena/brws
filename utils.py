@@ -1,7 +1,7 @@
 import os
 from time import sleep
-import pandas as pd
 import ast
+import pandas as pd
 
 SLEEP_TIME = 70
 STORAGE_DIRECTORY = './storage'
@@ -33,7 +33,7 @@ def is_file_empty(file_path):
 
 def fetched():
     games = []
-    for root, dirs, files in os.walk(STORAGE_DIRECTORY):
+    for root, _, files in os.walk(STORAGE_DIRECTORY):
         for file in files:
             path = os.path.join(root, file)
             if is_file_empty(path):
@@ -56,7 +56,7 @@ def calculate_time():
     print(f'Total number of games fetched {fetched_games}')
     print(f'{(fetched_games / num_of_games) * 100:.2f}%')
 
-    seconds = ((num_of_games - fetched_games) / 20 * SLEEP_TIME)
+    seconds = (num_of_games - fetched_games) / 20 * SLEEP_TIME
     hours = int(seconds // 3600)
     minutes = int((seconds % 3600) // 60)
     seconds = int(seconds % 60)

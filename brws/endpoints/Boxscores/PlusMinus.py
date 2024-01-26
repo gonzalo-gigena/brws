@@ -14,11 +14,8 @@ class PlusMinusResponse(Response):
 
 class PlusMinus(Endpoint):
 
-    def __init__(self, game_reference, load=False, rewrite=False):
-        endpoint = 'boxscores/pbp/{game_reference}.html'.format(
-            game_reference=game_reference
-        )
-        super().__init__(endpoint, response=PlusMinusResponse)
+    def __init__(self, game_reference, output=None, load=False, rewrite=False):
+        self._endpoint = f'boxscores/pbp/{game_reference}.html'
+        super().__init__(output, response=PlusMinusResponse)
 
         self.get_request(load, rewrite)
-
