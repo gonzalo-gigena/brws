@@ -1,0 +1,32 @@
+from brws.endpoints.types_ import PlayerStatsTables, TeamPeopleTables
+
+PLAYER_STATS_TABLE_ID_TO_URL = {
+    PlayerStatsTables.TOTALS.value: 'totals',
+    PlayerStatsTables.PER_GAME.value: 'per_game',
+    PlayerStatsTables.PER_36_MIN.value: 'per_minute',
+    PlayerStatsTables.PER_100_POSS.value: 'per_poss',
+    PlayerStatsTables.ADVANCED.value: 'advanced',
+    PlayerStatsTables.PLAY_BY_PLAY.value: 'play-by-play',
+    PlayerStatsTables.SHOOTING.value: 'shooting',
+    PlayerStatsTables.ADJUSTED_SHOOTING.value: 'adj_shooting'
+}
+
+PEOPLE_TABLE_ID_TO_URL = {
+    TeamPeopleTables.PLAYERS.value: 'players',
+    TeamPeopleTables.COACHES.value: 'coaches',
+    TeamPeopleTables.EXECUTIVES.value: 'executives',
+}
+
+BOXSCORES_COMMON_COL = ['Player Name','Player Reference', 'Starter', 'MP']
+
+BOXSCORES_BASIC_COL = [
+    'FG', 'FGA', 'FG%', '3P', '3PA', '3P%', 'FT', 'FTA', 'FT%', 'ORB', 'DRB', 'TRB', 'AST', 'STL', 'BLK', 'TOV', 'PF', 'PTS', '+/-'
+]
+
+BOXSCORES_ADVANCED_COL = [
+    'TS%', 'eFG%', '3PAr', 'FTr', 'ORB%', 'DRB%', 'TRB%', 'AST%', 'STL%', 'BLK%', 'TOV%', 'USG%', 'ORtg', 'DRtg', 'BPM'
+]
+
+SCHEDULE_COL = [
+    'League', 'Season', 'Date', 'Start (ET)', 'Visitor', 'Visitor PTS', 'Visitor Record', 'Home', 'Home PTS', 'Home Record', 'Game Reference', 'OT', 'Attendance', 'Arena'
+]
