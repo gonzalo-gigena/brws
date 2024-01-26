@@ -107,8 +107,8 @@ class GameTables(CustomEnum):
 
 
 class Location(CustomEnum):
-    HOME = "home"
-    AWAY = "away"
+    HOME = 'home'
+    AWAY = 'away'
 
 
 class PeriodType(CustomEnum):

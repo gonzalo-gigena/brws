@@ -26,7 +26,7 @@ def set_rank_as_index(df):
 
 def get_columns(table):
     columns = []
-    elements = table.find_all('th', attrs={"scope": "col"})
+    elements = table.find_all('th', attrs={'scope': 'col'})
     for elem in elements:
         column = elem.text
         columns.append(column)

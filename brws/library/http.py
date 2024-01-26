@@ -9,10 +9,10 @@ from brws.library.to_dataframe import remove_comments
 
 class HTTP:
     __BASE_URL = 'https://www.basketball-reference.com/{endpoint}'
+    _endpoint = None
 
-    def __init__(self, endpoint, response, output):
+    def __init__(self, response, output):
         self._output = output or self._calling_directory()
-        self._endpoint = endpoint
         self._fetched = False
         self._response = response or Response
         self._data = None
