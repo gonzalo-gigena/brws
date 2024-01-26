@@ -1,0 +1,10 @@
+
+# Same as Black.
+line-length = 120
+indent-width = 4
+
+fixable = ['ALL']
+
+ignore = [
+    'E722'    # Do not use bare `except`
+]
