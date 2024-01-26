@@ -5,7 +5,8 @@ from brws.library.endpoint import Endpoint
 class Index(Endpoint):
 
     def __init__(self, load=False, rewrite=False):
-        super().__init__('leagues', table=LeaguesTables.INDEX)
+        self._endpoint = 'leagues'
+        super().__init__(table=LeaguesTables.INDEX)
 
         self.get_request(load, rewrite)
 

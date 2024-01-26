@@ -5,8 +5,8 @@ from brws.library.utils import get_leagues
 
 
 class Endpoint(HTTP):
-    def __init__(self, endpoint, output, response=None, table=None, tables=None, extract_links=None):
-        super().__init__(endpoint, response, output)
+    def __init__(self, output, response=None, table=None, tables=None, extract_links=None):
+        super().__init__(response, output)
         self._table = table
         self._tables = tables
         self._extract_links = extract_links
@@ -42,6 +42,9 @@ class Endpoint(HTTP):
             raise InvalidTableName(table_name)
 
         return self._data[table_name]
+
+    def load(self):
+        self._load_response()
 
     def get_request(self, load, rewrite):
         self._send_request(rewrite)

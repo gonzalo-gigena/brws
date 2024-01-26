@@ -1,6 +1,6 @@
 import os
 
-from brs.library.errors import EmptyContent
+from brws.library.errors import EmptyContent
 
 class Storage:
     __DIRECTORY_NAME = 'storage'

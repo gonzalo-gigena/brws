@@ -17,12 +17,8 @@ class ScheduleByMonth(Endpoint):
         self._check_league(league, season_end_year)
 
         month_suffix = '-{month}'.format(month=month) if month else ''
-        endpoint = 'leagues/{league}_{season_end_year}_games{month_suffix}.html'.format(
-            league=league,
-            season_end_year=season_end_year,
-            month_suffix=month_suffix
-        )
-        super().__init__(endpoint, output, table=LeaguesTables.SCHEDULE, extract_links='body', response=ScheduleByMonthResponse)
+        self._endpoint = f'leagues/{league}_{season_end_year}_games{month_suffix}.html'
+        super().__init__(output, table=LeaguesTables.SCHEDULE, extract_links='body', response=ScheduleByMonthResponse)
         
         self.get_request(load, rewrite)
         self.__months = self._response.get_months()
