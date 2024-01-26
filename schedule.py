@@ -51,7 +51,7 @@ def get_schedule():
 
                 if not os.path.exists(path):
                     num_requests = req(num_requests)
-                    schedule = ScheduleByMonth(league, year, month)
+                    schedule = ScheduleByMonth(league, year, month, rewrite=True, load=True)
                     table = schedule.get_table()
                     table.to_csv(path)
 
@@ -108,6 +108,6 @@ def merge_schedule():
 
 if __name__ == '__main__':
     # check_integrity()
-    #get_schedule()
+    get_schedule()
     #get_playoffs()
     merge_schedule()

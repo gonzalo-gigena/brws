@@ -12,7 +12,7 @@ class ScheduleByMonthResponse(Response):
 class ScheduleByMonth(Endpoint):
     __months = []
 
-    def __init__(self, league, season_end_year, month=None, load=False, rewrite=False):
+    def __init__(self, league, season_end_year, month=None, output=None, source=None, load=False, rewrite=False):
         
         self._check_league(league, season_end_year)
 
@@ -22,7 +22,7 @@ class ScheduleByMonth(Endpoint):
             season_end_year=season_end_year,
             month_suffix=month_suffix
         )
-        super().__init__(endpoint, table=LeaguesTables.SCHEDULE, extract_links='body', response=ScheduleByMonthResponse)
+        super().__init__(endpoint, output, table=LeaguesTables.SCHEDULE, extract_links='body', response=ScheduleByMonthResponse)
         
         self.get_request(load, rewrite)
         self.__months = self._response.get_months()
