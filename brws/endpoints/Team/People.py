@@ -5,7 +5,7 @@ from brws.library.endpoint import Endpoint
 
 class People(Endpoint):
 
-    def __init__(self, team, table_id, output=None, source=None, load=False, rewrite=False):
+    def __init__(self, team, table_id, output=None, load=False, rewrite=False):
         self._check_team(team)
         self._check_table(table_id, TeamPeopleTables)
 

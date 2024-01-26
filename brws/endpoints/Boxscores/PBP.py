@@ -1,5 +1,5 @@
-from brws.library.response import Response
 from brws.library.endpoint import Endpoint
+from brws.library.response import Response
 
 
 class PBPResponse(Response):
@@ -15,7 +15,7 @@ class PBPResponse(Response):
 
 class PBP(Endpoint):
 
-    def __init__(self, game_reference, output=None, source=None, load=False, rewrite=False):
+    def __init__(self, game_reference, output=None, load=False, rewrite=False):
         self._endpoint = f'boxscores/pbp/{game_reference}.html'
         super().__init__(output, response=PBPResponse)
 

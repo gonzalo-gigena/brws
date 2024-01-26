@@ -4,7 +4,7 @@ from brws.library.endpoint import Endpoint
 
 class Stats(Endpoint):
 
-    def __init__(self, team, season_end_year, tables=None, output=None, source=None, load=False, rewrite=False):
+    def __init__(self, team, season_end_year, tables=None, output=None, load=False, rewrite=False):
         self._check_team(team)
         self._check_tables(tables, TeamTables)
 

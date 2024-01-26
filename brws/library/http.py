@@ -1,6 +1,6 @@
 import requests
 import os
-import inspect 
+import inspect
 
 from brws.library.response import Response
 from brws.library.storage import Storage
@@ -21,7 +21,7 @@ class HTTP:
 
     def fetched(self):
         return self._fetched
-    
+
     def _write_request(self):
         response = requests.get(url=self._url)
         response.raise_for_status()
@@ -29,7 +29,7 @@ class HTTP:
         self._storage.save(content)
         self._fetched = True
         return content
-    
+
     def _load_request(self):
         content = self._storage.get()
         if not content:
