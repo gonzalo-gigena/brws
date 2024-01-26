@@ -1,5 +1,5 @@
-from brs.endpoints.types_ import Leagues
-from brs.library.errors import InvalidTableName
+from brws.endpoints.types_ import Leagues
+from brws.library.errors import InvalidTableName
 
 
 def get_leagues(year):

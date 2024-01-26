@@ -1,5 +1,5 @@
-from brs.endpoints.types_ import LeaguesTables
-from brs.library.endpoint import Endpoint
+from brws.endpoints.types_ import LeaguesTables
+from brws.library.endpoint import Endpoint
 
 
 class Coaches(Endpoint):

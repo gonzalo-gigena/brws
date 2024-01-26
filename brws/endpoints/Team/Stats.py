@@ -1,5 +1,5 @@
-from brs.endpoints.types_ import Team, TeamTables
-from brs.library.endpoint import Endpoint
+from brws.endpoints.types_ import Team, TeamTables
+from brws.library.endpoint import Endpoint
 
 
 class Stats(Endpoint):

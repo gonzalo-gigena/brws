@@ -1,4 +1,4 @@
-from brs.endpoints.types_ import PlayerStatsTables, TeamPeopleTables
+from brws.endpoints.types_ import PlayerStatsTables, TeamPeopleTables
 
 PLAYER_STATS_TABLE_ID_TO_URL = {
     PlayerStatsTables.TOTALS.value: 'totals',

@@ -1,10 +1,10 @@
 import os
 import pandas as pd
 
-from brs.endpoints.League.ScheduleByMonth import ScheduleByMonth
-from brs.endpoints.Playoffs import Playoffs
-from brs.library.constants import SCHEDULE_COL
-from brs.library.utils import data_from_file_name, get_leagues
+from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
+from brws.endpoints.Playoffs import Playoffs
+from brws.library.constants import SCHEDULE_COL
+from brws.library.utils import data_from_file_name, get_leagues
 from utils import req, get_date, get_team, first_elem, get_reference
 
 

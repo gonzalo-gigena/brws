@@ -1,6 +1,6 @@
-from brs.endpoints.types_ import LeaguesTables
-from brs.library.response import Response
-from brs.library.endpoint import Endpoint
+from brws.endpoints.types_ import LeaguesTables
+from brws.library.response import Response
+from brws.library.endpoint import Endpoint
 
 class ScheduleByMonthResponse(Response):
     def get_months(self):

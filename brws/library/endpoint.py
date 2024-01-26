@@ -1,7 +1,7 @@
-from brs.library.http import HTTP
-from brs.library.errors import InvalidLeague, InvalidTableName, InvalidTeamAbbreviation, InvalidType
-from brs.endpoints.types_ import Leagues, Team
-from brs.library.utils import get_leagues
+from brws.library.http import HTTP
+from brws.library.errors import InvalidLeague, InvalidTableName, InvalidTeamAbbreviation, InvalidType
+from brws.endpoints.types_ import Leagues, Team
+from brws.library.utils import get_leagues
 
 
 class Endpoint(HTTP):

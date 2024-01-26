@@ -2,9 +2,9 @@ import requests
 import os
 import inspect 
 
-from brs.library.response import Response
-from brs.library.storage import Storage
-from brs.library.to_dataframe import remove_comments
+from brws.library.response import Response
+from brws.library.storage import Storage
+from brws.library.to_dataframe import remove_comments
 
 
 class HTTP:

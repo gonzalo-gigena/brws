@@ -1,5 +1,5 @@
-from brs.endpoints.types_ import StandingsTables
-from brs.library.endpoint import Endpoint
+from brws.endpoints.types_ import StandingsTables
+from brws.library.endpoint import Endpoint
 
 
 class Standings(Endpoint):

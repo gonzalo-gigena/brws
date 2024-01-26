@@ -1,5 +1,5 @@
-from brs.endpoints.types_ import Team, TeamH2HTable
-from brs.library.endpoint import Endpoint
+from brws.endpoints.types_ import Team, TeamH2HTable
+from brws.library.endpoint import Endpoint
 
 
 class H2H(Endpoint):

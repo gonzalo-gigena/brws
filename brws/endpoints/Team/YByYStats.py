@@ -1,5 +1,5 @@
-from brs.endpoints.types_ import Team, TeamYByYStatsTables, YByYStatsTypes
-from brs.library.endpoint import Endpoint
+from brws.endpoints.types_ import Team, TeamYByYStatsTables, YByYStatsTypes
+from brws.library.endpoint import Endpoint
 
 
 class YByYStats(Endpoint):

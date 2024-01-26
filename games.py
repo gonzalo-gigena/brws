@@ -2,9 +2,9 @@ import pandas as pd
 from time import time
 from joblib import Parallel, delayed
 
-from brs.endpoints.Boxscores.Stats import GameStats
-from brs.library.constants import BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL, BOXSCORES_COMMON_COL
-from brs.library.utils import data_from_table_name
+from brws.endpoints.Boxscores.Stats import GameStats
+from brws.library.constants import BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL, BOXSCORES_COMMON_COL
+from brws.library.utils import data_from_table_name
 from utils import req, fetched, calculate_time
 
 

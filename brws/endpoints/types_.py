@@ -1,4 +1,4 @@
-from brs.library.base_enum import CustomEnum
+from brws.library.base_enum import CustomEnum
 
 
 class Leagues(CustomEnum):

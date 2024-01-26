@@ -1,5 +1,5 @@
 from bs4 import BeautifulSoup
-from brs.library.to_dataframe import convert_to_df
+from brws.library.to_dataframe import convert_to_df
 
 class Response:
     def __init__(self, content, url):

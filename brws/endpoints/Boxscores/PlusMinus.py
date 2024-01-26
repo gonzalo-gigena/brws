@@ -1,5 +1,5 @@
-from brs.library.response import Response
-from brs.library.endpoint import Endpoint
+from brws.library.response import Response
+from brws.library.endpoint import Endpoint
 
 class PlusMinusResponse(Response):
     def load_tables(self):

@@ -1,9 +1,9 @@
 import re
 
-from brs.endpoints.types_ import GameTables, PeriodType
-from brs.library.response import Response
-from brs.library.endpoint import Endpoint
-from brs.library.to_dataframe import convert_to_df
+from brws.endpoints.types_ import GameTables, PeriodType
+from brws.library.response import Response
+from brws.library.endpoint import Endpoint
+from brws.library.to_dataframe import convert_to_df
 
 
 class StatsResponse(Response):
