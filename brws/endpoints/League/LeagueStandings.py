@@ -11,11 +11,3 @@ class Standings(Endpoint):
         super().__init__(output, tables=tables or StandingsTables)
 
         self.get_request(load, rewrite)
-
-
-standings = Standings(1950)
-for table in StandingsTables:
-    try:
-        print(standings.get_table(StandingsTables.EXPANDED_STANDINGS))
-    except Exception as e:
-        print(e)

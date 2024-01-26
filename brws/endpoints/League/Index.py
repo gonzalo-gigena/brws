@@ -9,7 +9,3 @@ class Index(Endpoint):
         super().__init__(output, table=LeaguesTables.INDEX)
 
         self.get_request(load, rewrite)
-
-
-index = Index()
-print(index.get_table())

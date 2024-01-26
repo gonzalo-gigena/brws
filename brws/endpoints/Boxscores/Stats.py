@@ -53,7 +53,9 @@ class StatsResponse(Response):
         pattern = f'^box-[a-zA-Z]+-{period_type}-{table_id}'
 
         table_elements = self._find_elements('table', {'id': re.compile(pattern)})
-        name_and_tables = [(element.get('id'), convert_to_df(element, extract_links='body')) for element in table_elements]
+        name_and_tables = [
+            (element.get('id'), convert_to_df(element, extract_links='body')) for element in table_elements
+        ]
 
         return name_and_tables
 

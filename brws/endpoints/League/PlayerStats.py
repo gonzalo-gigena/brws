@@ -14,8 +14,3 @@ class PlayerStats(Endpoint):
         super().__init__(output, table=table_id)
 
         self.get_request(load, rewrite)
-
-
-for table in PlayerStatsTables:
-    playerStats = PlayerStats(2024, table)
-    print(playerStats.get_table())

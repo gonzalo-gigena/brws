@@ -11,7 +11,3 @@ class Coaches(Endpoint):
         super().__init__(output, table=LeaguesTables.COACHES)
 
         self.get_request(load, rewrite)
-
-
-leagueCoaches = Coaches(2024)
-print(leagueCoaches.get_table())

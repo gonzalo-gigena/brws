@@ -10,10 +10,3 @@ class Player(Endpoint):
         super().__init__(output, tables=tables or PlayersTable)
 
         self.get_request(load, rewrite)
-
-
-Kareem = Player('abdulka01', [PlayersTable.SALARY])
-Giannis = Player('antetgi01', [PlayersTable.SALARY])
-
-print(Kareem.get_table(PlayersTable.SALARY))
-print(Giannis.get_table(PlayersTable.SALARY))
