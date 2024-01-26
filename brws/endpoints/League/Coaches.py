@@ -8,6 +8,7 @@ class Coaches(Endpoint):
         self._check_league(league, season_end_year)
 
         endpoint = 'leagues/{league}_{season_end_year}_coaches.html'.format(
+            league=league,
             season_end_year=season_end_year,
         )
         super().__init__(endpoint, table=LeaguesTables.COACHES)

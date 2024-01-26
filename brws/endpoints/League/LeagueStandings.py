@@ -8,6 +8,7 @@ class Standings(Endpoint):
         self._check_tables(tables, StandingsTables)        
         
         endpoint = 'leagues/{league}_{season_end_year}_standings.html'.format(
+            league=league,
             season_end_year=season_end_year,
         )
         super().__init__(endpoint, tables=tables or StandingsTables)

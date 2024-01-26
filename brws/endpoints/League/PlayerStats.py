@@ -11,6 +11,7 @@ class PlayerStats(Endpoint):
 
         table_url = PLAYER_STATS_TABLE_ID_TO_URL[table_id.value]
         endpoint = 'leagues/{league}_{season_end_year}_{table_url}.html'.format(
+            league=league,
             season_end_year=season_end_year,
             table_url=table_url,
         )
