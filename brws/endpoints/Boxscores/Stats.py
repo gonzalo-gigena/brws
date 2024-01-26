@@ -69,8 +69,9 @@ class GameStats(Endpoint):
         super().__init__(output, response=StatsResponse)
 
         self.get_request(load, rewrite)
-        #self.__filters = self._response.get_filters()
-        #self.__scores = self._response.get_scores()
+        if load:
+            self.__filters = self._response.get_filters()
+            self.__scores = self._response.get_scores()
 
     def get_filters(self):
         return self.__filters
