@@ -16,7 +16,7 @@ class StatsResponse(Response):
         filter_elements = self._find_element('div', attrs={'class': 'filter'}).find_all('a')
         filters = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in filter_elements]
         return filters
-    
+
     def get_scores(self):
         scorebox_div = self._find_element('div', attrs={'class': 'scorebox'})
         score_divs = scorebox_div.find_all('div', attrs={'class':'scores'})
@@ -53,14 +53,16 @@ class StatsResponse(Response):
         pattern = f'^box-[a-zA-Z]+-{period_type}-{table_id}'
 
         table_elements = self._find_elements('table', {'id': re.compile(pattern)})
-        name_and_tables = [(element.get('id'), convert_to_df(element, extract_links='body')) for element in table_elements]
+        name_and_tables = [
+            (element.get('id'), convert_to_df(element, extract_links='body')) for element in table_elements
+        ]
 
         return name_and_tables
 
 
 class GameStats(Endpoint):
 
-    def __init__(self, game_reference, source=None, output=None, load=False, rewrite=False):
+    def __init__(self, game_reference, output=None, load=False, rewrite=False):
         self.__scores = []
         self.__filters = []
         self._endpoint = f'boxscores/{game_reference}.html'

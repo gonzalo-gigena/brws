@@ -33,7 +33,7 @@ def get_playoffs():
             print(league, year)
             num_requests = req(num_requests)
             playoffs = Playoffs(league, year)
-            df = pd.concat([df, playoffs.get_data()], ignore_index=True)
+            df = pd.concat([df, playoffs.get_table()], ignore_index=True)
     df.to_csv('playoffs.csv', index=False)
 
 
@@ -75,11 +75,11 @@ def merge_schedule():
             game_reference = get_reference(df[' '][index])
             playoffs = False
             series = None
-            
+
             if game_reference in playoffs_games:
                 playoffs = True
                 series = df_playoffs.loc[df_playoffs['Game Reference'] == game_reference, 'Series'].values[0]
-            
+
             new_row = {
                 'League': league,
                 'Season': season,
@@ -101,7 +101,7 @@ def merge_schedule():
             new_rows.append(new_row)
 
         schedule = pd.concat([schedule, pd.DataFrame(new_rows)], ignore_index=True)
-    
+
     schedule = schedule.sort_values(by='Date', ascending=False)
     schedule.to_csv('schedule.csv', index=False)
 

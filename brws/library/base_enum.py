@@ -2,7 +2,7 @@ from enum import Enum
 
 
 class CustomEnum(Enum):
-    def __contains__(cls, item):
+    def __contains__(self, cls, item):
         try:
             cls(item)
         except ValueError:

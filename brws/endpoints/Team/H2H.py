@@ -3,7 +3,7 @@ from brws.library.endpoint import Endpoint
 
 
 class H2H(Endpoint):
-    def __init__(self, team, output=None, source=None, load=False, rewrite=False):
+    def __init__(self, team, output=None, load=False, rewrite=False):
         self._check_team(team)
 
         self._endpoint = f'teams/{team}/head2head.html'

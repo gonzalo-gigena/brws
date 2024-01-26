@@ -29,8 +29,8 @@ class InvalidPeriodType(Exception):
 
 
 class InvalidType(Exception):
-    def __init__(self, type, table):
-        message = f'Table {table} has no type {type}'
+    def __init__(self, type_, table):
+        message = f'Table {table} has no type {type_}'
         super().__init__(message)
 
 
