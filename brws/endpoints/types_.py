@@ -1,16 +1,10 @@
-from enum import Enum
+from brws.library.base_enum import CustomEnum
 
 
-class CustomEnum(Enum):
-    def __contains__(cls, item):
-        try:
-            cls(item)
-        except ValueError:
-            return False
-        return True
-
-    def __str__(self):
-        return self.value
+class Leagues(CustomEnum):
+    NATIONAL_BASKETBALL_ASSOCIATION = 'NBA'
+    AMERICAN_BASKETBALL_ASSOCIATION = 'ABA'
+    BASKETBALL_ASSOCIATION_OF_AMERICA = 'BAA'
 
 
 class Team(CustomEnum):
@@ -55,18 +49,6 @@ class Team(CustomEnum):
     ST_LOUIS_HAWKS = 'STL'
     VANCOUVER_GRIZZLIES = 'VAN'
     WASHINGTON_BULLETS = 'WSB'
-
-
-class Months(CustomEnum):
-    OCTOBER = 'october'
-    NOVEMBER = 'november'
-    DECEMBER = 'december'
-    JANUARY = 'january'
-    FEBRUARY = 'february'
-    MARCH = 'march'
-    APRIL = 'april'
-    MAY = 'may'
-    JUNE = 'june'
 
 
 # Table name to id
@@ -137,4 +119,58 @@ class PeriodType(CustomEnum):
     Q3 = 'q3'
     Q4 = 'q4'
     H2 = 'h2'
-    OT = 'ot{num}'
+    OT = 'ot\d+'
+
+
+class TeamYByYStatsTables(CustomEnum):
+    TEAM_STATS = 'stats_basic_'
+    STATS_PER_GAME = 'stats_per_game_'
+    OPPONENT_STATS = 'opp_stats_basic_'
+    OPPONENT_STATS_PER_GAME = 'opp_stats_per_game_'
+
+
+class YByYStatsTypes(CustomEnum):
+    BASIC = 'totals'
+    RANKS = 'ranks'
+    YEAR_OVER_YEAR = 'yr_yr'
+
+
+class TeamPeopleTables(CustomEnum):
+    PLAYERS = 'franchise_register'
+    COACHES = 'coaches'
+    EXECUTIVES = 'executives'
+
+
+class TeamDraftTable(CustomEnum):
+    DRAFT = 'draft'
+
+
+class TeamH2HTable(CustomEnum):
+    HEAD_2_HEAD = 'head2head'
+
+
+class PlayersTable(CustomEnum):
+    PER_GAME = 'per_game'
+    PER_GAME_PLAYOFFS = 'playoffs_per_game'
+    HIGHLIGHTS = 'stathead_insights'
+    TOTALS = 'totals'
+    TOTALS_PLAYOFFS = 'playoffs_totals'
+    PER_36_MINUTE = 'per_minute'
+    PER_36_MINUTE_PLAYOFFS = 'playoffs_per_minute'
+    PER_100_POSS = 'per_poss'
+    PER_100_POSS_PLAYOFFS = 'playoffs_per_poss'
+    ADVANCED = 'advanced'
+    ADVANCED_PLAYOFFS = 'playoffs_advanced'
+    ADJUSTED_SHOOTING = 'adj_shooting'
+    PLAY_BY_PLAY = 'pbp'
+    PLAY_BY_PLAY_PLAYOFFS = 'playoffs_pbp'
+    SHOOTING = 'shooting'
+    SHOOTING_PLAYOFFS = 'playoffs_shooting'
+    GAME_HIGHS = 'highs-reg-season'
+    GAME_HIGHS_PLAYOFFS = 'highs-playoffs'
+    PLAYOFFS_SERIES = 'playoffs-series'
+    ALL_STAR = 'all_star'
+    COLLEGE = 'all_college_stats'
+    SIMILARITY_SCORE = 'sims-thru'
+    SIMILARITY_SCORE_CAREER = 'sims-career'
+    SALARY = 'all_salaries'

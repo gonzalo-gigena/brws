@@ -27,6 +27,25 @@ class InvalidPeriodType(Exception):
         message = "Period type {period_type} is invalid".format(period_type=period_type)
         super().__init__(message)
 
+
+class InvalidType(Exception):
+    def __init__(self, type, table):
+        message = "Table {table} has no type {type}".format(
+            table=table,
+            type=type
+        )
+        super().__init__(message)
+
+
+class InvalidLeague(Exception):
+    def __init__(self, table):
+        message = "League {table} is invalid".format(
+            table=table,
+            type=type
+        )
+        super().__init__(message)
+
+
 class InvalidLocation(Exception):
     def __init__(self, location):
         message = "Location {location} is invalid".format(location=location)
@@ -49,4 +68,10 @@ class InvalidPlayerAndSeason(Exception):
 class InvalidMonth(Exception):
     def __init__(self, month):
         message = "Month {month} is invalid".format(month=month)
+        super().__init__(message)
+
+class EmptyContent(Exception):
+    def __init__(self, load):
+        s = 'load' if load else 'save'
+        message = "No content to {s}"
         super().__init__(message)

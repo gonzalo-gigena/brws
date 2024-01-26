@@ -1,2 +1,2 @@
-# Basketball Reference Web Scrapper (brs)
+# Basketball Reference Web Scrapper (brws)
 
