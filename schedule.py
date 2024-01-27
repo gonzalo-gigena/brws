@@ -49,11 +49,10 @@ def get_schedule():
             for month in months:
                 path = f'schedule_by_month/{league}-{year}-{month}.csv'
 
-                if not os.path.exists(path):
-                    num_requests = req(num_requests)
-                    schedule = ScheduleByMonth(league, year, month, rewrite=True, load=True)
-                    table = schedule.get_table()
-                    table.to_csv(path)
+                num_requests = req(num_requests)
+                schedule = ScheduleByMonth(league, year, month, rewrite=True, load=True)
+                table = schedule.get_table()
+                table.to_csv(path)
 
 
 def merge_schedule():
@@ -63,6 +62,9 @@ def merge_schedule():
 
     df_playoffs = pd.read_csv('./playoffs.csv')
     playoffs_games = df_playoffs['Game Reference'].values
+    
+    df_scores = pd.read_csv('./scores.csv')
+    scores_games = df_scores['Game Reference'].values
 
     for file in files:
         print(file)
@@ -79,6 +81,12 @@ def merge_schedule():
             if game_reference in playoffs_games:
                 playoffs = True
                 series = df_playoffs.loc[df_playoffs['Game Reference'] == game_reference, 'Series'].values[0]
+            
+            home_record = None
+            away_record = None
+            if game_reference in scores_games:
+                home_record = df_scores.loc[df_scores['Game Reference'] == game_reference, 'Home'].values[0]
+                away_record = df_scores.loc[df_scores['Game Reference'] == game_reference, 'Away'].values[0]
 
             new_row = {
                 'League': league,
@@ -87,10 +95,10 @@ def merge_schedule():
                 'Start (ET)': first_elem(df['Start (ET)'][index]) if 'Start (ET)' in df.columns else None,
                 'Visitor': get_team(df['Visitor/Neutral'][index]),
                 'Visitor PTS': first_elem(df['PTS'][index], 'int'),
-                'Visitor Record': '',
+                'Visitor Record': away_record,
                 'Home': get_team(df['Home/Neutral'][index]),
                 'Home PTS': first_elem(df['PTS.1'][index], 'int'),
-                'Home Record': '',
+                'Home Record': home_record,
                 'Game Reference': game_reference,
                 'OT': first_elem(df[' .1'][index]),
                 'Attendance': first_elem(df['Attend.'][index], 'int'),

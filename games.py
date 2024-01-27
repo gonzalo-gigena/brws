@@ -8,18 +8,32 @@ from brws.library.utils import data_from_table_name
 from utils import req, fetched, calculate_time
 
 
+def use_parallel(fun, data):
+    result = Parallel(n_jobs=-1)(delayed(fun)(game_reference) for game_reference in data)
+    return result
+
 def get_games():
-    num_requests = 0
     schedule = pd.read_csv('./schedule.csv')
     filtered = schedule[schedule['Game Reference'].notna()]
     filtered = filtered.sort_values(by='Date', ascending=False)
-    for index in filtered.index:
-        game_reference = filtered['Game Reference'][index]
-        was_fetched = GameStats(game_reference).fetched()
-        if was_fetched:
-            date = filtered['Date'][index]
-            print(date, game_reference)
-            num_requests = req(num_requests)
+    fetched_games = fetched()
+    
+    to_be_fetched = []
+    for game in filtered['Game Reference'].values:
+        if game not in fetched_games:
+            to_be_fetched.append(game)
+    
+    chunk_size = 20
+
+    def aux(game_reference):
+        print(game_reference)
+        GameStats(game_reference)
+    
+    for i in range(0, len(to_be_fetched), chunk_size):
+        chunk = to_be_fetched[i:i + chunk_size - 1]
+        print(i, i+chunk_size - 1)
+        use_parallel(aux, chunk)
+        req(19)
 
 
 def create_rows(game_reference):
@@ -77,7 +91,7 @@ def game_data():
     fetched_games.sort(reverse=True)
     start_time = time()
 
-    new_rows = Parallel(n_jobs=-1)(delayed(create_rows)(game_reference) for game_reference in fetched_games[:100])
+    new_rows = use_parallel(create_rows, fetched_games[:100])
     for basic, advanced in new_rows:
         if len(basic):
             games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
@@ -90,9 +104,39 @@ def game_data():
     end_time = time()
     print(end_time - start_time)
 
+def game_scores():
+    df = pd.DataFrame(columns=['Game Reference', 'Home', 'Away'])
+
+    fetched_games = fetched()
+    fetched_games.sort(reverse=True)
+    start_time = time()
+    
+    def scores(game_reference):
+        try:
+            print(game_reference)
+            game = GameStats(game_reference, load=True)
+            score = game.get_scores()
+            new_row = {
+                'Game Reference': game_reference, 
+                'Home': score[1], 
+                'Away': score[0]
+            }
+            return new_row
+        except :
+            print(f'Error: {game_reference}')
+            # Play in
+            return {}
+    new_rows = use_parallel(scores, fetched_games)
+    df = pd.concat([df, pd.DataFrame(new_rows)], ignore_index=True)
+
+    df.to_csv('scores.csv', index=False)
+
+    end_time = time()
+    print(end_time - start_time)
 
 if __name__ == '__main__':
     calculate_time()
     #fetched()
+    #game_scores()
     get_games()
     #game_data()
