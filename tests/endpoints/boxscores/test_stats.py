@@ -5,6 +5,12 @@ def check_row(df, columns, expected):
     for i in range(len(columns)):
         assert df[columns[i]][0] == expected[i] 
 
+def check_tables(tables, expected):
+    assert len(tables) == len(expected)
+    
+    for table in tables:
+        assert table in expected
+
 def test_game_stats():
     game_reference = '202401170TOR'
     game = GameStats(game_reference, load=True)
@@ -29,11 +35,7 @@ def test_game_stats():
         'box-MIA-h2-basic',
         'box-TOR-h2-basic'
     ]
-
-    assert len(tables) == len(expected_tables)
-    
-    for table in tables:
-        assert table in expected_tables
+    check_tables(tables, expected_tables)
     
     basic = game.get_table('box-MIA-game-basic')
     columns = basic.columns
