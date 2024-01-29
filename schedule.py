@@ -61,10 +61,10 @@ def merge_schedule():
     files = os.listdir('./schedule_by_month')
 
     df_playoffs = pd.read_csv('./playoffs.csv')
-    playoffs_games = df_playoffs['Game Reference'].values
-    
+    playoffs_games = set(df_playoffs['Game Reference'].values)
+
     df_scores = pd.read_csv('./scores.csv')
-    scores_games = df_scores['Game Reference'].values
+    scores_games = set(df_scores['Game Reference'].values)
 
     for file in files:
         print(file)
@@ -81,7 +81,7 @@ def merge_schedule():
             if game_reference in playoffs_games:
                 playoffs = True
                 series = df_playoffs.loc[df_playoffs['Game Reference'] == game_reference, 'Series'].values[0]
-            
+
             home_record = None
             away_record = None
             if game_reference in scores_games:
@@ -116,6 +116,6 @@ def merge_schedule():
 
 if __name__ == '__main__':
     # check_integrity()
-    get_schedule()
+    #get_schedule()
     #get_playoffs()
     merge_schedule()

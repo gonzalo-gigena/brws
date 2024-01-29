@@ -9,32 +9,24 @@ from utils import req, fetched, calculate_time
 
 
 def use_parallel(fun, data):
-    result = Parallel(n_jobs=-1)(delayed(fun)(game_reference) for game_reference in data)
+    result = Parallel(n_jobs=-1)(delayed(fun)(d) for d in data)
     return result
 
 def get_games():
+    num_requests = 0
     schedule = pd.read_csv('./schedule.csv')
     filtered = schedule[schedule['Game Reference'].notna()]
-    filtered = filtered.sort_values(by='Date', ascending=False)
-    fetched_games = fetched()
-    
+    filtered = set(filtered['Game Reference'].values)
+    fetched_games = set(fetched())
+
     to_be_fetched = []
-    for game in filtered['Game Reference'].values:
+    for game in filtered:
         if game not in fetched_games:
             to_be_fetched.append(game)
-    
-    chunk_size = 20
 
-    def aux(game_reference):
-        print(game_reference)
+    for game_reference in to_be_fetched:
+        num_requests = req(num_requests)
         GameStats(game_reference)
-    
-    for i in range(0, len(to_be_fetched), chunk_size):
-        chunk = to_be_fetched[i:i + chunk_size - 1]
-        print(i, i+chunk_size - 1)
-        use_parallel(aux, chunk)
-        req(19)
-
 
 def create_rows(game_reference):
     stats = GameStats(game_reference, load=True)
@@ -91,7 +83,7 @@ def game_data():
     fetched_games.sort(reverse=True)
     start_time = time()
 
-    new_rows = use_parallel(create_rows, fetched_games[:100])
+    new_rows = Parallel(n_jobs=-1)(delayed(create_rows)(game) for game in fetched_games[:100])
     for basic, advanced in new_rows:
         if len(basic):
             games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
@@ -110,15 +102,15 @@ def game_scores():
     fetched_games = fetched()
     fetched_games.sort(reverse=True)
     start_time = time()
-    
+
     def scores(game_reference):
         try:
             print(game_reference)
             game = GameStats(game_reference, load=True)
             score = game.get_scores()
             new_row = {
-                'Game Reference': game_reference, 
-                'Home': score[1], 
+                'Game Reference': game_reference,
+                'Home': score[1],
                 'Away': score[0]
             }
             return new_row
@@ -126,7 +118,7 @@ def game_scores():
             print(f'Error: {game_reference}')
             # Play in
             return {}
-    new_rows = use_parallel(scores, fetched_games)
+    new_rows = Parallel(n_jobs=-1)(delayed(scores)(game) for game in fetched_games)
     df = pd.concat([df, pd.DataFrame(new_rows)], ignore_index=True)
 
     df.to_csv('scores.csv', index=False)

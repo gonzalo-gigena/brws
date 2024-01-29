@@ -32,20 +32,20 @@ class StatsResponse(Response):
         #    except Exception as e:
         #        print(e)
 
-        #for period_type in PeriodType:
-#
-        #    game_tables = [GameTables.BASIC]
-        #    if period_type == PeriodType.GAME:
-        #        game_tables.append(GameTables.ADVANCED)
-#
-        #    for game_table in game_tables:
-        #        # This is for q1, q2, h1, q3, q4 , h2, game_basic and game-advanced
-        #        try:
-        #            name_and_tables = self.__find_boxscores(game_table, period_type)
-        #            for table_name, table in name_and_tables:
-        #                data[table_name] = table
-        #        except Exception as e:
-        #            print(e)
+        for period_type in PeriodType:
+
+            game_tables = [GameTables.BASIC]
+            if period_type == PeriodType.GAME:
+                game_tables.append(GameTables.ADVANCED)
+
+            for game_table in game_tables:
+                # This is for q1, q2, h1, q3, q4 , h2, game_basic and game-advanced
+                try:
+                    name_and_tables = self.__find_boxscores(game_table, period_type)
+                    for table_name, table in name_and_tables:
+                        data[table_name] = table
+                except Exception as e:
+                    print(e)
         return data
 
     def __find_boxscores(self, table_id, period_type):
@@ -70,7 +70,7 @@ class GameStats(Endpoint):
 
         self.get_request(load, rewrite)
         if load:
-            #self.__filters = self._response.get_filters()
+            self.__filters = self._response.get_filters()
             self.__scores = self._response.get_scores()
 
     def get_filters(self):
