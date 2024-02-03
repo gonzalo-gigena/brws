@@ -8,11 +8,8 @@ from brws.library.utils import data_from_table_name, get_leagues
 from utils import req, fetched, calculate_time
 
 
-def use_parallel(fun, data):
-    result = Parallel(n_jobs=-1)(delayed(fun)(d) for d in data)
-    return result
-
 def get_games():
+    calculate_time()
     num_requests = 0
     schedule = pd.read_csv('./schedule.csv')
     filtered = schedule[schedule['Game Reference'].notna()]
@@ -23,8 +20,9 @@ def get_games():
     for game in filtered:
         if game not in fetched_games:
             to_be_fetched.append(game)
-
+    
     for game_reference in to_be_fetched:
+        print(game_reference)
         num_requests = req(num_requests)
         GameStats(game_reference)
 
@@ -148,8 +146,6 @@ def game_scores():
     print(end_time - start_time)
 
 if __name__ == '__main__':
-    calculate_time()
-    #fetched()
     #game_scores()
-    #get_games()
-    game_data()
+    get_games()
+    #game_data()

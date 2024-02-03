@@ -1,3 +1,5 @@
+import pandas as pd
+
 from brws.endpoints.types_ import Leagues
 from brws.library.errors import InvalidTableName
 
@@ -33,3 +35,26 @@ def data_from_file_name(file):
     season = f'{year - 1}-{year}'
 
     return league, season
+
+def get_date(date):
+    # month=11&day=1&year=1991 -> [month=11, day=1, year=1991]
+    string_date = date.split('?')[1].split('&')
+    month = int(string_date[0].split('=')[1])
+    day = int(string_date[1].split('=')[1])
+    year = int(string_date[2].split('=')[1])
+    date = pd.to_datetime(f'{year}-{month}-{day}', format='%Y-%m-%d')
+    return date
+
+
+def get_team(team):
+    string_team = team.split('/')
+    team = string_team[2]
+    return team
+
+
+def get_reference(reference):
+    if reference == '' or reference is None:
+        return None
+    string_reference = reference.replace('.', '/').split('/')
+    game_reference = string_reference[2]
+    return game_reference
