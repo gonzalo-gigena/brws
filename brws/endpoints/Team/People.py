@@ -11,9 +11,8 @@ class People(Endpoint):
 
         table_url = PEOPLE_TABLE_ID_TO_URL[table_id.value]
         self._endpoint = f'teams/{team}/{table_url}.html'
-        super().__init__(output)
+        super().__init__(output, table = table_id)
 
-        self._table = table_id
         self.get_request(load, rewrite)
 
 for table in TeamPeopleTables:

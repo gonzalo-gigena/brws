@@ -2,7 +2,7 @@ from brws.library.response import Response
 from brws.library.endpoint import Endpoint
 
 class PlusMinusResponse(Response):
-    def load_tables(self):
+    def load_table(self, table_id, extract_links):
         data = {}
         try:
             table_element = self._find_elements('table', {'id': 'pbp'})

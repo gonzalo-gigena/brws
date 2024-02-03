@@ -3,21 +3,24 @@ from brws.endpoints.Boxscores.Stats import GameStats
 def check_row(df, columns, expected):
     assert len(columns) == len(expected)
     for i in range(len(columns)):
-        assert df[columns[i]][0] == expected[i] 
+        assert df[columns[i]][0] == expected[i]
 
 def check_tables(tables, expected):
     assert len(tables) == len(expected)
-    
+
     for table in tables:
         assert table in expected
 
 def test_game_stats():
     game_reference = '202401170TOR'
     game = GameStats(game_reference, load=True)
-    assert game.get_scores() == ['24-17', '16-25']
-    
+    scores = game.get_table('scores')
+    assert scores == ['24-17', '16-25']
+
     tables = game.get_tables()
     expected_tables = [
+        'line_score',
+        'four_factors',
         'box-MIA-game-basic',
         'box-TOR-game-basic',
         'box-MIA-game-advanced',
@@ -33,10 +36,12 @@ def test_game_stats():
         'box-MIA-q4-basic',
         'box-TOR-q4-basic',
         'box-MIA-h2-basic',
-        'box-TOR-h2-basic'
+        'box-TOR-h2-basic',
+        'filters',
+        'scores'
     ]
     check_tables(tables, expected_tables)
-    
+
     basic = game.get_table('box-MIA-game-basic')
     columns = basic.columns
     expected_data = [
@@ -62,6 +67,6 @@ def test_game_stats():
         '16',
         '-23'
     ]
-    
+
     Adebayo = basic.iloc[0]
     check_row(Adebayo, columns, expected_data)

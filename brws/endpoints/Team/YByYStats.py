@@ -10,9 +10,8 @@ class YByYStats(Endpoint):
         self._check_type(stats_type, table, YByYStatsTypes)
 
         self._endpoint = f'teams/{team}/{table}{stats_type}.html'
-        super().__init__(output)
+        super().__init__(output, table = 'stats')
 
-        self._table = 'stats'
         self.get_request(load, rewrite)
 
 

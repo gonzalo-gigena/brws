@@ -5,11 +5,11 @@ from brws.library.endpoint import Endpoint
 
 
 class PlayoffsResponse(Response):
-    def load_tables(self):
+    def load_table(self, table_id, extract_links=None):
         data = pd.DataFrame(columns=['Game Reference', 'Series'])
-        playoffs_table = self._find_element('table', {'id': 'all_playoffs'})
-        tbody = playoffs_table.find('tbody')
-        tr_elements = tbody.find_all('tr')
+        table_element = self._find_element('table', {'id': table_id})
+        table_body = table_element.find('tbody')
+        tr_elements = table_body.find_all('tr')
         # Iterate through each round and extract information
         for i in range(len(tr_elements) - 1):
             current_tr = tr_elements[i]
@@ -38,6 +38,6 @@ class Playoffs(Endpoint):
         self._check_league(league, season_end_year)
 
         self._endpoint = f'playoffs/{league}_{season_end_year}.html'
-        super().__init__(output, output, response=PlayoffsResponse)
+        super().__init__(output, table='all_playoffs', response=PlayoffsResponse)
 
         self.get_request(load, rewrite)

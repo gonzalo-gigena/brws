@@ -7,9 +7,8 @@ class H2H(Endpoint):
         self._check_team(team)
 
         self._endpoint = f'teams/{team}/head2head.html'
-        super().__init__(output)
+        super().__init__(output, table = TeamH2HTable.HEAD_2_HEAD)
 
-        self._table = TeamH2HTable.HEAD_2_HEAD
         self.get_request(load, rewrite)
 
 

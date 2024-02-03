@@ -5,7 +5,7 @@ from brws.library.endpoint import Endpoint
 
 
 class ShotChartResponse(Response):
-    def load_tables(self):
+    def load_tables(self, tables):
         pattern = '^wrapper-[A-Za-z]+'
         data = {}
         try:

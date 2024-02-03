@@ -1,6 +1,5 @@
 import os
 from time import sleep
-import ast
 import pandas as pd
 
 SLEEP_TIME = 70
@@ -61,39 +60,3 @@ def calculate_time():
     minutes = int((seconds % 3600) // 60)
     seconds = int(seconds % 60)
     print(f'Time -> {hours}:{minutes}:{seconds}')
-
-
-def get_date(s):
-    tuple_value = ast.literal_eval(s)
-    # month=11&day=1&year=1991 -> [month=11, day=1, year=1991]
-    string_date = tuple_value[1].split('?')[1].split('&')
-    month = int(string_date[0].split('=')[1])
-    day = int(string_date[1].split('=')[1])
-    year = int(string_date[2].split('=')[1])
-    date = pd.to_datetime(f'{year}-{month}-{day}', format='%Y-%m-%d')
-    return date
-
-
-def get_team(s):
-    tuple_value = ast.literal_eval(s)
-    string_team = tuple_value[1].split('/')
-    team = string_team[2]
-    return team
-
-
-def get_reference(s):
-    tuple_value = ast.literal_eval(s)
-    if tuple_value[1] == '' or tuple_value[1] is None:
-        return None
-    string_reference = tuple_value[1].replace('.', '/').split('/')
-    game_reference = string_reference[2]
-    return game_reference
-
-
-def first_elem(s, type_of='string'):
-    tuple_value = ast.literal_eval(s)
-    if tuple_value[0] == '' or tuple_value[0] is None:
-        return None
-    if type_of == 'int':
-        return int(tuple_value[0].replace(',', ''))
-    return tuple_value[0]

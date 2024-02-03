@@ -9,9 +9,8 @@ class Stats(Endpoint):
         self._check_tables(tables, TeamTables)
 
         self._endpoint = f'teams/{team}/{season_end_year}.html'
-        super().__init__(output)
+        super().__init__(output, tables = tables or TeamTables)
 
-        self._tables = tables or TeamTables
         self.get_request(load, rewrite)
 
 

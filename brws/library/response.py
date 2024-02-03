@@ -17,9 +17,9 @@ class Response:
         return elem
 
     def load_table(self, table_id, extract_links=None):
-        table = self._find_element('table', {'id': table_id})
+        table_element = self._find_element('table', {'id': table_id})
 
-        df_table = convert_to_df(table, extract_links)
+        df_table = convert_to_df(table_element, extract_links)
         return df_table
 
     def load_tables(self, tables):

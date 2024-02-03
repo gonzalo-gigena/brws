@@ -25,12 +25,12 @@ class StatsResponse(Response):
 
     def load_tables(self, tables):
         data = {}
-        # simple_tables = [GameTables.LINE_SCORE, GameTables.FOUR_FACTORS]
-        # for table in simple_tables:
-        #    try:
-        #        data[table.value] = self._find_element('table', {'id': table})
-        #    except Exception as e:
-        #        print(e)
+        simple_tables = [GameTables.LINE_SCORE, GameTables.FOUR_FACTORS]
+        for table in simple_tables:
+            try:
+                data[table.value] = self._find_element('table', {'id': table})
+            except Exception as e:
+                print(e)
 
         for period_type in PeriodType:
 
@@ -46,6 +46,8 @@ class StatsResponse(Response):
                         data[table_name] = table
                 except Exception as e:
                     print(e)
+        data['filters'] = self.get_filters()
+        data['scores'] = self.get_scores()
         return data
 
     def __find_boxscores(self, table_id, period_type):
@@ -63,18 +65,7 @@ class StatsResponse(Response):
 class GameStats(Endpoint):
 
     def __init__(self, game_reference, output=None, load=False, rewrite=False):
-        self.__scores = []
-        self.__filters = []
         self._endpoint = f'boxscores/{game_reference}.html'
         super().__init__(output, response=StatsResponse)
 
         self.get_request(load, rewrite)
-        if load:
-            self.__filters = self._response.get_filters()
-            self.__scores = self._response.get_scores()
-
-    def get_filters(self):
-        return self.__filters
-
-    def get_scores(self):
-        return self.__scores
