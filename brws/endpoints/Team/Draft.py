@@ -7,12 +7,7 @@ class Draft(Endpoint):
         self._check_team(team)
 
         self._endpoint = f'teams/{team}/draft.html'
-        super().__init__(output)
+        super().__init__(output ,table = TeamDraftTable.DRAFT)
 
-        self._table = TeamDraftTable.DRAFT
         self.get_request(load, rewrite)
 
-
-MilDraft = Draft(Team.MILWAUKEE_BUCKS)
-
-print(MilDraft.get_table())

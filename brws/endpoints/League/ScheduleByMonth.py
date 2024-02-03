@@ -11,24 +11,24 @@ class ScheduleByMonthResponse(Response):
         month_elements = self._find_element('div', attrs={'class': 'filter'}).find_all('a')
         months = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in month_elements]
         return months
-    
-    def load_table(self, table_id, extract_links):
+
+    def load_table(self, table_id, extract_links=None):
         columns = ['Date', 'Start (ET)', 'Visitor', 'Visitor PTS', 'Home', 'Home PTS',
        'Game Reference', 'OT', 'Attendance', 'Arena', 'Notes']
-        
+
         table_element = self._find_element('table', {'id': table_id})
 
         df = convert_to_df(table_element, extract_links)
-        
+
         start_time = True
         if 'Start (ET)' not in df.columns:
-            columns.pop(1) # Remove 'Start (ET)' columns 
+            columns.pop(1) # Remove 'Start (ET)' columns
             start_time = False
         df.columns = columns
-        
-        columns.pop(-1) # Remove 'Notes' columns 
+
+        columns.pop(-1) # Remove 'Notes' columns
         data = pd.DataFrame(columns=columns)
-        
+
         new_rows = []
         for index in df.index:
             new_row = {
@@ -44,7 +44,7 @@ class ScheduleByMonthResponse(Response):
                 'Arena': df['Arena'][index][0],
             }
             new_rows.append(new_row)
-        
+
         data = pd.concat([data, pd.DataFrame(new_rows)], ignore_index=True)
         return data
 

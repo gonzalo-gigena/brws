@@ -7,9 +7,8 @@ class Index(Endpoint):
     def __init__(self, team, output=None, load=False, rewrite=False):
         self._check_team(team)
 
-        self._table = team
         self._endpoint = f'teams/{team}'
-        super().__init__(output)
+        super().__init__(output, table = team)
 
         self.get_request(load, rewrite)
 

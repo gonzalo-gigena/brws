@@ -3,10 +3,9 @@ from brws.library.response import Response
 
 
 class PBPResponse(Response):
-    def load_tables(self):
-        data = {}
+    def load_table(self, table_id, extract_links):
         try:
-            table_element = self._find_elements('table', {'id': 'pbp'})
+            table_element = self._find_elements('table', {'id': table_id})
             data = table_element
         except Exception as e:
             print(e)
@@ -17,6 +16,6 @@ class PBP(Endpoint):
 
     def __init__(self, game_reference, output=None, load=False, rewrite=False):
         self._endpoint = f'boxscores/pbp/{game_reference}.html'
-        super().__init__(output, response=PBPResponse)
+        super().__init__(output,table='pbp', response=PBPResponse)
 
         self.get_request(load, rewrite)

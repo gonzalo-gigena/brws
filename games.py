@@ -20,7 +20,7 @@ def get_games():
     for game in filtered:
         if game not in fetched_games:
             to_be_fetched.append(game)
-    
+
     for game_reference in to_be_fetched:
         print(game_reference)
         num_requests = req(num_requests)
@@ -84,7 +84,7 @@ def game_data_by_season(league, season, games):
             games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
         if len(advanced):
             games_advanced = pd.concat([games_advanced, pd.DataFrame(advanced)], ignore_index=True)
-    
+
     if len(games_basic):
         games_basic.to_csv(f'games_data/{league}_{season}_basic.csv', index=False)
     if len(games_advanced):
@@ -94,7 +94,7 @@ def game_data_by_season(league, season, games):
     print(end_time - start_time)
 
 def game_data():
-    
+
     fetched_games = set(fetched())
     schedule = pd.read_csv('./schedule.csv')
 
@@ -114,7 +114,7 @@ def game_data():
             if check:
                 print(league, season)
                 game_data_by_season(league, season, games)
-                
+
 def game_scores():
     df = pd.DataFrame(columns=['Game Reference', 'Home', 'Away'])
 
