@@ -1,10 +1,9 @@
-import pandas as pd
+from brws.endpoints.League.Leaders import Leaders
+from brws.endpoints.types_ import Leagues
 
-def steph():
-    games = pd.read_csv('./games-basic.csv')
 
-    steph = games[games['Player Name'] == 'Stephen Curry']
+leaders = Leaders(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, load=True)
+print(leaders.get_table())
 
-    steph = steph[steph['Period'] == 'game']
-
-    print(steph['3P'].sum())
+leaders = Leaders(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2023, load=True)
+print(leaders.get_table())

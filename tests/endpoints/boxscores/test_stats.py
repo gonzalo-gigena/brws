@@ -1,15 +1,5 @@
 from brws.endpoints.Boxscores.Stats import GameStats
-
-def check_row(df, columns, expected):
-    assert len(columns) == len(expected)
-    for i in range(len(columns)):
-        assert df[columns[i]][0] == expected[i]
-
-def check_tables(tables, expected):
-    assert len(tables) == len(expected)
-
-    for table in tables:
-        assert table in expected
+from tests.utils import check_row_tuples, check_tables
 
 def test_game_stats():
     game_reference = '202401170TOR'
@@ -69,4 +59,4 @@ def test_game_stats():
     ]
 
     Adebayo = basic.iloc[0]
-    check_row(Adebayo, columns, expected_data)
+    check_row_tuples(Adebayo, columns, expected_data)
