@@ -17,15 +17,15 @@ class ByDateResponse(Response):
             table_element = div.find('table', attrs={'class', 'teams'})
             tr_elements = table_element.find_all('tr')
             firs_tr, second_tr = tr_elements[0], tr_elements[1]
-            
+
             away_team = get_reference(firs_tr.find('td').a['href'])
             away_score = firs_tr.find('td', class_='right').text
             game_reference = get_reference(firs_tr.find('td', class_='right gamelink').a['href'])
-            
+
             home_team = get_reference(second_tr.find('td').a['href'])
             home_score = second_tr.find('td', class_='right').text
             overtime = second_tr.find_all('td', class_='right')[1].text.strip()
-            
+
             new_row = {
                 'Visitor': away_team,
                 'Visitor PTS': away_score,

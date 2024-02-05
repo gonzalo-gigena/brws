@@ -65,9 +65,9 @@ def test_game_stats():
 def test_by_date():
     bydate = ByDate(3, 2, 2024, load=True)
     df = bydate.get_table()
-    
+
     assert len(df) == 6
-    
+
     columns = df.columns
     firs_row = df.iloc[0]
     expected_data = [
@@ -79,7 +79,7 @@ def test_by_date():
         'OT'
     ]
     check_row(firs_row, columns, expected_data)
-    
+
     second_row = df.iloc[1]
     expected_data = [
         'SAC',
