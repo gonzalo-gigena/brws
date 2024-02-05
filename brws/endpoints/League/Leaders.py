@@ -25,7 +25,7 @@ class LeadersResponse(Response):
             who = tr_element.find('td', class_='who')
             a_element = who.find('a')
             player = a_element.text.strip()
-            reference = get_reference(a_element['href'])
+            reference = get_reference(a_element['href'], 'player')
             value = tr_element.find('td', class_='value').text.strip()
 
             new_row = {
