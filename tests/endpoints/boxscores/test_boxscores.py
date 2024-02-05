@@ -1,5 +1,6 @@
 from brws.endpoints.Boxscores.Stats import GameStats
-from tests.utils import check_row_tuples, check_tables
+from brws.endpoints.Boxscores.ByDate import ByDate
+from tests.utils import check_row, check_row_tuples, check_tables
 
 def test_game_stats():
     game_reference = '202401170TOR'
@@ -60,3 +61,32 @@ def test_game_stats():
 
     Adebayo = basic.iloc[0]
     check_row_tuples(Adebayo, columns, expected_data)
+
+def test_by_date():
+    bydate = ByDate(3, 2, 2024, load=True)
+    df = bydate.get_table()
+    
+    assert len(df) == 6
+    
+    columns = df.columns
+    firs_row = df.iloc[0]
+    expected_data = [
+        'GSW',
+        '134',
+        'ATL',
+        '141',
+        '202402030ATL',
+        'OT'
+    ]
+    check_row(firs_row, columns, expected_data)
+    
+    second_row = df.iloc[1]
+    expected_data = [
+        'SAC',
+        '123',
+        'CHI',
+        '115',
+        '202402030CHI',
+        None
+    ]
+    check_row(second_row, columns, expected_data)

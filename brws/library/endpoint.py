@@ -52,7 +52,7 @@ class Endpoint(HTTP):
             self._load_response()
 
     def _load_response(self):
-        if self._table:
+        if self._table is not None:
             self._data = self._response.load_table(self._table, self._extract_links)
         else:
             self._data = self._response.load_tables(self._tables)
