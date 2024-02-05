@@ -52,9 +52,10 @@ def get_team(team):
     return team
 
 
-def get_reference(reference):
+def get_reference(reference, player=True):
     if reference == '' or reference is None:
         return None
     string_reference = reference.replace('.', '/').split('/')
-    game_reference = string_reference[2]
+    index = 3 if player else 2 
+    game_reference = string_reference[index]
     return game_reference
