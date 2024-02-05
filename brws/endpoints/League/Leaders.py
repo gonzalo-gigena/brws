@@ -45,6 +45,6 @@ class Leaders(Endpoint):
         self._check_league(league, season_end_year)
 
         self._endpoint = f'leagues/{league}_{season_end_year}_leaders.html'
-        super().__init__(output, table=LeaguesTables.Leaders, response=LeadersResponse)
+        super().__init__(output, table=LeaguesTables.LEADERS, response=LeadersResponse)
 
         self.get_request(load, rewrite)
