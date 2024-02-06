@@ -3,10 +3,13 @@ from brws.library.endpoint import Endpoint
 
 
 class Player(Endpoint):
-    def __init__(self, player_reference, tables=None, output=None, load=False, rewrite=False):
+    def __init__(self, player_reference, **kwargs):
+        tables = kwargs.get('tables', PlayersTable)
         self._check_tables(tables, PlayersTable)
 
         self._endpoint = f'players/a/{player_reference}.html'
-        super().__init__(output, tables=tables or PlayersTable)
+        self._tables = tables
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
 
-        self.get_request(load, rewrite)
+        self.get_request(**kwargs)

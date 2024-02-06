@@ -2,7 +2,7 @@ from brws.library.response import Response
 from brws.library.endpoint import Endpoint
 
 class PlusMinusResponse(Response):
-    def load_table(self, table_id, extract_links):
+    def process_data(self, **kwargs):
         data = {}
         try:
             table_element = self._find_elements('table', {'id': 'pbp'})
@@ -14,8 +14,10 @@ class PlusMinusResponse(Response):
 
 class PlusMinus(Endpoint):
 
-    def __init__(self, game_reference, output=None, load=False, rewrite=False):
+    def __init__(self, game_reference, **kwargs):
         self._endpoint = f'boxscores/pbp/{game_reference}.html'
-        super().__init__(output, response=PlusMinusResponse)
+        self._response = PlusMinusResponse
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
 
-        self.get_request(load, rewrite)
+        self.get_request(**kwargs)

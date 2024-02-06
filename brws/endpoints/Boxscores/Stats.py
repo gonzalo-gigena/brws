@@ -23,7 +23,7 @@ class StatsResponse(Response):
         scores = [div.find_next_sibling('div').get_text(strip=True) for div in score_divs]
         return scores
 
-    def load_tables(self, tables):
+    def process_data(self, **kwargs):
         data = {}
         simple_tables = [GameTables.LINE_SCORE, GameTables.FOUR_FACTORS]
         for table in simple_tables:
@@ -64,8 +64,10 @@ class StatsResponse(Response):
 
 class GameStats(Endpoint):
 
-    def __init__(self, game_reference, output=None, load=False, rewrite=False):
+    def __init__(self, game_reference, **kwargs):
         self._endpoint = f'boxscores/{game_reference}.html'
-        super().__init__(output, response=StatsResponse)
+        self._response = StatsResponse
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
 
-        self.get_request(load, rewrite)
+        self.get_request(**kwargs)

@@ -126,7 +126,7 @@ def game_scores():
         try:
             print(game_reference)
             game = GameStats(game_reference, load=True)
-            score = game.get_scores()
+            score = game.get_table('scores')
             new_row = {
                 'Game Reference': game_reference,
                 'Home': score[1],
