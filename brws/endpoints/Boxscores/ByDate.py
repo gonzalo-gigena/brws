@@ -47,9 +47,9 @@ class ByDate(Endpoint):
         self._response = ByDateResponse
         self._output = kwargs.get('output', self._calling_directory())
         super().__init__()
-        
+
         load = kwargs.get('load', False)
         save = kwargs.get('save', False)
         rewrite = kwargs.get('rewrite', False)
-        
+
         self.get_request(load, save, rewrite)

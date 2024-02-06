@@ -11,7 +11,8 @@ class LeadersResponse(Response):
         months = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in month_elements]
         return months
 
-    def load_table(self, table_id, extract_links=None):
+    def process_data(self, **kwargs):
+        table_id = kwargs['table']
         div_element = self._find_element('div', attrs={'id': table_id})
         table_elements = div_element.find_all('table', attrs={'class', 'columns'})
 
@@ -40,11 +41,17 @@ class LeadersResponse(Response):
 
 class Leaders(Endpoint):
 
-    def __init__(self, league, season_end_year, output=None, load=False, rewrite=False):
-
+    def __init__(self, league, season_end_year, **kwargs):
         self._check_league(league, season_end_year)
 
         self._endpoint = f'leagues/{league}_{season_end_year}_leaders.html'
-        super().__init__(output, table=LeaguesTables.LEADERS, response=LeadersResponse)
+        self._response = LeadersResponse
+        self._table = LeaguesTables.LEADERS
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
 
-        self.get_request(load, rewrite)
+        load = kwargs.get('load', False)
+        save = kwargs.get('save', False)
+        rewrite = kwargs.get('rewrite', False)
+
+        self.get_request(load, save, rewrite)

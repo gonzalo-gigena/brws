@@ -3,11 +3,17 @@ from brws.library.endpoint import Endpoint
 
 
 class Draft(Endpoint):
-    def __init__(self, team, output=None, load=False, rewrite=False):
+    def __init__(self, team, **kwargs):
         self._check_team(team)
 
         self._endpoint = f'teams/{team}/draft.html'
-        super().__init__(output ,table = TeamDraftTable.DRAFT)
+        self._table = TeamDraftTable.DRAFT
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
 
-        self.get_request(load, rewrite)
+        load = kwargs.get('load', False)
+        save = kwargs.get('save', False)
+        rewrite = kwargs.get('rewrite', False)
+
+        self.get_request(load, save, rewrite)
 
