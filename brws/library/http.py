@@ -53,7 +53,10 @@ class HTTP:
         else:
             self._data = self._response.process_data(tables=self._tables)
 
-    def get_request(self, load, save, rewrite):
+    def get_request(self, **kwargs):
+        load = kwargs.get('load', False)
+        save = kwargs.get('save', False)
+        rewrite = kwargs.get('rewrite', False)
         self._send_request(save, rewrite)
         if load:
             self.load()

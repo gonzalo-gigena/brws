@@ -8,7 +8,6 @@ from brws.library.utils import get_reference
 class ByDateResponse(Response):
 
     def process_data(self, **kwargs):
-        print(kwargs)
         div_element = self._find_element('div', attrs={'class': 'game_summaries'})
         div_elements = div_element.find_all('div')
 
@@ -48,8 +47,4 @@ class ByDate(Endpoint):
         self._output = kwargs.get('output', self._calling_directory())
         super().__init__()
 
-        load = kwargs.get('load', False)
-        save = kwargs.get('save', False)
-        rewrite = kwargs.get('rewrite', False)
-
-        self.get_request(load, save, rewrite)
+        self.get_request(**kwargs)
