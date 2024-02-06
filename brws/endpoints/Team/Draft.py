@@ -1,4 +1,4 @@
-from brws.endpoints.types_ import Team, TeamDraftTable
+from brws.endpoints.types_ import TeamDraftTable
 from brws.library.endpoint import Endpoint
 
 

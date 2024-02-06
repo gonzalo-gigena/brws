@@ -1,4 +1,3 @@
-from brws.endpoints.types_ import Team
 from brws.library.endpoint import Endpoint
 
 

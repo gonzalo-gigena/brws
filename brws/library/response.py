@@ -36,5 +36,4 @@ class Response:
     def process_data(self, **kwargs):
         if 'table' in kwargs:
             return self._load_table(kwargs['table'], kwargs['extract_links'])
-        else:
-            return self._load_tables(kwargs['tables'])
+        return self._load_tables(kwargs['tables'])

@@ -9,7 +9,7 @@ class HTTP:
     __BASE_URL = 'https://www.basketball-reference.com/{endpoint}'
     _endpoint = None
     _response = Response
-    _output = None 
+    _output = None
     _fetched = False
     _data = None
     _extract_links = None
@@ -44,7 +44,7 @@ class HTTP:
         else:
             content = self._load_request(save)
         self._response = self._response(content=content, url=self._url)
-    
+
     def load(self):
         if self._table is None and self._tables is None:
             self._data = self._response.process_data()

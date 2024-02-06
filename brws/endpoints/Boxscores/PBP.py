@@ -4,6 +4,7 @@ from brws.library.response import Response
 
 class PBPResponse(Response):
     def process_data(self, **kwargs):
+        table_id = kwargs['table']
         try:
             table_element = self._find_elements('table', {'id': table_id})
             data = table_element
