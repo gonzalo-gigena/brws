@@ -1,3 +1,6 @@
+import inspect
+import os
+
 from brws.library.http import HTTP
 from brws.library.errors import InvalidLeague, InvalidTableName, InvalidTeamAbbreviation, InvalidType
 from brws.endpoints.types_ import Leagues, Team
@@ -5,12 +8,6 @@ from brws.library.utils import get_leagues
 
 
 class Endpoint(HTTP):
-    def __init__(self, output, response=None, table=None, tables=None, extract_links=None):
-        super().__init__(response, output)
-        self._table = table
-        self._tables = tables
-        self._extract_links = extract_links
-
     def _check_league(self, league, year):
         if league not in Leagues or league not in get_leagues(year):
             raise InvalidLeague(league)
@@ -43,16 +40,7 @@ class Endpoint(HTTP):
 
         return self._data[table_name]
 
-    def load(self):
-        self._load_response()
-
-    def get_request(self, load, rewrite):
-        self._send_request(rewrite)
-        if load:
-            self._load_response()
-
-    def _load_response(self):
-        if self._table is not None:
-            self._data = self._response.load_table(self._table, self._extract_links)
-        else:
-            self._data = self._response.load_tables(self._tables)
+    def _calling_directory(self):
+        calling_script_path = inspect.stack()[2].filename
+        calling_directory = os.path.dirname(os.path.abspath(calling_script_path))
+        return calling_directory

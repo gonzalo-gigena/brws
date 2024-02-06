@@ -5,7 +5,7 @@ from brws.library.endpoint import Endpoint
 
 
 class ShotChartResponse(Response):
-    def load_tables(self, tables):
+    def process_data(self, **kwargs):
         pattern = '^wrapper-[A-Za-z]+'
         data = {}
         try:
@@ -20,8 +20,15 @@ class ShotChartResponse(Response):
 
 class ShotChart(Endpoint):
 
-    def __init__(self, game_reference, output=None, load=False, rewrite=False):
+    def __init__(self, game_reference, **kwargs):
         self._endpoint = f'boxscores/shot-chart/{game_reference}.html'
-        super().__init__(output, response=ShotChartResponse)
+        self._response = ShotChartResponse
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
+        
+        load = kwargs.get('load', False)
+        save = kwargs.get('save', False)
+        rewrite = kwargs.get('rewrite', False)
+        
+        self.get_request(load, save, rewrite)
 
-        self.get_request(load, rewrite)

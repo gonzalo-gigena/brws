@@ -7,16 +7,11 @@ class Storage:
 
     def __init__(self, endpoint, output):
         self.endpoint = endpoint
-        self.output = output
+        self.__output = output
         name = '-'.join(self.endpoint.split('/'))
         self.__file_name = f'{name}.txt'
-        self.__file_path = self._create_directory()
-
-    def _create_directory(self):
-        file_path = os.path.join(self.output, self.__DIRECTORY_NAME)
-        if not os.path.exists(file_path):
-            os.makedirs(file_path)
-        return os.path.join(file_path, self.__file_name)
+        self.__file_directory = os.path.join(self.__output, self.__DIRECTORY_NAME)
+        self.__file_path = os.path.join(self.__file_directory, self.__file_name)
 
     def get(self):
         contents = None
@@ -28,6 +23,8 @@ class Storage:
         return contents
 
     def save(self, content):
+        if not os.path.exists(self.__file_directory):
+            os.makedirs(self.__file_directory)
         if content is None or len(content) == 0:
             raise EmptyContent(False)
         with open(self.__file_path, 'w', encoding="utf-8") as f:

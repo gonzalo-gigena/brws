@@ -7,7 +7,8 @@ from brws.library.utils import get_reference
 
 class ByDateResponse(Response):
 
-    def load_table(self, table_id, extract_links=None):
+    def process_data(self, **kwargs):
+        print(kwargs)
         div_element = self._find_element('div', attrs={'class': 'game_summaries'})
         div_elements = div_element.find_all('div')
 
@@ -41,8 +42,14 @@ class ByDateResponse(Response):
 
 class ByDate(Endpoint):
 
-    def __init__(self, day, month, year, output=None, load=False, rewrite=False):
+    def __init__(self, day, month, year, **kwargs):
         self._endpoint = f'boxscores/?month={month}&day={day}&year={year}'
-        super().__init__(output, table='', response=ByDateResponse)
-
-        self.get_request(load, rewrite)
+        self._response = ByDateResponse
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
+        
+        load = kwargs.get('load', False)
+        save = kwargs.get('save', False)
+        rewrite = kwargs.get('rewrite', False)
+        
+        self.get_request(load, save, rewrite)
