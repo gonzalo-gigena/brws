@@ -12,4 +12,3 @@ class Draft(Endpoint):
         super().__init__()
 
         self.get_request(**kwargs)
-

@@ -12,7 +12,9 @@ class ScheduleByMonthResponse(Response):
         months = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in month_elements]
         return months
 
-    def load_table(self, table_id, extract_links=None):
+    def process_data(self, **kwargs):
+        table_id = kwargs['table']
+        extract_links = kwargs['extract_links']
         columns = ['Date', 'Start (ET)', 'Visitor', 'Visitor PTS', 'Home', 'Home PTS',
        'Game Reference', 'OT', 'Attendance', 'Arena', 'Notes']
 

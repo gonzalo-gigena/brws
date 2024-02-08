@@ -5,7 +5,8 @@ from brws.library.endpoint import Endpoint
 
 
 class PlayoffsResponse(Response):
-    def load_table(self, table_id, extract_links=None):
+    def process_data(self, **kwargs):
+        table_id = kwargs['table']
         data = pd.DataFrame(columns=['Game Reference', 'Series'])
         table_element = self._find_element('table', {'id': table_id})
         table_body = table_element.find('tbody')

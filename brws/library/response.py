@@ -26,7 +26,7 @@ class Response:
         data = {}
         for table_id in tables:
             try:
-                df_table = self.load_table(table_id)
+                df_table = self._load_table(table_id)
                 data[table_id.name] = df_table
             except Exception as e:
                 # Handle specific exceptions if needed
