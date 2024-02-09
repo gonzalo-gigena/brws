@@ -1,5 +1,3 @@
-import inspect
-import os
 import requests
 
 from brws.library.response import Response
@@ -10,37 +8,55 @@ from brws.library.to_dataframe import remove_comments
 class HTTP:
     __BASE_URL = 'https://www.basketball-reference.com/{endpoint}'
     _endpoint = None
+    _response = Response
+    _output = None
+    _fetched = False
+    _data = None
+    _extract_links = None
+    _table = None
+    _tables = None
 
-    def __init__(self, response, output):
-        self._output = output or self._calling_directory()
-        self._fetched = False
-        self._response = response or Response
-        self._data = None
+    def __init__(self):
         self._url = self.__BASE_URL.format(endpoint=self._endpoint)
         self._storage = Storage(self._endpoint.lower(), output=self._output)
 
     def fetched(self):
         return self._fetched
 
-    def _write_request(self):
+    def _get_request(self, save):
         response = requests.get(url=self._url, timeout=10)
         response.raise_for_status()
         content = remove_comments(response.content)
-        self._storage.save(content)
+        if save: self._storage.save(content)
         self._fetched = True
         return content
 
-    def _load_request(self):
+    def _load_request(self, save):
         content = self._storage.get()
         if not content:
-            content = self._write_request()
+            content = self._get_request(save)
         return content
 
-    def _send_request(self, rewrite):
-        content = self._write_request() if rewrite else self._load_request()
+    def _send_request(self, save, rewrite):
+        content = None
+        if rewrite:
+            content = self._get_request(save)
+        else:
+            content = self._load_request(save)
         self._response = self._response(content=content, url=self._url)
 
-    def _calling_directory(self):
-        calling_script_path = inspect.stack()[4].filename
-        calling_directory = os.path.dirname(os.path.abspath(calling_script_path))
-        return calling_directory
+    def load(self):
+        if self._table is None and self._tables is None:
+            self._data = self._response.process_data()
+        elif self._table is not None:
+            self._data = self._response.process_data(table=self._table, extract_links=self._extract_links)
+        else:
+            self._data = self._response.process_data(tables=self._tables)
+
+    def get_request(self, **kwargs):
+        load = kwargs.get('load', False)
+        save = kwargs.get('save', True)
+        rewrite = kwargs.get('rewrite', False)
+        self._send_request(save, rewrite)
+        if load:
+            self.load()

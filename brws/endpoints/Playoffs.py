@@ -5,7 +5,8 @@ from brws.library.endpoint import Endpoint
 
 
 class PlayoffsResponse(Response):
-    def load_table(self, table_id, extract_links=None):
+    def process_data(self, **kwargs):
+        table_id = kwargs['table']
         data = pd.DataFrame(columns=['Game Reference', 'Series'])
         table_element = self._find_element('table', {'id': table_id})
         table_body = table_element.find('tbody')
@@ -34,10 +35,13 @@ class PlayoffsResponse(Response):
 
 class Playoffs(Endpoint):
 
-    def __init__(self, league, season_end_year, output=None, load=False, rewrite=False):
+    def __init__(self, league, season_end_year, **kwargs):
         self._check_league(league, season_end_year)
 
         self._endpoint = f'playoffs/{league}_{season_end_year}.html'
-        super().__init__(output, table='all_playoffs', response=PlayoffsResponse)
+        self._response = PlayoffsResponse
+        self._table = 'all_playoffs'
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
 
-        self.get_request(load, rewrite)
+        self.get_request(**kwargs)

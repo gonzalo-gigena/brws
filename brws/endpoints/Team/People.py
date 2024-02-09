@@ -1,20 +1,18 @@
-from brws.endpoints.types_ import Team, TeamPeopleTables
+from brws.endpoints.types_ import TeamPeopleTables
 from brws.library.constants import PEOPLE_TABLE_ID_TO_URL
 from brws.library.endpoint import Endpoint
 
 
 class People(Endpoint):
 
-    def __init__(self, team, table_id, output=None, load=False, rewrite=False):
+    def __init__(self, team, table_id, **kwargs):
         self._check_team(team)
         self._check_table(table_id, TeamPeopleTables)
 
         table_url = PEOPLE_TABLE_ID_TO_URL[table_id.value]
         self._endpoint = f'teams/{team}/{table_url}.html'
-        super().__init__(output, table = table_id)
+        self._table = table_id
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
 
-        self.get_request(load, rewrite)
-
-for table in TeamPeopleTables:
-    MilYByY = People(Team.MILWAUKEE_BUCKS, table)
-    print(MilYByY.get_table())
+        self.get_request(**kwargs)

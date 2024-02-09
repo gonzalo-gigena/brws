@@ -12,7 +12,9 @@ class ScheduleByMonthResponse(Response):
         months = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in month_elements]
         return months
 
-    def load_table(self, table_id, extract_links=None):
+    def process_data(self, **kwargs):
+        table_id = kwargs['table']
+        extract_links = kwargs['extract_links']
         columns = ['Date', 'Start (ET)', 'Visitor', 'Visitor PTS', 'Home', 'Home PTS',
        'Game Reference', 'OT', 'Attendance', 'Arena', 'Notes']
 
@@ -33,7 +35,7 @@ class ScheduleByMonthResponse(Response):
         for index in df.index:
             new_row = {
                 'Date': get_date(df['Date'][index][1]),
-                'Start (ET)': df['Start (ET)'][index][1] if start_time else None,
+                'Start (ET)': df['Start (ET)'][index][0] if start_time else None,
                 'Visitor': get_team(df['Visitor'][index][1]),
                 'Visitor PTS': df['Visitor PTS'][index][0],
                 'Home': get_team(df['Home'][index][1]),
@@ -51,15 +53,18 @@ class ScheduleByMonthResponse(Response):
 class ScheduleByMonth(Endpoint):
     __months = []
 
-    def __init__(self, league, season_end_year, month=None, output=None, load=False, rewrite=False):
-
+    def __init__(self, league, season_end_year, month=None, **kwargs):
         self._check_league(league, season_end_year)
 
         month_suffix = f'-{month}' if month else ''
         self._endpoint = f'leagues/{league}_{season_end_year}_games{month_suffix}.html'
-        super().__init__(output, table=LeaguesTables.SCHEDULE, extract_links='body', response=ScheduleByMonthResponse)
+        self._table = LeaguesTables.SCHEDULE
+        self._extract_links = 'body'
+        self._response = ScheduleByMonthResponse
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
 
-        self.get_request(load, rewrite)
+        self.get_request(**kwargs)
         self.__months = self._response.get_months()
 
     def get_months(self):

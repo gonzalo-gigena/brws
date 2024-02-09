@@ -5,12 +5,14 @@ from brws.library.endpoint import Endpoint
 
 class PlayerStats(Endpoint):
 
-    def __init__(self, league, season_end_year, table_id, output=None, load=False, rewrite=False):
+    def __init__(self, league, season_end_year, table_id, **kwargs):
         self._check_league(league, season_end_year)
         self._check_table(table_id, PlayerStatsTables)
 
         table_url = PLAYER_STATS_TABLE_ID_TO_URL[table_id.value]
         self._endpoint = f'leagues/{league}_{season_end_year}_{table_url}.html'
-        super().__init__(output, table=table_id)
+        self._table = table_id
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
 
-        self.get_request(load, rewrite)
+        self.get_request(**kwargs)

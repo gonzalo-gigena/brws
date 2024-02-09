@@ -2,7 +2,7 @@ from time import time
 import pandas as pd
 from joblib import Parallel, delayed
 
-from brws.endpoints.Boxscores.Stats import GameStats
+from brws.endpoints.Boxscores.Stats import Stats
 from brws.library.constants import BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL, BOXSCORES_COMMON_COL
 from brws.library.utils import data_from_table_name, get_leagues
 from utils import req, fetched, calculate_time
@@ -24,10 +24,10 @@ def get_games():
     for game_reference in to_be_fetched:
         print(game_reference)
         num_requests = req(num_requests)
-        GameStats(game_reference)
+        Stats(game_reference)
 
 def create_rows(game_reference):
-    stats = GameStats(game_reference, load=True)
+    stats = Stats(game_reference, load=True)
     print(game_reference)
 
     basic_rows = []
@@ -35,6 +35,8 @@ def create_rows(game_reference):
 
     tables = stats.get_tables()
     for table_name in tables:
+        if table_name in ['line_score', 'four_factors', 'scores', 'filters']:
+            continue
         table = stats.get_table(table_name)
         team, period, type_ = data_from_table_name(table_name)
 
@@ -98,7 +100,7 @@ def game_data():
     fetched_games = set(fetched())
     schedule = pd.read_csv('./schedule.csv')
 
-    for year in range(1947, 2024):
+    for year in range(2024, 2025):
         my_leagues = get_leagues(year)
         for league in my_leagues:
             season = f'{year-1}-{year}'
@@ -125,8 +127,8 @@ def game_scores():
     def scores(game_reference):
         try:
             print(game_reference)
-            game = GameStats(game_reference, load=True)
-            score = game.get_scores()
+            game = Stats(game_reference, load=True)
+            score = game.get_table('scores')
             new_row = {
                 'Game Reference': game_reference,
                 'Home': score[1],
@@ -147,5 +149,5 @@ def game_scores():
 
 if __name__ == '__main__':
     #game_scores()
-    get_games()
-    #game_data()
+    #get_games()
+    game_data()

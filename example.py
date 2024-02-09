@@ -1,10 +1,6 @@
-import pandas as pd
+from brws.endpoints.Boxscores.ByDate import ByDate
+from brws.endpoints.types_ import Leagues
 
-def steph():
-    games = pd.read_csv('./games-basic.csv')
 
-    steph = games[games['Player Name'] == 'Stephen Curry']
-
-    steph = steph[steph['Period'] == 'game']
-
-    print(steph['3P'].sum())
+bydate = ByDate(3, 2, 2024, load=True,  save=True, rewrite=True)
+print(bydate.get_table())

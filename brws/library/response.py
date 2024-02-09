@@ -16,19 +16,24 @@ class Response:
         elem = soup.find(elem_type, attrs=attrs)
         return elem
 
-    def load_table(self, table_id, extract_links=None):
+    def _load_table(self, table_id, extract_links=None):
         table_element = self._find_element('table', {'id': table_id})
 
         df_table = convert_to_df(table_element, extract_links)
         return df_table
 
-    def load_tables(self, tables):
+    def _load_tables(self, tables):
         data = {}
         for table_id in tables:
             try:
-                df_table = self.load_table(table_id)
+                df_table = self._load_table(table_id)
                 data[table_id.name] = df_table
             except Exception as e:
                 # Handle specific exceptions if needed
                 print(f'Error loading table {table_id.name}: {e}')
         return data
+
+    def process_data(self, **kwargs):
+        if 'table' in kwargs:
+            return self._load_table(kwargs['table'], kwargs['extract_links'])
+        return self._load_tables(kwargs['tables'])

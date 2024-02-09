@@ -1,18 +1,14 @@
-from brws.endpoints.types_ import Team
 from brws.library.endpoint import Endpoint
 
 
 class Index(Endpoint):
 
-    def __init__(self, team, output=None, load=False, rewrite=False):
+    def __init__(self, team, **kwargs):
         self._check_team(team)
 
         self._endpoint = f'teams/{team}'
-        super().__init__(output, table = team)
+        self._table = team
+        self._output = kwargs.get('output', self._calling_directory())
+        super().__init__()
 
-        self.get_request(load, rewrite)
-
-
-MilIndex = Index(Team.MILWAUKEE_BUCKS)
-
-print(MilIndex.get_table())
+        self.get_request(**kwargs)
