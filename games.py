@@ -2,7 +2,7 @@ from time import time
 import pandas as pd
 from joblib import Parallel, delayed
 
-from brws.endpoints.Boxscores.Stats import GameStats
+from brws.endpoints.Boxscores.Stats import Stats
 from brws.library.constants import BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL, BOXSCORES_COMMON_COL
 from brws.library.utils import data_from_table_name, get_leagues
 from utils import req, fetched, calculate_time
@@ -24,10 +24,10 @@ def get_games():
     for game_reference in to_be_fetched:
         print(game_reference)
         num_requests = req(num_requests)
-        GameStats(game_reference)
+        Stats(game_reference)
 
 def create_rows(game_reference):
-    stats = GameStats(game_reference, load=True)
+    stats = Stats(game_reference, load=True)
     print(game_reference)
 
     basic_rows = []
@@ -125,7 +125,7 @@ def game_scores():
     def scores(game_reference):
         try:
             print(game_reference)
-            game = GameStats(game_reference, load=True)
+            game = Stats(game_reference, load=True)
             score = game.get_table('scores')
             new_row = {
                 'Game Reference': game_reference,
