@@ -26,7 +26,7 @@ jobs:
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       
     - name: Clone repo
-      run: git clone https://github.com/username/another-repo.git nba
+      run: git clone https://github.com/gonzalo-gigena/nba-datasets.git nba
       
     - name: Run update script
       run: python3 update_nba_datasets.py
@@ -42,6 +42,6 @@ jobs:
         git config user.name ${{ secrets.GH_NAME }}
         git add .
         git commit -m "Updated: ${{ steps.date.outputs.date }}"
-        git push "https://github.com/username/another-repo.git" main
+        git push "https://github.com/gonzalo-gigena/nba-datasets.git" main
       env:
         GH_TOKEN: ${{ secrets.GH_PAT }}
