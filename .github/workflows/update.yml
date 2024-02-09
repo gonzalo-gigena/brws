@@ -42,6 +42,10 @@ jobs:
         git config user.name ${{ secrets.GH_NAME }}
         git add .
         git commit -m "Updated: ${{ steps.date.outputs.date }}"
+<<<<<<< Updated upstream
         git push "https://github.com/gonzalo-gigena/nba-datasets.git" main
+=======
+        git push https://$GH_TOKEN@github.com/gonzalo-gigena/nba-datasets.git main --quiet --set-upstream origin main
+>>>>>>> Stashed changes
       env:
         GH_TOKEN: ${{ secrets.GH_PAT }}
