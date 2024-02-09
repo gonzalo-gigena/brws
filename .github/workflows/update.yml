@@ -38,7 +38,7 @@ jobs:
     - name: Commit and push changes
       working-directory: nba
       run: |
-        git config user.email ${{ secrets.GH_EMAIl }}
+        git config user.email ${{ secrets.GH_EMAIL }}
         git config user.name ${{ secrets.GH_NAME }}
         git add .
         git commit -m "Updated: ${{ steps.date.outputs.date }}"

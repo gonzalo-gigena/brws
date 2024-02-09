@@ -123,6 +123,7 @@ def merge_schedule(season_end_year):
     new_rows = []
     for index in games.index:
         game_reference = games['Game Reference'][index]
+        print(game_reference)
         game = Stats(game_reference, load=True)
 
         # Game Stats
