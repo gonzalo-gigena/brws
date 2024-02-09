@@ -35,6 +35,8 @@ def create_rows(game_reference):
 
     tables = stats.get_tables()
     for table_name in tables:
+        if table_name in ['line_score', 'four_factors', 'scores', 'filters']:
+            continue
         table = stats.get_table(table_name)
         team, period, type_ = data_from_table_name(table_name)
 
@@ -98,7 +100,7 @@ def game_data():
     fetched_games = set(fetched())
     schedule = pd.read_csv('./schedule.csv')
 
-    for year in range(1947, 2024):
+    for year in range(2024, 2025):
         my_leagues = get_leagues(year)
         for league in my_leagues:
             season = f'{year-1}-{year}'
@@ -147,5 +149,5 @@ def game_scores():
 
 if __name__ == '__main__':
     #game_scores()
-    get_games()
-    #game_data()
+    #get_games()
+    game_data()

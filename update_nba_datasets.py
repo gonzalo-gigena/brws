@@ -7,8 +7,8 @@ from brws.endpoints.Boxscores.Stats import Stats
 from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
 from brws.endpoints.Playoffs import Playoffs
 from brws.endpoints.types_ import Leagues
-from brws.library.constants import SCHEDULE_COL
-from utils import req
+from brws.library.constants import SCHEDULE_COL, BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL, BOXSCORES_COMMON_COL
+from brws.library.utils import data_from_table_name
 
 
 def get_playoffs_by_year(season_end_year):
@@ -54,6 +54,51 @@ def get_schedule(yesterdays_date, season_end_year):
     except requests.exceptions.HTTPError:
         return pd.DataFrame(columns=SCHEDULE_COL)
 
+def merge_stats(game, game_reference):
+    basic_rows = []
+    advanced_rows = []
+
+    tables = game.get_tables()
+    for table_name in tables:
+        if table_name in ['line_score', 'four_factors', 'scores', 'filters']:
+            continue
+        table = game.get_table(table_name)
+        team, period, type_ = data_from_table_name(table_name)
+
+        rows = []
+        row_columns = BOXSCORES_BASIC_COL if type_ == 'basic' else BOXSCORES_ADVANCED_COL
+        table_columns = table.columns
+
+        for index in table.index:
+            # Old games have a column named Players instead of starters
+            player_col = 'Starters' if 'Starters' in table_columns else 'Player'
+            starter = index < 5
+            if player_col == 'Player':
+                starter = None
+
+            player_name = table[player_col][index][0]
+            player_reference = table[player_col][index][1].replace('.', '/').split('/')[3]
+            minutes_played = table['MP'][index][0]
+
+            new_row = {
+                'Player Name': player_name,
+                'Player Reference': player_reference,
+                'Game Reference': game_reference,
+                'Team': team,
+                'Period': period,
+                'Starter': starter,
+                'MP': minutes_played
+            }
+
+            for column in row_columns:
+                new_row[column] = None if column not in table_columns else table[column][index][0]
+            rows.append(new_row)
+        if type_ == 'basic':
+            basic_rows = basic_rows + rows
+        else:
+            advanced_rows = advanced_rows + rows
+    return basic_rows, advanced_rows
+
 def merge_schedule(season_end_year):
     schedule = pd.read_csv('./schedule.csv')
 
@@ -68,12 +113,25 @@ def merge_schedule(season_end_year):
 
     league = Leagues.NATIONAL_BASKETBALL_ASSOCIATION
     season = f'{season_end_year - 1}-{season_end_year}'
+    
+    games_basic = pd.read_csv(f'./{league}_{season}_basic.csv')
+    games_advanced = pd.read_csv(f'./{league}_{season}_advanced.csv')    
 
     new_rows = []
     for index in games.index:
         game_reference = games['Game Reference'][index]
         game = Stats(game_reference, load=True)
-
+        
+        # Game Stats
+        basic, advanced = merge_stats(game, game_reference)
+        
+        if len(basic):
+            games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
+        if len(advanced):
+            games_advanced = pd.concat([games_advanced, pd.DataFrame(advanced)], ignore_index=True)
+        
+        
+        # Schedule
         playoffs = False
         series = None
         if game_reference in playoffs_games:
@@ -116,6 +174,9 @@ def merge_schedule(season_end_year):
 
     schedule = schedule.sort_values(by='Date', ascending=False)
     schedule.to_csv('schedule.csv', index=False)
+    
+    games_basic.to_csv(f'./{league}_{season}_basic.csv', index=False)
+    games_advanced.to_csv(f'./{league}_{season}_advanced.csv', index=False)
 
 
 if __name__ == '__main__':
