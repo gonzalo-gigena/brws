@@ -14,7 +14,16 @@ jobs:
     steps:
     - name: Checkout main repository
       uses: actions/checkout@v4
-    
+
+    - name: Checkout NBA repository
+      uses: actions/checkout@v4
+      with:
+        path: 'nba'
+        ref: 'main'
+        repository: 'gonzalo-gigena/nba-datasets'
+        token: ${{ secrets.GH_PAT }}
+        persist-credentials: true
+
     - name: Install Python
       uses: actions/setup-python@v4
       with:
@@ -25,8 +34,8 @@ jobs:
         python -m pip install --upgrade pip
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       
-    - name: Clone repo
-      run: git clone https://github.com/gonzalo-gigena/nba-datasets.git nba
+    #- name: Clone repo
+    #  run: git clone https://github.com/gonzalo-gigena/nba-datasets.git nba
       
     - name: Run update script
       run: python3 update_nba_datasets.py
