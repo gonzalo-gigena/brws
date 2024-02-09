@@ -100,7 +100,7 @@ def merge_stats(game, game_reference):
     return basic_rows, advanced_rows
 
 def merge_schedule(season_end_year):
-    schedule = pd.read_csv('./schedule.csv')
+    schedule = pd.read_csv('../nba/schedule.csv')
 
     df_playoffs = get_playoffs_by_year(season_end_year)
     playoffs_games = set(df_playoffs['Game Reference'].values)
