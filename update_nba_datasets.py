@@ -8,7 +8,7 @@ from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
 from brws.endpoints.Playoffs import Playoffs
 from brws.endpoints.types_ import Leagues
 from brws.library.constants import SCHEDULE_COL, BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL
-from brws.library.utils import data_from_table_name
+from brws.library.utils import data_from_table_name, get_reference
 
 
 def get_playoffs_by_year(season_end_year):
@@ -35,8 +35,15 @@ def get_yesterdays_games():
     month = yesterday_date.month
     day = yesterday_date.day
     year = yesterday_date.year
-
-    yesterdays_games = ByDate(day, month, year, load=True).get_table()
+    print(day, month, year)
+    byDate = ByDate(
+        day,
+        month,
+        year,
+        load=True,
+        rewrite=True
+    )
+    yesterdays_games = byDate.get_table()
     return yesterdays_games, yesterday_date
 
 def get_schedule(yesterdays_date, season_end_year):
@@ -77,7 +84,7 @@ def merge_stats(game, game_reference):
                 starter = None
 
             player_name = table[player_col][index][0]
-            player_reference = table[player_col][index][1].replace('.', '/').split('/')[3]
+            player_reference = get_reference(table[player_col][index][1])
             minutes_played = table['MP'][index][0]
 
             new_row = {
@@ -99,8 +106,8 @@ def merge_stats(game, game_reference):
             advanced_rows = advanced_rows + rows
     return basic_rows, advanced_rows
 
-def merge_schedule(season_end_year):
-    schedule = pd.read_csv('./schedule.csv')
+def merge_datasets(season_end_year):
+    schedule = pd.read_csv('./nba/schedule.csv')
 
     df_playoffs = get_playoffs_by_year(season_end_year)
     playoffs_games = set(df_playoffs['Game Reference'].values)
@@ -123,17 +130,18 @@ def merge_schedule(season_end_year):
     new_rows = []
     for index in games.index:
         game_reference = games['Game Reference'][index]
+        print(game_reference)
         game = Stats(game_reference, load=True)
 
-        # Game Stats
+        # Merge Game Stats
         basic, advanced = merge_stats(game, game_reference)
 
         if len(basic):
-            games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
+            games_basic = pd.concat([pd.DataFrame(basic), games_basic], ignore_index=True)
         if len(advanced):
-            games_advanced = pd.concat([games_advanced, pd.DataFrame(advanced)], ignore_index=True)
+            games_advanced = pd.concat([pd.DataFrame(advanced), games_advanced], ignore_index=True)
 
-        # Schedule
+        # Merge Schedule
         playoffs = False
         series = None
         if game_reference in playoffs_games:
@@ -172,9 +180,15 @@ def merge_schedule(season_end_year):
             'Series': series
         }
         new_rows.append(new_row)
-    schedule = pd.concat([schedule, pd.DataFrame(new_rows)], ignore_index=True)
 
+    schedule = pd.concat([pd.DataFrame(new_rows), schedule], ignore_index=True)
+    
+    # Remove duplicate rows
+    schedule = schedule.drop_duplicates()
     schedule = schedule.sort_values(by='Date', ascending=False)
+    games_basic = games_basic.drop_duplicates()
+    games_advanced = games_advanced.drop_duplicates()
+    
     schedule.to_csv('schedule.csv', index=False)
 
     games_basic.to_csv(basic_file_path, index=False)
@@ -183,4 +197,4 @@ def merge_schedule(season_end_year):
 
 if __name__ == '__main__':
     season_end_year = 2024
-    merge_schedule(season_end_year)
+    merge_datasets(season_end_year)
