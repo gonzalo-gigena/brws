@@ -1,11 +1,9 @@
 name: Update NBA Datasets
 
-#on:
-#  schedule:
-#    - cron: "0 8 * * *"
-
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * *"
 
 jobs:
   push:
@@ -34,9 +32,6 @@ jobs:
         python -m pip install --upgrade pip
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       
-    #- name: Clone repo
-    #  run: git clone https://github.com/gonzalo-gigena/nba-datasets.git nba
-      
     - name: Run update script
       run: python3 update_nba_datasets.py
       
@@ -52,5 +47,3 @@ jobs:
         git add .
         git commit -m "Updated: ${{ steps.date.outputs.date }}"
         git push
-      env:
-        GH_TOKEN: ${{ secrets.GH_PAT }}
