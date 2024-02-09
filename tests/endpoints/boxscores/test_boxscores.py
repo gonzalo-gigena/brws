@@ -1,10 +1,10 @@
-from brws.endpoints.Boxscores.Stats import GameStats
+from brws.endpoints.Boxscores.Stats import Stats
 from brws.endpoints.Boxscores.ByDate import ByDate
 from tests.utils import check_row, check_row_tuples, check_tables
 
 def test_game_stats():
     game_reference = '202401170TOR'
-    game = GameStats(game_reference, load=True)
+    game = Stats(game_reference, load=True)
     scores = game.get_table('scores')
     assert scores == ['24-17', '16-25']
 

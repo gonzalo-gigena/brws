@@ -8,23 +8,6 @@ from brws.library.utils import data_from_file_name, get_leagues
 from utils import req
 
 
-def check_integrity():
-    num_requests = 0
-    for year in range(1947, 2025):
-        my_leagues = get_leagues(year)
-        for league in my_leagues:
-            schedule = ScheduleByMonth(league, year)
-            if schedule.fetched():
-                num_requests = req(num_requests)
-            months = schedule.get_months()
-
-            for month in months:
-                path = f'schedule_by_month/{league}-{year}-{month}.csv'
-
-                if not os.path.exists(path):
-                    print(f'No schedule for {league}-{year}-{month}.csv')
-
-
 def get_playoffs():
     num_requests = 0
     df = pd.DataFrame(columns=['Game Reference', 'Series'])
@@ -43,10 +26,10 @@ def get_schedule():
     for year in range(1947, 2025):
         my_leagues = get_leagues(year)
         for league in my_leagues:
+            print(league, year)
             schedule = ScheduleByMonth(league, year)
             if schedule.fetched():
                 num_requests = req(num_requests)
-                print(league, year)
             months = schedule.get_months()
             for month in months:
                 path = f'schedule_by_month/{league}-{year}-{month}.csv'
@@ -78,6 +61,8 @@ def merge_schedule():
 
         for index in df.index:
             game_reference = df['Game Reference'][index]
+            if pd.isna(game_reference):
+                continue
             playoffs = False
             series = None
 
@@ -118,7 +103,6 @@ def merge_schedule():
 
 
 if __name__ == '__main__':
-    #check_integrity()
     get_schedule()
     #get_playoffs()
     merge_schedule()

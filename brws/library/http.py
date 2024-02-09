@@ -55,7 +55,7 @@ class HTTP:
 
     def get_request(self, **kwargs):
         load = kwargs.get('load', False)
-        save = kwargs.get('save', False)
+        save = kwargs.get('save', True)
         rewrite = kwargs.get('rewrite', False)
         self._send_request(save, rewrite)
         if load:

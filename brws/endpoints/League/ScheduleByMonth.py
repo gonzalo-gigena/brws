@@ -35,7 +35,7 @@ class ScheduleByMonthResponse(Response):
         for index in df.index:
             new_row = {
                 'Date': get_date(df['Date'][index][1]),
-                'Start (ET)': df['Start (ET)'][index][1] if start_time else None,
+                'Start (ET)': df['Start (ET)'][index][0] if start_time else None,
                 'Visitor': get_team(df['Visitor'][index][1]),
                 'Visitor PTS': df['Visitor PTS'][index][0],
                 'Home': get_team(df['Home'][index][1]),

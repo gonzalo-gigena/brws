@@ -13,15 +13,21 @@ class StatsResponse(Response):
     """
 
     def get_filters(self):
-        filter_elements = self._find_element('div', attrs={'class': 'filter'}).find_all('a')
-        filters = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in filter_elements]
-        return filters
+        try:
+            filter_elements = self._find_element('div', attrs={'class': 'filter'}).find_all('a')
+            filters = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in filter_elements]
+            return filters
+        except:
+            return []
 
     def get_scores(self):
-        scorebox_div = self._find_element('div', attrs={'class': 'scorebox'})
-        score_divs = scorebox_div.find_all('div', attrs={'class':'scores'})
-        scores = [div.find_next_sibling('div').get_text(strip=True) for div in score_divs]
-        return scores
+        try:            
+            scorebox_div = self._find_element('div', attrs={'class': 'scorebox'})
+            score_divs = scorebox_div.find_all('div', attrs={'class':'scores'})
+            scores = [div.find_next_sibling('div').get_text(strip=True) for div in score_divs]
+            return scores
+        except:
+            return [None, None]
 
     def process_data(self, **kwargs):
         data = {}
@@ -62,7 +68,7 @@ class StatsResponse(Response):
         return name_and_tables
 
 
-class GameStats(Endpoint):
+class Stats(Endpoint):
 
     def __init__(self, game_reference, **kwargs):
         self._endpoint = f'boxscores/{game_reference}.html'
