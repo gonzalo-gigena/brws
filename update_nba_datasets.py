@@ -100,7 +100,7 @@ def merge_stats(game, game_reference):
     return basic_rows, advanced_rows
 
 def merge_schedule(season_end_year):
-    schedule = pd.read_csv('./schedule.csv')
+    schedule = pd.read_csv('./nba/schedule.csv')
 
     df_playoffs = get_playoffs_by_year(season_end_year)
     playoffs_games = set(df_playoffs['Game Reference'].values)
@@ -123,15 +123,16 @@ def merge_schedule(season_end_year):
     new_rows = []
     for index in games.index:
         game_reference = games['Game Reference'][index]
+        print(game_reference)
         game = Stats(game_reference, load=True)
 
         # Game Stats
         basic, advanced = merge_stats(game, game_reference)
 
         if len(basic):
-            games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
+            games_basic = pd.concat([pd.DataFrame(basic), games_basic], ignore_index=True)
         if len(advanced):
-            games_advanced = pd.concat([games_advanced, pd.DataFrame(advanced)], ignore_index=True)
+            games_advanced = pd.concat([pd.DataFrame(advanced), games_advanced], ignore_index=True)
 
         # Schedule
         playoffs = False
@@ -172,11 +173,15 @@ def merge_schedule(season_end_year):
             'Series': series
         }
         new_rows.append(new_row)
-    schedule = pd.concat([schedule, pd.DataFrame(new_rows)], ignore_index=True)
 
+    schedule = pd.concat([pd.DataFrame(new_rows), schedule], ignore_index=True)
+    # Remove duplicate rows
+    schedule = schedule.drop_duplicates()
     schedule = schedule.sort_values(by='Date', ascending=False)
     schedule.to_csv('schedule.csv', index=False)
-
+    
+    games_basic = games_basic.drop_duplicates() 
+    games_advanced = games_advanced.drop_duplicates() 
     games_basic.to_csv(basic_file_path, index=False)
     games_advanced.to_csv(advanced_file_path, index=False)
 
