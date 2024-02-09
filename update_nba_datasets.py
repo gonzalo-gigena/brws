@@ -7,7 +7,7 @@ from brws.endpoints.Boxscores.Stats import Stats
 from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
 from brws.endpoints.Playoffs import Playoffs
 from brws.endpoints.types_ import Leagues
-from brws.library.constants import SCHEDULE_COL, BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL, BOXSCORES_COMMON_COL
+from brws.library.constants import SCHEDULE_COL, BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL
 from brws.library.utils import data_from_table_name
 
 
@@ -113,24 +113,26 @@ def merge_schedule(season_end_year):
 
     league = Leagues.NATIONAL_BASKETBALL_ASSOCIATION
     season = f'{season_end_year - 1}-{season_end_year}'
-    
-    games_basic = pd.read_csv(f'./{league}_{season}_basic.csv')
-    games_advanced = pd.read_csv(f'./{league}_{season}_advanced.csv')    
+
+    basic_file_path = f'./nba/by_year/{league}_{season}_basic.csv'
+    advanced_file_path = f'./nba/by_year/{league}_{season}_advanced.csv'
+
+    games_basic = pd.read_csv(basic_file_path)
+    games_advanced = pd.read_csv(advanced_file_path)
 
     new_rows = []
     for index in games.index:
         game_reference = games['Game Reference'][index]
         game = Stats(game_reference, load=True)
-        
+
         # Game Stats
         basic, advanced = merge_stats(game, game_reference)
-        
+
         if len(basic):
             games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
         if len(advanced):
             games_advanced = pd.concat([games_advanced, pd.DataFrame(advanced)], ignore_index=True)
-        
-        
+
         # Schedule
         playoffs = False
         series = None
@@ -174,9 +176,9 @@ def merge_schedule(season_end_year):
 
     schedule = schedule.sort_values(by='Date', ascending=False)
     schedule.to_csv('schedule.csv', index=False)
-    
-    games_basic.to_csv(f'./{league}_{season}_basic.csv', index=False)
-    games_advanced.to_csv(f'./{league}_{season}_advanced.csv', index=False)
+
+    games_basic.to_csv(basic_file_path, index=False)
+    games_advanced.to_csv(advanced_file_path, index=False)
 
 
 if __name__ == '__main__':
