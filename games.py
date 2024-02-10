@@ -4,7 +4,7 @@ from joblib import Parallel, delayed
 
 from brws.endpoints.Boxscores.Stats import Stats
 from brws.library.constants import BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL, BOXSCORES_COMMON_COL
-from brws.library.utils import data_from_table_name, get_leagues
+from brws.library.utils import data_from_table_name, get_leagues, get_reference
 from utils import req, fetched, calculate_time
 
 
@@ -52,7 +52,7 @@ def create_rows(game_reference):
                 starter = None
 
             player_name = table[player_col][index][0]
-            player_reference = table[player_col][index][1].replace('.', '/').split('/')[3]
+            player_reference = get_reference(table[player_col][index][1])
             minutes_played = table['MP'][index][0]
 
             new_row = {
@@ -149,5 +149,5 @@ def game_scores():
 
 if __name__ == '__main__':
     #game_scores()
-    #get_games()
-    game_data()
+    get_games()
+    #game_data()

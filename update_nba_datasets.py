@@ -8,7 +8,7 @@ from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
 from brws.endpoints.Playoffs import Playoffs
 from brws.endpoints.types_ import Leagues
 from brws.library.constants import SCHEDULE_COL, BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL
-from brws.library.utils import data_from_table_name
+from brws.library.utils import data_from_table_name, get_reference
 
 
 def get_playoffs_by_year(season_end_year):
@@ -35,7 +35,7 @@ def get_yesterdays_games():
     month = yesterday_date.month
     day = yesterday_date.day
     year = yesterday_date.year
-
+    print(day, month, year)
     yesterdays_games = ByDate(day, month, year, load=True).get_table()
     return yesterdays_games, yesterday_date
 
@@ -77,7 +77,7 @@ def merge_stats(game, game_reference):
                 starter = None
 
             player_name = table[player_col][index][0]
-            player_reference = table[player_col][index][1].replace('.', '/').split('/')[3]
+            player_reference = get_reference(table[player_col][index][1])
             minutes_played = table['MP'][index][0]
 
             new_row = {
