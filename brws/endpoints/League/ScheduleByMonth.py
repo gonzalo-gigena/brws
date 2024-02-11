@@ -1,6 +1,7 @@
 import pandas as pd
 
 from brws.endpoints.types_ import LeaguesTables
+from brws.library.constants import SCHEDULE_BY_MONTH_COL
 from brws.library.response import Response
 from brws.library.endpoint import Endpoint
 from brws.library.to_dataframe import convert_to_df
@@ -15,8 +16,7 @@ class ScheduleByMonthResponse(Response):
     def process_data(self, **kwargs):
         table_id = kwargs['table']
         extract_links = kwargs['extract_links']
-        columns = ['Date', 'Start (ET)', 'Visitor', 'Visitor PTS', 'Home', 'Home PTS',
-       'Game Reference', 'OT', 'Attendance', 'Arena', 'Notes']
+        columns = SCHEDULE_BY_MONTH_COL
 
         table_element = self._find_element('table', {'id': table_id})
 

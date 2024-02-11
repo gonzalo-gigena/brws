@@ -78,7 +78,7 @@ class TeamTables(CustomEnum):
 class LeaguesTables(CustomEnum):
     SCHEDULE = 'schedule'
     INDEX = 'stats'
-    COACHES = 'NBA_coaches'
+    COACHES = 'coaches'
     LEADERS = 'div_leaders'
 
 

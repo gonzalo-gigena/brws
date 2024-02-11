@@ -133,7 +133,7 @@ def test_game_stats_old():
     game = Stats(game_reference, load=True)
     scores = game.get_table('scores')
     assert scores == ['0-2', '1-0']
-    
+
     scores = game.get_table('filters')
     assert scores == []
 
@@ -252,3 +252,21 @@ def test_by_date_old():
         None
     ]
     check_row(second_row, columns, expected_data)
+
+def test_play_by_play():
+    pass
+
+def test_play_by_play_old():
+    pass
+
+def test_shot_chart():
+    pass
+
+def test_shot_chart_old():
+    pass
+
+def test_plus_minus():
+    pass
+
+def test_plus_minus_old():
+    pass

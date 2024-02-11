@@ -67,3 +67,52 @@ SCHEDULE_COL = [
     'Attendance',
     'Arena'
 ]
+
+REMOVE_DEFAULT = [
+    ('tr', {'class': 'thead'}),
+    ('tr', {'class': 'over_header'}),
+    ('tfoot', None),
+]
+
+COACHES_COL = [
+    'Coach',
+    'Team',
+    '',
+    'Seasons with Franchise',
+    'Seasons Overall',
+    '',
+    'Current Regular Season G',
+    'Current Regular Season W',
+    'Current Regular Season L',
+    'Current Regular Season With Franchise G',
+    'Current Regular Season With Franchise W',
+    'Current Regular Season With Franchise L',
+    'Current Regular Season Career G',
+    'Current Regular Season Career W',
+    'Current Regular Season Career L',
+    'Current Regular Season Career W%',
+    '',
+    'Playoffs Current Season G',
+    'Playoffs Current Season W',
+    'Playoffs Current Season L',
+    'Playoffs with Franchise G',
+    'Playoffs with Franchise W',
+    'Playoffs with Franchise L',
+    'Playoffs Career G',
+    'Playoffs Career w',
+    'Playoffs Career L',
+]
+
+SCHEDULE_BY_MONTH_COL = [
+    'Date',
+    'Start (ET)',
+    'Visitor',
+    'Visitor PTS',
+    'Home',
+    'Home PTS',
+    'Game Reference',
+    'OT',
+    'Attendance',
+    'Arena',
+    'Notes'
+]
