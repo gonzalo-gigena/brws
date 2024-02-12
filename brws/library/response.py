@@ -27,10 +27,10 @@ class Response:
         for table_id in tables:
             try:
                 df_table = self._load_table(table_id)
-                data[table_id.name] = df_table
+                data[table_id.value] = df_table
             except Exception as e:
                 # Handle specific exceptions if needed
-                print(f'Error loading table {table_id.name}: {e}')
+                print(f'Error loading table {table_id.value}: {e}')
         return data
 
     def process_data(self, **kwargs):

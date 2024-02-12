@@ -83,6 +83,9 @@ class LeaguesTables(CustomEnum):
 
 
 class StandingsTables(CustomEnum):
+    EASTERN_DIVISION = 'divs_standings_E'
+    WESTERN_DIVISION = 'divs_standings_W'
+    DIVISION = 'divs_standings_'
     EASTERN_CONFERENCE = 'confs_standings_E'
     WESTERN_CONFERENCE = 'confs_standings_W'
     EXPANDED_STANDINGS = 'expanded_standings'

@@ -1,3 +1,5 @@
+import math
+
 def check_row_tuples(df, columns, expected):
     assert len(columns) == len(expected)
     for i in range(len(columns)):
@@ -6,7 +8,19 @@ def check_row_tuples(df, columns, expected):
 def check_row(df, columns, expected):
     assert len(columns) == len(expected)
     for i in range(len(columns)):
+        print(df[columns[i]], expected[i], i)
         assert df[columns[i]] == expected[i]
+
+def check_row_with_nan(df, columns, expected, nans):
+    assert len(columns) == len(expected)
+    for i in range(len(columns)):
+        if i in nans:
+            continue
+        print(df[columns[i]], expected[i], i)
+        assert df[columns[i]] == expected[i]
+    for i in range(len(nans)):
+        assert math.isnan(df[columns[nans[i]]])
+        assert math.isnan(expected[nans[i]])
 
 def check_columns(columns, expected):
     assert len(columns) == len(expected)
