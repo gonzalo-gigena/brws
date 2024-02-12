@@ -177,7 +177,6 @@ def test_standings():
         113.3,
         3.61
     ]
-    print(first_row)
     check_row(first_row, columns, expected_data)
     
     eastern_division = standings.get_table(StandingsTables.EASTERN_DIVISION)
@@ -223,8 +222,6 @@ def test_standings():
     
     columns = tvt.columns
     first_row = tvt.iloc[0]
-    print(columns)
-    print(first_row)
     expected_data = [
         'Atlanta Hawks',
         float('NaN'),
