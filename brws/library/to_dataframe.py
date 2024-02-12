@@ -19,7 +19,6 @@ def convert_to_df(table, extract_links=None, columns=None, remove=REMOVE_DEFAULT
     else:
         # Remove extra columns
         columns = get_columns(table)
-        print(columns)
         for column in df.columns:
             if column not in columns:
                 df.drop(columns=[column], inplace=True)

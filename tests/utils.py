@@ -18,4 +18,3 @@ def check_tables(tables, expected):
 
     for table in tables:
         assert table in expected
-    

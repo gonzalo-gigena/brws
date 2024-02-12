@@ -74,6 +74,18 @@ REMOVE_DEFAULT = [
     ('tfoot', None),
 ]
 
+INDEX_COL = [
+    'Season',
+    'Lg',
+    'Champion',
+    'MVP',
+    'Rookie of the Year',
+    'Points',
+    'Rebounds',
+    'Assists',
+    'Win Shares'
+]
+
 COACHES_COL = [
     'Coach',
     'Team',

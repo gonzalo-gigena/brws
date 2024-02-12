@@ -5,7 +5,7 @@ from brws.endpoints.League.LeagueStandings import Standings
 from brws.endpoints.League.PlayerStats import PlayerStats
 from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
 from brws.endpoints.types_ import Leagues
-from brws.library.constants import COACHES_COL
+from brws.library.constants import COACHES_COL, INDEX_COL
 from tests.utils import check_row, check_columns
 
 def test_leaders():
@@ -113,3 +113,27 @@ def test_coaches_old():
         'russejo99c'
     ]
     check_row(first_row, columns, expected_data)
+
+def test_index():
+    index = Index(load=True)
+    df = index.get_table()
+
+    expected_columns = INDEX_COL
+    columns = df.columns
+    check_columns(columns, expected_columns)
+    
+    season_22_23 = df.iloc[1]
+
+    expected_data = [
+        '2022-23',
+        'NBA',
+        'Denver Nuggets',
+        'J. Embiid',
+        'P. Banchero',
+        'J. Tatum (2225)',
+        'D. Sabonis (973)',
+        'T. Young (741)',
+        'N. Jokić (14.9)'
+    ]
+    check_row(season_22_23, columns, expected_data)
+    
