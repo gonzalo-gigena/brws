@@ -9,6 +9,8 @@ class ByDateResponse(Response):
 
     def process_data(self, **kwargs):
         div_element = self._find_element('div', attrs={'class': 'game_summaries'})
+        games = self._find_elements('div', attrs={'class': 'game_summary expanded nohover '})
+        print(len(games))
         data = pd.DataFrame(columns=['Visitor','Visitor PTS','Home','Home PTS','Game Reference','OT'])
         if div_element:
             div_elements = div_element.find_all('div')

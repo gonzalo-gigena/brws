@@ -47,9 +47,6 @@ class StatsResponse(Response):
                 # This is for q1, q2, h1, q3, q4 , h2, game_basic and game_advanced
                 name_and_tables = self.__find_boxscores(game_table, period_type)
                 for table_name, table in name_and_tables:
-                    if game_table == GameTables.ADVANCED:
-                        print(table_name)
-                        print(table)
                     data[table_name] = table
 
         data['filters'] = self.get_filters()

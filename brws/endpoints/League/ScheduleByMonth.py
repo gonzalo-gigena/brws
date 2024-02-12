@@ -20,7 +20,7 @@ class ScheduleByMonthResponse(Response):
 
         table_element = self._find_element('table', {'id': table_id})
 
-        df = convert_to_df(table_element, extract_links)
+        df = convert_to_df(table_element, extract_links, columns=columns)
 
         start_time = True
         if 'Start (ET)' not in df.columns:
