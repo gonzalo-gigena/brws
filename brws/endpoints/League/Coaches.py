@@ -14,7 +14,7 @@ class CoachesResponse(Response):
         table_element = self._find_element('table', {'id': table_id})
 
         df = convert_to_df(table_element, columns=COACHES_COL, extract_links=extract_links)
-        df.dropna(axis=1, how='all', inplace=True)
+        df.drop(columns=[''], inplace=True)
         
         for column in df.columns:
             if column == 'Coach':

@@ -56,7 +56,6 @@ def get_reference(reference, reference_type='game/team'):
     if reference == '' or reference is None:
         return None
     string_reference = reference.replace('.', '/').split('/')
-    print(string_reference)
     index = 2 if reference_type=='game/team' else 3
     game_reference = string_reference[index]
     return game_reference

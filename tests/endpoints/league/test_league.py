@@ -45,7 +45,7 @@ def test_coaches():
     df = coaches.get_table()
 
     columns = df.columns
-    expected_columns = list(filter(lambda x: len(x) ,COACHES_COL))
+    expected_columns = list(filter(lambda x: len(x), COACHES_COL + ['Coach Reference']))
     check_columns(columns, expected_columns)
     
     first_row = df.iloc[0]
@@ -53,15 +53,63 @@ def test_coaches():
         'Nate McMillan',
         'ATL',
         '3',
+        '19',
         '59',
         '29',
         '30',
-        '0.532'
+        '179',
+        '99',
+        '80',
+        '1428',
+        '760',
+        '668',
+        '.532',
+        '',
+        '',
+        '',
+        '23',
+        '11',
+        '12',
+        '76',
+        '28',
+        '48',
+        'mcmilna01c'
     ]
     check_row(first_row, columns, expected_data)
 
 def test_coaches_old():
     coaches = Coaches(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, load=True)
     df = coaches.get_table()
-    print(df)
-    assert 1 == 2
+
+    columns = df.columns
+    expected_columns = list(filter(lambda x: len(x), COACHES_COL + ['Coach Reference']))
+    check_columns(columns, expected_columns)
+    
+    first_row = df.iloc[0]
+    expected_data = [
+        'John Russell',
+        'BOS',
+        '1',
+        '1',
+        '60',
+        '22',
+        '38',
+        '60',
+        '22',
+        '38',
+        '60',
+        '22',
+        '38',
+        '.367',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        'russejo99c'
+    ]
+    check_row(first_row, columns, expected_data)

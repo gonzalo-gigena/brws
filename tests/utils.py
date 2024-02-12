@@ -11,7 +11,7 @@ def check_row(df, columns, expected):
 def check_columns(columns, expected):
     assert len(columns) == len(expected)
     for column in columns:
-        column in expected
+        assert column in expected
 
 def check_tables(tables, expected):
     assert len(tables) == len(expected)
