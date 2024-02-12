@@ -364,15 +364,6 @@ def test_standings_old():
         '10-1',
     ]
     check_row(first_row, columns, expected_data)
-
-    TOTALS = 'totals_stats'
-    PER_GAME = 'per_game_stats'
-    PER_36_MIN = 'per_minute_stats'
-    PER_100_POSS = 'per_poss_stats'
-    ADVANCED = 'advanced_stats'
-    PLAY_BY_PLAY = 'pbp_stats'
-    SHOOTING = 'shooting_stats'
-    ADJUSTED_SHOOTING = 'adj-shooting'
     
 def test_player_stats_totals():
     pass

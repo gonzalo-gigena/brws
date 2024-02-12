@@ -1,5 +1,6 @@
 import inspect
 import os
+import pandas as pd
 
 from brws.library.http import HTTP
 from brws.library.errors import InvalidLeague, InvalidTableName, InvalidTeamAbbreviation, InvalidType
@@ -8,6 +9,10 @@ from brws.library.utils import get_leagues
 
 
 class Endpoint(HTTP):
+    def _check_date(self, day, month, year):
+        # if the date is invalid, raises an exception
+        date = pd.to_datetime(f"{year}-{month}-{day}")
+    
     def _check_league(self, league, year):
         if league not in Leagues or league not in get_leagues(year):
             raise InvalidLeague(league)

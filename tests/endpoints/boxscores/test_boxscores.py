@@ -253,6 +253,13 @@ def test_by_date_old():
     ]
     check_row(second_row, columns, expected_data)
 
+def test_by_date_empty():
+    bydate = ByDate(10, 10, 1910, load=True)
+    df = bydate.get_table()
+
+    assert len(df) == 0
+    print(df)
+
 def test_play_by_play():
     pass
 
