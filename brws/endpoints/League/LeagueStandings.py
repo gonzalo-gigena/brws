@@ -7,8 +7,8 @@ class Standings(Endpoint):
         self._check_league(league, season_end_year)
         self._check_tables(tables, StandingsTables)
 
-        self._endpoint = f'leagues/{league}_{season_end_year}_standings.html'
         self._tables = tables or StandingsTables
+        self._endpoint = f'leagues/{league}_{season_end_year}_standings.html'
         self._output = kwargs.get('output', self._calling_directory())
         super().__init__()
 

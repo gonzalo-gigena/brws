@@ -1,4 +1,4 @@
-from brws.endpoints.Boxscores.ByDate import ByDate
+from brws.endpoints.Boxscores.Stats import Stats
 from brws.endpoints.types_ import Leagues
 
 

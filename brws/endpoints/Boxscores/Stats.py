@@ -21,7 +21,7 @@ class StatsResponse(Response):
             return []
 
     def get_scores(self):
-        try:            
+        try:
             scorebox_div = self._find_element('div', attrs={'class': 'scorebox'})
             score_divs = scorebox_div.find_all('div', attrs={'class':'scores'})
             scores = [div.find_next_sibling('div').get_text(strip=True) for div in score_divs]
@@ -32,11 +32,10 @@ class StatsResponse(Response):
     def process_data(self, **kwargs):
         data = {}
         simple_tables = [GameTables.LINE_SCORE, GameTables.FOUR_FACTORS]
-        for table in simple_tables:
-            try:
-                data[table.value] = self._find_element('table', {'id': table})
-            except Exception as e:
-                print(e)
+        for table_id in simple_tables:
+            table = self._find_element('table', {'id': table_id})
+            if table is not None:
+                data[table_id.value] = table
 
         for period_type in PeriodType:
 
@@ -45,19 +44,19 @@ class StatsResponse(Response):
                 game_tables.append(GameTables.ADVANCED)
 
             for game_table in game_tables:
-                # This is for q1, q2, h1, q3, q4 , h2, game_basic and game-advanced
-                try:
-                    name_and_tables = self.__find_boxscores(game_table, period_type)
-                    for table_name, table in name_and_tables:
-                        data[table_name] = table
-                except Exception as e:
-                    print(e)
+                # This is for q1, q2, h1, q3, q4 , h2, game_basic and game_advanced
+                name_and_tables = self.__find_boxscores(game_table, period_type)
+                for table_name, table in name_and_tables:
+                    if game_table == GameTables.ADVANCED:
+                        print(table_name)
+                        print(table)
+                    data[table_name] = table
+
         data['filters'] = self.get_filters()
         data['scores'] = self.get_scores()
         return data
 
     def __find_boxscores(self, table_id, period_type):
-
         pattern = f'^box-[a-zA-Z]+-{period_type}-{table_id}'
 
         table_elements = self._find_elements('table', {'id': re.compile(pattern)})

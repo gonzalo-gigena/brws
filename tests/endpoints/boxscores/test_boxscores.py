@@ -8,6 +8,9 @@ def test_game_stats():
     scores = game.get_table('scores')
     assert scores == ['24-17', '16-25']
 
+    filters = game.get_table('filters')
+    assert filters == ['box-score', 'play-by-play', 'shot-charts', 'plus/minus']
+
     tables = game.get_tables()
     expected_tables = [
         'line_score',
@@ -62,6 +65,136 @@ def test_game_stats():
     Adebayo = basic.iloc[0]
     check_row_tuples(Adebayo, columns, expected_data)
 
+def test_game_stats_play_in():
+    game_reference = '202304140MIN'
+    game = Stats(game_reference, load=True)
+    scores = game.get_table('scores')
+    assert scores == [None, None]
+
+    filters = game.get_table('filters')
+    assert filters == ['box-score', 'play-by-play', 'shot-charts', 'plus/minus']
+
+    tables = game.get_tables()
+    expected_tables = [
+        'line_score',
+        'four_factors',
+        'box-OKC-game-basic',
+        'box-MIN-game-basic',
+        'box-OKC-game-advanced',
+        'box-MIN-game-advanced',
+        'box-OKC-q1-basic',
+        'box-MIN-q1-basic',
+        'box-OKC-q2-basic',
+        'box-MIN-q2-basic',
+        'box-OKC-h1-basic',
+        'box-MIN-h1-basic',
+        'box-OKC-q3-basic',
+        'box-MIN-q3-basic',
+        'box-OKC-q4-basic',
+        'box-MIN-q4-basic',
+        'box-OKC-h2-basic',
+        'box-MIN-h2-basic',
+        'filters',
+        'scores'
+    ]
+    check_tables(tables, expected_tables)
+
+    basic = game.get_table('box-OKC-game-basic')
+    columns = basic.columns
+    expected_data = [
+        'Luguentz Dort',
+        '36:15',
+        '6',
+        '14',
+        '.429',
+        '4',
+        '8',
+        '.500',
+        '1',
+        '2',
+        '.500',
+        '2',
+        '6',
+        '8',
+        '3',
+        '2',
+        '0',
+        '1',
+        '3',
+        '17',
+        '-14'
+    ]
+
+    Luguentz = basic.iloc[0]
+    check_row_tuples(Luguentz, columns, expected_data)
+
+def test_game_stats_old():
+    game_reference = '194611030CLR'
+    game = Stats(game_reference, load=True)
+    scores = game.get_table('scores')
+    assert scores == ['0-2', '1-0']
+
+    scores = game.get_table('filters')
+    assert scores == []
+
+    tables = game.get_tables()
+    expected_tables = [
+        'line_score',
+        'box-TRH-game-basic',
+        'box-CLR-game-basic',
+        'filters',
+        'scores'
+    ]
+
+    check_tables(tables, expected_tables)
+    basic = game.get_table('box-TRH-game-basic')
+    columns = basic.columns
+    expected_data = [
+        'George Nostrand',
+        '',
+        '7',
+        '',
+        '',
+        '3',
+        '5',
+        '.600',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '3',
+        '17'
+    ]
+    George = basic.iloc[0]
+    check_row_tuples(George, columns, expected_data)
+
+    basic = game.get_table('box-CLR-game-basic')
+    columns = basic.columns
+    expected_data = [
+        'Frankie Baumholtz',
+        '',
+        '10',
+        '',
+        '',
+        '5',
+        '7',
+        '.714',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '3',
+        '25'
+    ]
+    Frankie = basic.iloc[0]
+    check_row_tuples(Frankie, columns, expected_data)
+
 def test_by_date():
     bydate = ByDate(3, 2, 2024, load=True)
     df = bydate.get_table()
@@ -90,3 +223,57 @@ def test_by_date():
         None
     ]
     check_row(second_row, columns, expected_data)
+
+def test_by_date_old():
+    bydate = ByDate(9, 2, 1947, load=True)
+    df = bydate.get_table()
+
+    assert len(df) == 2
+    print(df)
+    columns = df.columns
+    firs_row = df.iloc[0]
+    expected_data = [
+        'WSC',
+        '67',
+        'CHS',
+        '85',
+        '194702090CHS',
+        None
+    ]
+    check_row(firs_row, columns, expected_data)
+
+    second_row = df.iloc[1]
+    expected_data = [
+        'DTF',
+        '74',
+        'CLR',
+        '69',
+        '194702090CLR',
+        None
+    ]
+    check_row(second_row, columns, expected_data)
+
+def test_by_date_empty():
+    bydate = ByDate(10, 10, 1910, load=True)
+    df = bydate.get_table()
+
+    assert len(df) == 0
+    print(df)
+
+def test_play_by_play():
+    pass
+
+def test_play_by_play_old():
+    pass
+
+def test_shot_chart():
+    pass
+
+def test_shot_chart_old():
+    pass
+
+def test_plus_minus():
+    pass
+
+def test_plus_minus_old():
+    pass

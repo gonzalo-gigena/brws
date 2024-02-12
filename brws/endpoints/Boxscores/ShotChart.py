@@ -5,6 +5,7 @@ from brws.library.endpoint import Endpoint
 
 
 class ShotChartResponse(Response):
+    #TODO
     def process_data(self, **kwargs):
         pattern = '^wrapper-[A-Za-z]+'
         data = {}

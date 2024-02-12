@@ -1,5 +1,6 @@
 import inspect
 import os
+import pandas as pd
 
 from brws.library.http import HTTP
 from brws.library.errors import InvalidLeague, InvalidTableName, InvalidTeamAbbreviation, InvalidType
@@ -8,6 +9,10 @@ from brws.library.utils import get_leagues
 
 
 class Endpoint(HTTP):
+    def _check_date(self, day, month, year):
+        # if the date is invalid, raises an exception
+        date = pd.to_datetime(f"{year}-{month}-{day}")
+    
     def _check_league(self, league, year):
         if league not in Leagues or league not in get_leagues(year):
             raise InvalidLeague(league)
@@ -17,6 +22,8 @@ class Endpoint(HTTP):
             raise InvalidTableName(table)
 
     def _check_tables(self, tables, enum):
+        if not tables:
+            return
         for table in tables:
             if table not in enum:
                 raise InvalidTableName(table)
@@ -35,10 +42,10 @@ class Endpoint(HTTP):
     def get_table(self, table_name=None):
         if not table_name:
             return self._data
-        if table_name not in self._data.keys():
+        if str(table_name) not in self._data.keys():
             raise InvalidTableName(table_name)
 
-        return self._data[table_name]
+        return self._data[str(table_name)]
 
     def _calling_directory(self):
         calling_script_path = inspect.stack()[2].filename

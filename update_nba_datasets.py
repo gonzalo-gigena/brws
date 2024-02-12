@@ -189,7 +189,9 @@ def merge_datasets(season_end_year):
     games_advanced = games_advanced.drop_duplicates()
     
     schedule.to_csv('schedule.csv', index=False)
-
+    
+    games_basic = games_basic.drop_duplicates() 
+    games_advanced = games_advanced.drop_duplicates() 
     games_basic.to_csv(basic_file_path, index=False)
     games_advanced.to_csv(advanced_file_path, index=False)
 
