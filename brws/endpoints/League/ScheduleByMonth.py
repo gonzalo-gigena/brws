@@ -57,12 +57,13 @@ class ScheduleByMonth(Endpoint):
         self._check_league(league, season_end_year)
 
         month_suffix = f'-{month}' if month else ''
-        self._endpoint = f'leagues/{league}_{season_end_year}_games{month_suffix}.html'
-        self._table = LeaguesTables.SCHEDULE
-        self._extract_links = 'body'
-        self._response = ScheduleByMonthResponse
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'leagues/{league}_{season_end_year}_games{month_suffix}.html',
+            kwargs.get('output', self._calling_directory()),
+            response = ScheduleByMonthResponse,
+            extract_links = 'body',
+            table = LeaguesTables.SCHEDULE
+        )
 
         self.get_request(**kwargs)
         self.__months = self._response.get_months()

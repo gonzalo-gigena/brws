@@ -10,9 +10,10 @@ class PlayerStats(Endpoint):
         self._check_table(table_id, PlayerStatsTables)
 
         table_url = PLAYER_STATS_TABLE_ID_TO_URL[table_id.value]
-        self._endpoint = f'leagues/{league}_{season_end_year}_{table_url}.html'
-        self._table = table_id
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'leagues/{league}_{season_end_year}_{table_url}.html',
+            kwargs.get('output', self._calling_directory()),
+            table = table_id
+        )
 
         self.get_request(**kwargs)

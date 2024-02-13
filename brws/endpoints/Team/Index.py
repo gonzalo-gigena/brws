@@ -9,6 +9,10 @@ class Index(Endpoint):
         self._endpoint = f'teams/{team}'
         self._table = team
         self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'teams/{team}',
+            kwargs.get('output', self._calling_directory()),
+            team
+        )
 
         self.get_request(**kwargs)
