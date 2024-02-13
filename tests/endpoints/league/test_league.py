@@ -150,6 +150,8 @@ def test_standings():
     ]
     check_tables(tables, expected_tables)
 
+def test_standings_eastern():
+    standings = Standings(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2023, load=True)
     eastern_conference = standings.get_table(StandingsTables.EASTERN_CONFERENCE)
     assert len(eastern_conference) == 15
 
@@ -178,11 +180,13 @@ def test_standings():
         3.61
     ]
     check_row(first_row, columns, expected_data)
-    
+
     eastern_division = standings.get_table(StandingsTables.EASTERN_DIVISION)
     check_columns(columns, expected_columns_e)
     assert len(eastern_division) == 15
 
+def test_standings_western():
+    standings = Standings(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2023, load=True)
     western_conference = standings.get_table(StandingsTables.WESTERN_CONFERENCE)
     assert len(western_conference) == 15
 
@@ -211,15 +215,17 @@ def test_standings():
         3.04,
     ]
     check_row(first_row, columns, expected_data)
-    
-    
+
+
     western_division = standings.get_table(StandingsTables.WESTERN_DIVISION)
     check_columns(columns, expected_columns_w)
     assert len(western_division) == 15
-    
+
+def test_standings_tvt():
+    standings = Standings(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2023, load=True)
     tvt = standings.get_table(StandingsTables.TEAM_VS_TEAM)
     assert len(tvt) == 30
-    
+
     columns = tvt.columns
     first_row = tvt.iloc[0]
     expected_data = [
@@ -256,10 +262,12 @@ def test_standings():
         '3-1'
     ]
     check_row_with_nan(first_row, columns, expected_data, [1])
-    
+
+def test_standings_expanded():
+    standings = Standings(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2023, load=True)
     expanded = standings.get_table(StandingsTables.EXPANDED_STANDINGS)
     assert len(expanded) == 30
-    
+
     columns = expanded.columns
     first_row = expanded.iloc[0]
     expected_data = [
@@ -288,7 +296,6 @@ def test_standings():
         '3-2'
     ]
     check_row(first_row, columns, expected_data)
-    
 
 
 def test_standings_old():
@@ -301,9 +308,11 @@ def test_standings_old():
     ]
     check_tables(tables, expected_tables)
 
+def test_standings_old_division():
+    standings = Standings(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, load=True)
     division = standings.get_table(StandingsTables.DIVISION)
     assert len(division) == 11
-    
+
     columns = division.columns
     first_row = division.iloc[0]
     expected_data = [
@@ -317,10 +326,12 @@ def test_standings_old():
         8.99,
     ]
     check_row(first_row, columns, expected_data)
-    
+
+def test_standings_old_tvt():
+    standings = Standings(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, load=True)
     tvt = standings.get_table(StandingsTables.TEAM_VS_TEAM)
     assert len(tvt) == 11
-    
+
     columns = tvt.columns
     first_row = tvt.iloc[0]
     expected_data = [
@@ -338,11 +349,12 @@ def test_standings_old():
         '1-5'
     ]
     check_row_with_nan(first_row, columns, expected_data, [1])
-    
-    
+
+def test_standings_old_expanded():
+    standings = Standings(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, load=True)
     expanded = standings.get_table(StandingsTables.EXPANDED_STANDINGS)
     assert len(expanded) == 11
-    
+
     columns = expanded.columns
     first_row = expanded.iloc[0]
     expected_data = [
@@ -361,7 +373,7 @@ def test_standings_old():
         '10-1',
     ]
     check_row(first_row, columns, expected_data)
-    
+
 def test_player_stats_totals():
     pass
 

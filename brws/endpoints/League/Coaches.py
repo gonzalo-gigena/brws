@@ -15,7 +15,7 @@ class CoachesResponse(Response):
 
         df = convert_to_df(table_element, columns=COACHES_COL, extract_links=extract_links)
         df.drop(columns=[''], inplace=True)
-        
+
         for column in df.columns:
             if column == 'Coach':
                 df[['Coach', 'Coach Reference']] = df['Coach'].apply(lambda x: pd.Series(x))

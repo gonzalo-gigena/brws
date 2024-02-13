@@ -135,9 +135,9 @@ def merge_datasets(season_end_year):
         # Merge Game Stats
         basic, advanced = merge_stats(game, game_reference)
 
-        if len(basic):
+        if basic:
             games_basic = pd.concat([pd.DataFrame(basic), games_basic], ignore_index=True)
-        if len(advanced):
+        if advanced:
             games_advanced = pd.concat([pd.DataFrame(advanced), games_advanced], ignore_index=True)
 
         # Merge Schedule
@@ -181,17 +181,17 @@ def merge_datasets(season_end_year):
         new_rows.append(new_row)
 
     schedule = pd.concat([pd.DataFrame(new_rows), schedule], ignore_index=True)
-    
+
     # Remove duplicate rows
     schedule = schedule.drop_duplicates()
     schedule = schedule.sort_values(by='Date', ascending=False)
     games_basic = games_basic.drop_duplicates()
     games_advanced = games_advanced.drop_duplicates()
-    
+
     schedule.to_csv('schedule.csv', index=False)
-    
-    games_basic = games_basic.drop_duplicates() 
-    games_advanced = games_advanced.drop_duplicates() 
+
+    games_basic = games_basic.drop_duplicates()
+    games_advanced = games_advanced.drop_duplicates()
     games_basic.to_csv(basic_file_path, index=False)
     games_advanced.to_csv(advanced_file_path, index=False)
 
