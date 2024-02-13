@@ -25,7 +25,6 @@ class HTTP:
 
     def _get_request(self, save):
         response = requests.get(url=self._url, timeout=10)
-        print(self._url)
         response.raise_for_status()
         content = remove_comments(response.content)
         if save: self._storage.save(content)

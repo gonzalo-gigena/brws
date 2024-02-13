@@ -100,7 +100,7 @@ class PlayerStatsTables(CustomEnum):
     ADVANCED = 'advanced_stats'
     PLAY_BY_PLAY = 'pbp_stats'
     SHOOTING = 'shooting_stats'
-    ADJUSTED_SHOOTING = 'adj-shooting'
+    ADJUSTED_SHOOTING = 'adj_shooting'
 
 
 class GameTables(CustomEnum):

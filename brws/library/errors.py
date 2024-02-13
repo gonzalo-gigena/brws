@@ -1,15 +1,3 @@
-class InvalidSeason(Exception):
-    def __init__(self, season_end_year):
-        message = f'Season end year of {season_end_year} is invalid'
-        super().__init__(message)
-
-
-class InvalidGameReference(Exception):
-    def __init__(self, game_reference):
-        message = f'Game reference {game_reference} is invalid'
-        super().__init__(message)
-
-
 class InvalidTeamAbbreviation(Exception):
     def __init__(self, team):
         message = f'Team with abbreviation {team} is invalid'
