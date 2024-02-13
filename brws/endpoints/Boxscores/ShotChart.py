@@ -22,9 +22,10 @@ class ShotChartResponse(Response):
 class ShotChart(Endpoint):
 
     def __init__(self, game_reference, **kwargs):
-        self._endpoint = f'boxscores/shot-chart/{game_reference}.html'
-        self._response = ShotChartResponse
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'boxscores/shot-chart/{game_reference}.html',
+            kwargs.get('output', self._calling_directory()),
+            response = ShotChartResponse
+        )
 
         self.get_request(**kwargs)

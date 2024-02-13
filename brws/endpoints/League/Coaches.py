@@ -29,11 +29,12 @@ class Coaches(Endpoint):
     def __init__(self, league, season_end_year, **kwargs):
         self._check_league(league, season_end_year)
 
-        self._endpoint = f'leagues/{league}_{season_end_year}_coaches.html'
-        self._table = f'{league}_{LeaguesTables.COACHES}'
-        self._response = CoachesResponse
-        self._extract_links = 'body'
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'leagues/{league}_{season_end_year}_coaches.html',
+            kwargs.get('output', self._calling_directory()),
+            response = CoachesResponse,
+            extract_links = 'body',
+            table = f'{league}_{LeaguesTables.COACHES}'
+        )
 
         self.get_request(**kwargs)

@@ -16,10 +16,11 @@ class IndexResponse(Response):
 class Index(Endpoint):
 
     def __init__(self, **kwargs):
-        self._endpoint = 'leagues'
-        self._response = IndexResponse
-        self._table = LeaguesTables.INDEX
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            'leagues',
+            kwargs.get('output', self._calling_directory()),
+            response = IndexResponse,
+            table = LeaguesTables.INDEX
+        )
 
         self.get_request(**kwargs)

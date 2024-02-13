@@ -6,19 +6,18 @@ from brws.library.to_dataframe import remove_comments
 
 
 class HTTP:
-    __BASE_URL = 'https://www.basketball-reference.com/{endpoint}'
-    _endpoint = None
-    _response = Response
-    _output = None
-    _fetched = False
+    __BASE_URL = 'https://www.basketball-reference.com/'
     _data = None
-    _extract_links = None
-    _table = None
-    _tables = None
 
-    def __init__(self):
-        self._url = self.__BASE_URL.format(endpoint=self._endpoint)
-        self._storage = Storage(self._endpoint.lower(), output=self._output)
+    def __init__(self, endpoint, output, **kwargs):
+        self._endpoint = endpoint
+        self._url = self.__BASE_URL + self._endpoint
+        self._storage = Storage(self._endpoint.lower(), output)
+        self._fetched = False
+        self._extract_links = kwargs.get('extract_links', None)
+        self._response = kwargs.get('response', Response)
+        self._table = kwargs.get('table', None)
+        self._tables = kwargs.get('tables', None)
 
     def fetched(self):
         return self._fetched

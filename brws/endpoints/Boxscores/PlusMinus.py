@@ -16,9 +16,10 @@ class PlusMinusResponse(Response):
 class PlusMinus(Endpoint):
 
     def __init__(self, game_reference, **kwargs):
-        self._endpoint = f'boxscores/pbp/{game_reference}.html'
-        self._response = PlusMinusResponse
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'boxscores/pbp/{game_reference}.html',
+            kwargs.get('output', self._calling_directory()),
+            response = PlusMinusResponse
+        )
 
         self.get_request(**kwargs)
