@@ -7,9 +7,10 @@ class Player(Endpoint):
         tables = kwargs.get('tables', PlayersTable)
         self._check_tables(tables, PlayersTable)
 
-        self._endpoint = f'players/a/{player_reference}.html'
-        self._tables = tables
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'players/a/{player_reference}.html',
+            kwargs.get('output', self._calling_directory()),
+            tables = tables
+        )
 
         self.get_request(**kwargs)

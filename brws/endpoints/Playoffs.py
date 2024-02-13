@@ -38,10 +38,11 @@ class Playoffs(Endpoint):
     def __init__(self, league, season_end_year, **kwargs):
         self._check_league(league, season_end_year)
 
-        self._endpoint = f'playoffs/{league}_{season_end_year}.html'
-        self._response = PlayoffsResponse
-        self._table = 'all_playoffs'
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'playoffs/{league}_{season_end_year}.html',
+            kwargs.get('output', self._calling_directory()),
+            response = PlayoffsResponse,
+            table = 'all_playoffs'
+        )
 
         self.get_request(**kwargs)

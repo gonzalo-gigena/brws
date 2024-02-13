@@ -44,10 +44,11 @@ class Leaders(Endpoint):
     def __init__(self, league, season_end_year, **kwargs):
         self._check_league(league, season_end_year)
 
-        self._endpoint = f'leagues/{league}_{season_end_year}_leaders.html'
-        self._response = LeadersResponse
-        self._table = LeaguesTables.LEADERS
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'leagues/{league}_{season_end_year}_leaders.html',
+            kwargs.get('output', self._calling_directory()),
+            response = LeadersResponse,
+            table = LeaguesTables.LEADERS
+        )
 
         self.get_request(**kwargs)

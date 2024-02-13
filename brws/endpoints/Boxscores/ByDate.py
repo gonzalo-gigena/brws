@@ -46,9 +46,11 @@ class ByDate(Endpoint):
 
     def __init__(self, day, month, year, **kwargs):
         self._check_date(day, month, year)
-        self._endpoint = f'boxscores/?month={month}&day={day}&year={year}'
-        self._response = ByDateResponse
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+
+        super().__init__(
+            f'boxscores/?month={month}&day={day}&year={year}',
+            kwargs.get('output', self._calling_directory()),
+            response = ByDateResponse
+        )
 
         self.get_request(**kwargs)

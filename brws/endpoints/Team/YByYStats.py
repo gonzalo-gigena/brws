@@ -12,6 +12,10 @@ class YByYStats(Endpoint):
         self._endpoint = f'teams/{team}/{table}{stats_type}.html'
         self._table = 'stats'
         self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'teams/{team}/{table}{stats_type}.html',
+            kwargs.get('output', self._calling_directory()),
+            table = 'stats'
+        )
 
         self.get_request(**kwargs)

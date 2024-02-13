@@ -67,9 +67,10 @@ class StatsResponse(Response):
 class Stats(Endpoint):
 
     def __init__(self, game_reference, **kwargs):
-        self._endpoint = f'boxscores/{game_reference}.html'
-        self._response = StatsResponse
-        self._output = kwargs.get('output', self._calling_directory())
-        super().__init__()
+        super().__init__(
+            f'boxscores/{game_reference}.html',
+            kwargs.get('output', self._calling_directory()),
+            response = StatsResponse
+        )
 
         self.get_request(**kwargs)
