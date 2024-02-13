@@ -8,8 +8,8 @@ from brws.library.utils import get_reference
 class ByDateResponse(Response):
 
     def process_data(self, **kwargs):
-        div_element = self._find_element('div', attrs={'class': 'game_summaries'})
-        games_div = self._find_elements('div', attrs={'class': 'game_summary expanded nohover '})
+        games_div = self._find_elements('div', attrs={'class': lambda x: x and 'game_summary' in x})
+        
         data = pd.DataFrame(columns=['Visitor','Visitor PTS','Home','Home PTS','Game Reference','OT'])
         rows = []
         for div in games_div:
@@ -31,7 +31,7 @@ class ByDateResponse(Response):
                 'Home': home_team,
                 'Home PTS': home_score,
                 'Game Reference': game_reference,
-                'OT': 'OT' if overtime =='OT' else None
+                'OT': overtime if 'OT' in overtime else None
             }
             rows.append(new_row)
         data = pd.concat([data, pd.DataFrame(rows)], ignore_index=True)
