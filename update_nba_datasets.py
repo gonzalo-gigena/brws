@@ -119,7 +119,7 @@ def merge_datasets(season_end_year):
     games_advanced = pd.read_csv(advanced_file_path)
 
     schedule = pd.read_csv('./nba/schedule.csv')
-
+    print(games)
     new_rows = []
     for index in games.index:
         game_reference = games['Game Reference'][index]
