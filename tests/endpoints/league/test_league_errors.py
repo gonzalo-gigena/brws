@@ -61,7 +61,7 @@ def test_player_stats_invalid_table():
         playerStats = PlayerStats(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, table, load=True)
         table = playerStats.get_table()
     except requests.exceptions.HTTPError as e:
-        endpoint = 'leagues/NBA_1947_per_poss.html'
+        endpoint = 'leagues/BAA_1947_per_poss.html'
         message = '404 Client Error: Not Found for url: https://www.basketball-reference.com/'+endpoint
         assert str(e) == message
 
