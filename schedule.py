@@ -33,11 +33,11 @@ def get_schedule():
             months = schedule.get_months()
             for month in months:
                 path = f'schedule_by_month/{league}-{year}-{month}.csv'
-
-                schedule = ScheduleByMonth(league, year, month, load=True)
-                table = schedule.get_table()
+                print(month)
+                month_schedule = ScheduleByMonth(league, year, month, load=True)
+                table = month_schedule.get_table()
                 table.to_csv(path)
-                if schedule.fetched():
+                if month_schedule.fetched():
                     num_requests = req(num_requests)
 
 

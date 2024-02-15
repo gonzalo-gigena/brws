@@ -1,4 +1,6 @@
 from bs4 import BeautifulSoup
+
+from brws.library.constants import REMOVE_DEFAULT
 from brws.library.to_dataframe import convert_to_df
 
 class Response:
@@ -19,7 +21,7 @@ class Response:
     def _load_table(self, table_id, extract_links=None):
         table_element = self._find_element('table', {'id': table_id})
 
-        df_table = convert_to_df(table_element, extract_links)
+        df_table = convert_to_df(table_element, extract_links, remove_headers=REMOVE_DEFAULT)
         return df_table
 
     def _load_tables(self, tables):

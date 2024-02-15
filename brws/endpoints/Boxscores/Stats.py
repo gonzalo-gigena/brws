@@ -1,6 +1,7 @@
 import re
 
 from brws.endpoints.types_ import GameTables, PeriodType
+from brws.library.constants import REMOVE_DEFAULT
 from brws.library.response import Response
 from brws.library.endpoint import Endpoint
 from brws.library.to_dataframe import convert_to_df
@@ -58,7 +59,10 @@ class StatsResponse(Response):
 
         table_elements = self._find_elements('table', {'id': re.compile(pattern)})
         name_and_tables = [
-            (element.get('id'), convert_to_df(element, extract_links='body')) for element in table_elements
+            (
+                element.get('id'),
+                convert_to_df(element, extract_links='body', remove_headers=REMOVE_DEFAULT)
+            ) for element in table_elements
         ]
 
         return name_and_tables

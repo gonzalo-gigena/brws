@@ -1,13 +1,8 @@
 from io import StringIO
 import pandas as pd
 
-from brws.library.constants import REMOVE_DEFAULT
-
-pd.set_option('display.max_columns', None)
-
-
-def convert_to_df(table, extract_links=None, columns=None, remove=REMOVE_DEFAULT):
-    for element, attrs in remove:
+def convert_to_df(table, extract_links=None, columns=None, remove_headers=[]):
+    for element, attrs in remove_headers:
         remove_elements(table, element, attrs)
 
     table_str = str(table)
@@ -16,12 +11,6 @@ def convert_to_df(table, extract_links=None, columns=None, remove=REMOVE_DEFAULT
 
     if columns:
         df.columns = columns
-    else:
-        # Remove extra columns
-        columns = get_columns(table)
-        for column in df.columns:
-            if column not in columns:
-                df.drop(columns=[column], inplace=True)
 
     set_rank_as_index(df)
 

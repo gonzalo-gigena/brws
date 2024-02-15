@@ -1,4 +1,6 @@
-from brws.endpoints.Boxscores import ByDate
+from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
+from brws.endpoints.types_ import Leagues
 
-bydate = ByDate(9, 2, 2024, load=True,  save=False)
+
+bydate = ScheduleByMonth(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, 'december', load=True,  save=False)
 print(bydate.get_table())
