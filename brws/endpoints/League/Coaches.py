@@ -1,7 +1,7 @@
 import pandas as pd
 
 from brws.endpoints.types_ import LeaguesTables
-from brws.library.constants import COACHES_COL
+from brws.library.constants import COACHES_COL, REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
 from brws.library.to_dataframe import convert_to_df
@@ -13,7 +13,12 @@ class CoachesResponse(Response):
         extract_links = kwargs['extract_links']
         table_element = self._find_element('table', {'id': table_id})
 
-        df = convert_to_df(table_element, columns=COACHES_COL, extract_links=extract_links)
+        df = convert_to_df(
+            table_element,
+            columns=COACHES_COL,
+            extract_links=extract_links,
+            remove_headers=REMOVE_DEFAULT
+        )
         df.drop(columns=[''], inplace=True)
         
         for column in df.columns:
