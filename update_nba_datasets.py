@@ -42,6 +42,7 @@ def get_yesterdays_games(season_end_year):
     yesterdays_games = this_month_schedule[
         this_month_schedule['Date'] == yesterdays_date
     ]
+    print(yesterdays_games)
     return yesterdays_games, yesterdays_date
 
 def get_schedule(month, season_end_year):
@@ -119,7 +120,6 @@ def merge_datasets(season_end_year):
     games_advanced = pd.read_csv(advanced_file_path)
 
     schedule = pd.read_csv('./nba/schedule.csv')
-    print(games)
     new_rows = []
     for index in games.index:
         game_reference = games['Game Reference'][index]
@@ -164,8 +164,9 @@ def merge_datasets(season_end_year):
             'Series': series
         }
         new_rows.append(new_row)
-
-    schedule = pd.concat([pd.DataFrame(new_rows), schedule], ignore_index=True)
+        
+    new_rows_df = pd.DataFrame(new_rows, columns=schedule.columns)
+    schedule = pd.concat([new_rows_df, schedule], ignore_index=True)
 
     # Remove duplicate rows
     schedule = schedule.drop_duplicates()

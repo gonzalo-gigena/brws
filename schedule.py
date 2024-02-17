@@ -33,11 +33,11 @@ def get_schedule():
             months = schedule.get_months()
             for month in months:
                 path = f'schedule_by_month/{league}-{year}-{month}.csv'
-
-                schedule = ScheduleByMonth(league, year, month, load=True)
-                table = schedule.get_table()
+                print(month)
+                month_schedule = ScheduleByMonth(league, year, month, load=True)
+                table = month_schedule.get_table()
                 table.to_csv(path)
-                if schedule.fetched():
+                if month_schedule.fetched():
                     num_requests = req(num_requests)
 
 
@@ -82,10 +82,10 @@ def merge_schedule():
                 'Date': df['Date'][index],
                 'Start (ET)': df['Start (ET)'][index] if 'Start (ET)' in df.columns else None,
                 'Visitor': df['Visitor'][index],
-                'Visitor PTS': df['Visitor PTS'][index],
+                'Visitor PTS': int(df['Visitor PTS'][index]),
                 'Visitor Record': away_record,
                 'Home': df['Home'][index],
-                'Home PTS': df['Home PTS'][index],
+                'Home PTS': int(df['Home PTS'][index]),
                 'Home Record': home_record,
                 'Game Reference': game_reference,
                 'OT': df['OT'][index],
@@ -95,8 +95,9 @@ def merge_schedule():
                 'Series': series
             }
             new_rows.append(new_row)
-
-        schedule = pd.concat([schedule, pd.DataFrame(new_rows)], ignore_index=True)
+        
+        new_rows_df = pd.DataFrame(new_rows, columns=schedule.columns)
+        schedule = pd.concat([new_rows_df, schedule], ignore_index=True)
 
     schedule = schedule.sort_values(by='Date', ascending=False)
     schedule.to_csv('schedule.csv', index=False)
