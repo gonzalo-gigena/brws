@@ -82,7 +82,7 @@ def merge_stats(game, game_reference):
                 starter = None
 
             player_name = table[player_col][index][0]
-            player_reference = get_reference(table[player_col][index][1])
+            player_reference = get_reference(table[player_col][index][1], 'player')
             minutes_played = table['MP'][index][0]
 
             new_row = {
@@ -130,9 +130,11 @@ def merge_datasets(season_end_year):
         basic, advanced = merge_stats(game, game_reference)
 
         if basic:
-            games_basic = pd.concat([pd.DataFrame(basic), games_basic], ignore_index=True)
+            new_rows_df = pd.DataFrame(basic, columns=games_basic.columns)
+            games_basic = pd.concat([new_rows_df, games_basic], ignore_index=True)
         if advanced:
-            games_advanced = pd.concat([pd.DataFrame(advanced), games_advanced], ignore_index=True)
+            new_rows_df = pd.DataFrame(advanced, columns=games_advanced.columns)
+            games_advanced = pd.concat([new_rows_df, games_advanced], ignore_index=True)
 
         # Merge Schedule
         playoffs = False
