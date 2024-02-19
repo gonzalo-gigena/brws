@@ -20,6 +20,9 @@ PEOPLE_TABLE_ID_TO_URL = {
 BOXSCORES_COMMON_COL = [
     'Player Name',
     'Player Reference',
+    'Game Reference',
+    'Team',
+    'Period',
     'Starter',
     'MP'
 ]

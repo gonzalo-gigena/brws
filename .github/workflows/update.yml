@@ -17,7 +17,7 @@ jobs:
       uses: actions/checkout@v4
       with:
         path: 'nba'
-        ref: 'main'
+        ref: 'development'
         repository: 'gonzalo-gigena/nba-datasets'
         token: ${{ secrets.GH_PAT }}
         persist-credentials: true

@@ -37,7 +37,7 @@ def get_yesterdays_games(season_end_year):
 
     month_name = yesterdays_date.strftime('%B').lower()
     this_month_schedule = get_schedule(month_name, season_end_year)
-    
+
     yesterdays_date = yesterdays_date.strftime('%Y-%m-%d')
     yesterdays_games = this_month_schedule[
         this_month_schedule['Date'] == yesterdays_date
@@ -105,13 +105,17 @@ def merge_stats(game, game_reference):
     return basic_rows, advanced_rows
 
 def merge_datasets(season_end_year):
+    games, yesterdays_date = get_yesterdays_games(season_end_year)
+
+    if len(games) == 0:
+        return
+
     league = Leagues.NATIONAL_BASKETBALL_ASSOCIATION
     season = f'{season_end_year - 1}-{season_end_year}'
 
     df_playoffs = get_playoffs_by_year(season_end_year)
     playoffs_games = set(df_playoffs['Game Reference'].values)
 
-    games, yesterdays_date = get_yesterdays_games(season_end_year)
 
     basic_file_path = f'./nba/by_year/{league}_{season}_basic.csv'
     advanced_file_path = f'./nba/by_year/{league}_{season}_advanced.csv'
@@ -166,7 +170,7 @@ def merge_datasets(season_end_year):
             'Series': series
         }
         new_rows.append(new_row)
-        
+
     new_rows_df = pd.DataFrame(new_rows, columns=schedule.columns)
     schedule = pd.concat([new_rows_df, schedule], ignore_index=True)
 

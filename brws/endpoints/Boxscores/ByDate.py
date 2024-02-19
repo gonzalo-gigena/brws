@@ -9,7 +9,7 @@ class ByDateResponse(Response):
 
     def process_data(self, **kwargs):
         games_div = self._find_elements('div', attrs={'class': lambda x: x and 'game_summary' in x})
-        
+
         data = pd.DataFrame(columns=['Visitor','Visitor PTS','Home','Home PTS','Game Reference','OT'])
         rows = []
         for div in games_div:
@@ -36,7 +36,7 @@ class ByDateResponse(Response):
             rows.append(new_row)
         data = pd.concat([data, pd.DataFrame(rows)], ignore_index=True)
 
-        
+
         return data
 
 

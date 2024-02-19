@@ -8,7 +8,7 @@ def test_game_stats():
     league = Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA
     year = 2023
     try:
-        leaders = Leaders(league, year, load=True) # Invalid league
+        Leaders(league, year, load=True) # Invalid league
         assert False, 'Exception not raised'
     except InvalidLeague as e:
         message = 'League BAA is invalid'
@@ -18,7 +18,7 @@ def test_game_coaches():
     league = Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA
     year = 2023
     try:
-        coaches = Coaches(league, year, load=True) # Invalid league
+        Coaches(league, year, load=True) # Invalid league
         assert False, 'Exception not raised'
     except InvalidLeague as e:
         message = 'League BAA is invalid'
@@ -36,15 +36,15 @@ def test_standings():
 
     try:
         standings = Standings(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2023, load=True)
-        table = standings.get_table(StandingsTables.DIVISION)
+        standings.get_table(StandingsTables.DIVISION)
         assert False, 'Exception not raised'
     except InvalidTableName as e:
         message = f'Table name {StandingsTables.DIVISION} is invalid'
         assert str(e) == message
-    
+
     try:
         standings = Standings(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, load=True)
-        table = standings.get_table(StandingsTables.EASTERN_CONFERENCE)
+        standings.get_table(StandingsTables.EASTERN_CONFERENCE)
     except InvalidTableName as e:
         message = f'Table name {StandingsTables.EASTERN_CONFERENCE} is invalid'
         assert str(e) == message
