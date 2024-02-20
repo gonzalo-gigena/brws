@@ -14,7 +14,7 @@ def get_games():
     schedule = pd.read_csv('./schedule.csv')
     filtered = schedule[schedule['Game Reference'].notna()]
     filtered = filtered['Game Reference']
-    fetched_games = set(fetched())
+    fetched_games = fetched()
 
     to_be_fetched = []
     for game in filtered:

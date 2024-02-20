@@ -31,7 +31,7 @@ def is_file_empty(file_path):
 
 
 def fetched():
-    games = []
+    games = set()
     for root, _, files in os.walk(STORAGE_DIRECTORY):
         for file in files:
             path = os.path.join(root, file)
@@ -40,14 +40,16 @@ def fetched():
                 continue
             parts = file.split('-')
             if parts[0] == 'boxscores':
-                games.append(last_3_to_upper(parts[1].split('.')[0]))
+                game_reference = last_3_to_upper(parts[1].split('.')[0])
+                if len(game_reference) == 12:
+                    games.add(game_reference)
+            
     return games
 
 
 def calculate_time():
     df = pd.read_csv('./schedule.csv')
-    filtered = df[df['Game Reference'].notna()]
-    num_of_games = len(filtered)
+    num_of_games = len(df)
 
     fetched_games = len(fetched())
 
