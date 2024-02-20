@@ -1,5 +1,5 @@
 from brws.endpoints.Boxscores.ShotChart import ShotChart
 
 
-shotChart = ShotChart('202310270SAS', load=True)
-print(shotChart.get_table('SAS'))
+shotChart = ShotChart('202402040OKC', load=True)
+print(shotChart.get_table('OKC'))
