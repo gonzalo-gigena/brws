@@ -20,7 +20,7 @@ class CoachesResponse(Response):
             remove_headers=REMOVE_DEFAULT
         )
         df.drop(columns=[''], inplace=True)
-        
+
         for column in df.columns:
             if column == 'Coach':
                 df[['Coach', 'Coach Reference']] = df['Coach'].apply(lambda x: pd.Series(x))
