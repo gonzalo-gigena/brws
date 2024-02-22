@@ -42,7 +42,7 @@ def get_schedule():
 
 
 def merge_schedule():
-    schedule = pd.DataFrame(columns=SCHEDULE_COL)
+    schedule = pd.DataFrame(columns=SCHEDULE_COL + ['Playoffs', 'Series'])
 
     files = os.listdir('./schedule_by_month')
 
@@ -104,6 +104,6 @@ def merge_schedule():
 
 
 if __name__ == '__main__':
-    get_schedule()
+    #get_schedule()
     #get_playoffs()
     merge_schedule()

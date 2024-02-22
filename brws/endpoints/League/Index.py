@@ -10,7 +10,7 @@ class IndexResponse(Response):
 
         table_element = self._find_element('table', {'id': table_id})
         df = convert_to_df(
-            table_element, 
+            table_element,
             columns=INDEX_COL,
             remove_headers=REMOVE_DEFAULT
         )
