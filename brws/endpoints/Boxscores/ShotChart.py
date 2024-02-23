@@ -13,7 +13,6 @@ class ShotChartResponse(Response):
         for team_shot_div in shot_divs:
             team = team_shot_div['id'].split('-')[-1]
             shot_divs = team_shot_div.find_all('div')
-            print(team)
             rows = []
             for shot_div in shot_divs:
                 style = shot_div['style']
