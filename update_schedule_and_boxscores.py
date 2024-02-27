@@ -117,13 +117,14 @@ def merge_datasets(season_end_year):
     playoffs_games = set(df_playoffs['Game Reference'].values)
 
 
-    basic_file_path = f'./nba/by_year/{league}_{season}_basic.csv'
-    advanced_file_path = f'./nba/by_year/{league}_{season}_advanced.csv'
+    basic_file_path = f'./nba/boxscores_by_year/{league}_{season}_basic.csv'
+    advanced_file_path = f'./nba/boxscores_by_year/{league}_{season}_advanced.csv'
+    schedule_file_path = './nba/schedule.csv'
 
     games_basic = pd.read_csv(basic_file_path)
     games_advanced = pd.read_csv(advanced_file_path)
 
-    schedule = pd.read_csv('./nba/schedule.csv')
+    schedule = pd.read_csv(schedule_file_path)
     new_rows = []
     for index in games.index:
         game_reference = games['Game Reference'][index]
@@ -180,7 +181,7 @@ def merge_datasets(season_end_year):
     games_basic = games_basic.drop_duplicates()
     games_advanced = games_advanced.drop_duplicates()
 
-    schedule.to_csv('./nba/schedule.csv', index=False)
+    schedule.to_csv(schedule_file_path, index=False)
 
     games_basic = games_basic.drop_duplicates()
     games_advanced = games_advanced.drop_duplicates()
