@@ -92,6 +92,10 @@ class StandingsTables(CustomEnum):
     TEAM_VS_TEAM = 'team_vs_team'
 
 
+class RookiesTables(CustomEnum):
+    CAREER = 'rookies'
+    ROOKIE_SEASON = 'rookies-season-stats'
+
 class PlayerStatsTables(CustomEnum):
     TOTALS = 'totals_stats'
     PER_GAME = 'per_game_stats'
