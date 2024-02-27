@@ -132,6 +132,9 @@ class TeamYByYStatsTables(CustomEnum):
     OPPONENT_STATS = 'opp_stats_basic_'
     OPPONENT_STATS_PER_GAME = 'opp_stats_per_game_'
 
+class TeamFranchisesTables(CustomEnum):
+    active = 'teams_active'
+    defunct = 'teams_defunct'
 
 class YByYStatsTypes(CustomEnum):
     BASIC = 'totals'

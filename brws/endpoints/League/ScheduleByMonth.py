@@ -17,7 +17,7 @@ class ScheduleByMonthResponse(Response):
         table_id = kwargs['table']
         extract_links = kwargs['extract_links']
         columns = list(SCHEDULE_BY_MONTH_COL)
-        
+
         table_element = self._find_element('table', {'id': table_id})
         df = convert_to_df(table_element, extract_links=extract_links, remove_headers=REMOVE_DEFAULT)
 

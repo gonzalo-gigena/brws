@@ -14,7 +14,7 @@ def get_games():
     schedule = pd.read_csv('./schedule.csv')
     filtered = schedule[schedule['Game Reference'].notna()]
     filtered = filtered['Game Reference']
-    fetched_games = set(fetched())
+    fetched_games = fetched()
 
     to_be_fetched = []
     for game in filtered:
@@ -28,7 +28,6 @@ def get_games():
 
 def create_rows(game_reference):
     stats = Stats(game_reference, load=True)
-    print(game_reference)
 
     basic_rows = []
     advanced_rows = []
@@ -52,7 +51,7 @@ def create_rows(game_reference):
                 starter = None
 
             player_name = table[player_col][index][0]
-            player_reference = get_reference(table[player_col][index][1])
+            player_reference = get_reference(table[player_col][index][1], 'player')
             minutes_played = table['MP'][index][0]
 
             new_row = {
@@ -82,10 +81,12 @@ def game_data_by_season(league, season, games):
     start_time = time()
     new_rows = Parallel(n_jobs=-1)(delayed(create_rows)(game) for game in games)
     for basic, advanced in new_rows:
-        if len(basic):
-            games_basic = pd.concat([games_basic, pd.DataFrame(basic)], ignore_index=True)
-        if len(advanced):
-            games_advanced = pd.concat([games_advanced, pd.DataFrame(advanced)], ignore_index=True)
+        if basic:
+            new_rows_df = pd.DataFrame(basic, columns=games_basic.columns)
+            games_basic = pd.concat([new_rows_df, games_basic], ignore_index=True)
+        if advanced:
+            new_rows_df = pd.DataFrame(advanced, columns=games_advanced.columns)
+            games_advanced = pd.concat([new_rows_df, games_advanced], ignore_index=True)
 
     if len(games_basic):
         games_basic.to_csv(f'games_data/{league}_{season}_basic.csv', index=False)
@@ -100,7 +101,7 @@ def game_data():
     fetched_games = set(fetched())
     schedule = pd.read_csv('./schedule.csv')
 
-    for year in range(2024, 2025):
+    for year in range(1988, 2025):
         my_leagues = get_leagues(year)
         for league in my_leagues:
             season = f'{year-1}-{year}'
@@ -125,22 +126,17 @@ def game_scores():
     start_time = time()
 
     def scores(game_reference):
-        try:
-            print(game_reference)
-            game = Stats(game_reference, load=True)
-            score = game.get_table('scores')
-            new_row = {
-                'Game Reference': game_reference,
-                'Home': score[1],
-                'Away': score[0]
-            }
-            return new_row
-        except :
-            print(f'Error: {game_reference}')
-            # Play in
-            return {}
+        print(game_reference)
+        game = Stats(game_reference, load=True)
+        score = game.get_table('scores')
+        new_row = {
+            'Game Reference': game_reference,
+            'Home': score[1],
+            'Away': score[0]
+        }
+        return new_row
     new_rows = Parallel(n_jobs=-1)(delayed(scores)(game) for game in fetched_games)
-    df = pd.concat([df, pd.DataFrame(new_rows)], ignore_index=True)
+    df = pd.concat([pd.DataFrame(new_rows), df], ignore_index=True)
 
     df.to_csv('scores.csv', index=False)
 
@@ -149,5 +145,5 @@ def game_scores():
 
 if __name__ == '__main__':
     #game_scores()
-    get_games()
-    #game_data()
+    #get_games()
+    game_data()

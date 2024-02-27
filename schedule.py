@@ -42,7 +42,7 @@ def get_schedule():
 
 
 def merge_schedule():
-    schedule = pd.DataFrame(columns=SCHEDULE_COL)
+    schedule = pd.DataFrame(columns=SCHEDULE_COL + ['Playoffs', 'Series'])
 
     files = os.listdir('./schedule_by_month')
 
@@ -82,10 +82,10 @@ def merge_schedule():
                 'Date': df['Date'][index],
                 'Start (ET)': df['Start (ET)'][index] if 'Start (ET)' in df.columns else None,
                 'Visitor': df['Visitor'][index],
-                'Visitor PTS': df['Visitor PTS'][index],
+                'Visitor PTS': int(df['Visitor PTS'][index]),
                 'Visitor Record': away_record,
                 'Home': df['Home'][index],
-                'Home PTS': df['Home PTS'][index],
+                'Home PTS': int(df['Home PTS'][index]),
                 'Home Record': home_record,
                 'Game Reference': game_reference,
                 'OT': df['OT'][index],
@@ -95,14 +95,15 @@ def merge_schedule():
                 'Series': series
             }
             new_rows.append(new_row)
-
-        schedule = pd.concat([schedule, pd.DataFrame(new_rows)], ignore_index=True)
+        
+        new_rows_df = pd.DataFrame(new_rows, columns=schedule.columns)
+        schedule = pd.concat([new_rows_df, schedule], ignore_index=True)
 
     schedule = schedule.sort_values(by='Date', ascending=False)
     schedule.to_csv('schedule.csv', index=False)
 
 
 if __name__ == '__main__':
-    get_schedule()
+    #get_schedule()
     #get_playoffs()
     merge_schedule()

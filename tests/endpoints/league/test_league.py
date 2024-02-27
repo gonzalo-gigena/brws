@@ -45,7 +45,7 @@ def test_coaches():
     df = coaches.get_table()
 
     columns = df.columns
-    expected_columns = list(filter(lambda x: len(x), COACHES_COL + ['Coach Reference']))
+    expected_columns = list(filter(len, COACHES_COL + ['Coach Reference']))
     check_columns(columns, expected_columns)
 
     first_row = df.iloc[0]
@@ -82,7 +82,7 @@ def test_coaches_old():
     df = coaches.get_table()
 
     columns = df.columns
-    expected_columns = list(filter(lambda x: len(x), COACHES_COL + ['Coach Reference']))
+    expected_columns = list(filter(len, COACHES_COL + ['Coach Reference']))
     check_columns(columns, expected_columns)
 
     first_row = df.iloc[0]

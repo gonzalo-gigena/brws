@@ -33,7 +33,7 @@ def test_standings_invalid_league():
 def test_standings_invalid_division():
     try:
         standings = Standings(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2023, load=True)
-        table = standings.get_table(StandingsTables.DIVISION)
+        standings.get_table(StandingsTables.DIVISION)
         assert False, 'Exception not raised'
     except InvalidTableName as e:
         message = f'Table name {StandingsTables.DIVISION} is invalid'
@@ -42,7 +42,7 @@ def test_standings_invalid_division():
 def test_standings_invalid_table():
     try:
         standings = Standings(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, load=True)
-        table = standings.get_table(StandingsTables.EASTERN_CONFERENCE)
+        standings.get_table(StandingsTables.EASTERN_CONFERENCE)
     except InvalidTableName as e:
         message = f'Table name {StandingsTables.EASTERN_CONFERENCE} is invalid'
         assert str(e) == message

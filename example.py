@@ -1,6 +1,5 @@
-from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
-from brws.endpoints.types_ import Leagues
+from brws.endpoints.Boxscores.ShotChart import ShotChart
 
 
-bydate = ScheduleByMonth(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, 'december', load=True,  save=False)
-print(bydate.get_table())
+shotChart = ShotChart('202402040OKC', load=True)
+print(shotChart.get_table('OKC'))

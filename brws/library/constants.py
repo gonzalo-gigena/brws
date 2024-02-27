@@ -20,6 +20,9 @@ PEOPLE_TABLE_ID_TO_URL = {
 BOXSCORES_COMMON_COL = [
     'Player Name',
     'Player Reference',
+    'Game Reference',
+    'Team',
+    'Period',
     'Starter',
     'MP'
 ]
@@ -71,6 +74,8 @@ SCHEDULE_COL = [
 REMOVE_DEFAULT = [
     ('tr', {'class': 'thead'}),
     ('tr', {'class': 'over_header'}),
+    ('tr', {'class': 'blank_table partial_table'}),
+    ('tr', {'class': 'over_header thead'}),
     ('tfoot', None),
 ]
 
