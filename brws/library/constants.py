@@ -131,3 +131,36 @@ SCHEDULE_BY_MONTH_COL = [
     'Arena',
     'Notes'
 ]
+
+ROOKIES_COL = [
+    'Player',
+    'Debut',
+    'Age',
+    'Yrs',
+    'G',
+    'MP',
+    'FG',
+    'FGA',
+    '3P',
+    '3PA',
+    'FT',
+    'FTA',
+    'ORB',
+    'TRB',
+    'AST',
+    'STL',
+    'BLK',
+    'TOV',
+    'PF',
+    'PTS',
+    'FG%',
+    '3P%',
+    'FT%',
+    'PER GAME MP',
+    'PER GAME  PTS',
+    'PER GAME TRB',
+    'PER GAME AST',
+    'PER GAME STL',
+    'PER GAME BLK',
+    'Player Reference'
+]

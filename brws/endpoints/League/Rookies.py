@@ -2,7 +2,7 @@ import pandas as pd
 
 from brws.endpoints.types_ import RookiesTables
 from brws.library.endpoint import Endpoint
-from brws.library.constants import REMOVE_DEFAULT
+from brws.library.constants import REMOVE_DEFAULT, ROOKIES_COL
 from brws.library.response import Response
 from brws.library.to_dataframe import convert_to_df
 from brws.library.utils import get_reference
@@ -27,7 +27,9 @@ class RookiesResponse(Response):
                 table[column] = table[column].apply(lambda x: x[0])
 
         table.index = table.index.map(lambda x: x[0])
-        
+
+        table.columns = ROOKIES_COL
+
         return table
 
 class Rookies(Endpoint):
