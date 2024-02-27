@@ -133,6 +133,7 @@ SCHEDULE_BY_MONTH_COL = [
 ]
 
 ROOKIES_COL = [
+    'Rk',
     'Player',
     'Debut',
     'Age',
@@ -162,5 +163,4 @@ ROOKIES_COL = [
     'PER GAME AST',
     'PER GAME STL',
     'PER GAME BLK',
-    'Player Reference'
 ]

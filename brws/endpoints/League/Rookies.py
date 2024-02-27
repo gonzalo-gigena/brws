@@ -13,7 +13,12 @@ class RookiesResponse(Response):
         table_id = kwargs['table']
         table_element = self._find_element('table', attrs={'id': table_id})
 
-        table = convert_to_df(table_element, extract_links='body', remove_headers=REMOVE_DEFAULT)
+        table = convert_to_df(
+            table_element,
+            extract_links='body',
+            remove_headers=REMOVE_DEFAULT,
+            columns=ROOKIES_COL
+        )
         for column in table.columns:
             if column == 'Player':
                 table['Player Reference'] = table['Player'].apply(
@@ -27,8 +32,6 @@ class RookiesResponse(Response):
                 table[column] = table[column].apply(lambda x: x[0])
 
         table.index = table.index.map(lambda x: x[0])
-
-        table.columns = ROOKIES_COL
 
         return table
 
