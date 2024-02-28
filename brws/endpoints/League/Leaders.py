@@ -6,11 +6,6 @@ from brws.library.endpoint import Endpoint
 from brws.library.utils import get_reference
 
 class LeadersResponse(Response):
-    def get_months(self):
-        month_elements = self._find_element('div', attrs={'class': 'filter'}).find_all('a')
-        months = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in month_elements]
-        return months
-
     def process_data(self, **kwargs):
         table_id = kwargs['table']
         div_element = self._find_element('div', attrs={'id': table_id})

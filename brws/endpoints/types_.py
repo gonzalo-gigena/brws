@@ -154,6 +154,13 @@ class TeamPeopleTables(CustomEnum):
 
 class TeamH2HTable(CustomEnum):
     HEAD_2_HEAD = 'head2head'
+    
+class DraftTable(CustomEnum):
+    Draft = 'draft'
+    
+class HonorsTable(CustomEnum):
+    HALL_OF_FAME = 'hof'
+    ALL_STAR = 'all_star'
 
 
 class PlayersTable(CustomEnum):

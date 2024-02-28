@@ -5,3 +5,4 @@ from .Index import Index
 from .People import People
 from .Stats import Stats
 from .YByYStats import YByYStats
+from .Honors import Honors

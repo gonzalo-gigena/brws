@@ -1,9 +1,9 @@
 import matplotlib.pyplot as plt
 
 from brws.endpoints.League import PlayerStats
-from brws.endpoints.Team import Draft
+from brws.endpoints.Team import Honors
 from brws.endpoints.Boxscores import ShotChart
-from brws.endpoints.types_ import PlayerStatsTables, Leagues, RookiesTables, Team
+from brws.endpoints.types_ import PlayerStatsTables, Leagues, RookiesTables, Team, HonorsTable
 from brws.library.utils import get_leagues
 from utils import req
 
@@ -56,6 +56,6 @@ def iamge_plot():
     
 if __name__ == '__main__':
     #iamge_plot()
-    draft = Draft(Team.ATLANTA_HAWKS, load=True)
-    print(draft.get_table())
+    honors = Honors(Team.ATLANTA_HAWKS, HonorsTable.HALL_OF_FAME, load=True)
+    print(honors.get_table())
     
