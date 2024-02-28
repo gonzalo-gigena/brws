@@ -1,9 +1,10 @@
 import matplotlib.pyplot as plt
 
 from brws.endpoints.League import PlayerStats
+from brws.endpoints.Player import Summary
 from brws.endpoints.Team import Leaders, People
-from brws.endpoints.Boxscores import ShotChart
-from brws.endpoints.types_ import PlayerStatsTables, LeadersTable, Team, PeopleTables
+from brws.endpoints.Boxscores import ShotChart, Stats
+from brws.endpoints.types_ import PlayerStatsTables, Leagues
 from brws.library.utils import get_leagues
 from utils import req
 
@@ -23,13 +24,13 @@ def get_stats():
 def iamge_plot():
     shotChart = ShotChart('202310240DEN', load=True)
     tables = shotChart.get_tables()
-    df = shotChart.get_table('LAL')    
-    
+    df = shotChart.get_table('LAL')
+
     width = 500
     height = 472
 
     player = 'LeBron James'
-    lebron = df[df['Player Name'] == player] 
+    lebron = df[df['Player Name'] == player]
     x_missed, y_missed, x_made, y_made = [], [], [], []
     offset_x = 9.61/2
     offset_y = 9
@@ -44,7 +45,7 @@ def iamge_plot():
             x_made.append(x)
 
     img = plt.imread('nbahalfcourt.png')
-    
+
     # Plot the shots
     plt.imshow(img, extent=[0, width, 0, height])
     plt.scatter(x_missed, y_missed, marker='x' ,c='red', s=20, alpha=0.7)
@@ -53,9 +54,8 @@ def iamge_plot():
     plt.axis('off')
     plt.show()
 
-    
+
 if __name__ == '__main__':
     #iamge_plot()
-    people = People(Team.ATLANTA_HAWKS, PeopleTables.PLAYERS, load=True)
-    print(people.get_table())
-    
+    stats = Stats('202304140MIA', load=True)
+    print(stats.get_table())

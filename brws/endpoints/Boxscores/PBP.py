@@ -9,7 +9,7 @@ class PBPResponse(Response):
         try:
             table_element = self._find_elements('table', {'id': table_id})
             data = table_element
-        except Exception as e:
+        except AttributeError as e:
             print(e)
         return data
 

@@ -7,4 +7,3 @@ from .Stats import Stats
 from .YByYStats import YByYStats
 from .Honors import Honors
 from .Leaders import Leaders
-from .People import People

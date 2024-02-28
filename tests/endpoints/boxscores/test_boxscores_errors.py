@@ -36,7 +36,8 @@ def test_shot_chart():
         ShotChart('194611080TRH', load=True)
         assert False, 'Exception not raised'
     except requests.exceptions.HTTPError as e:
-        message = '404 Client Error: Not Found for url: https://www.basketball-reference.com/boxscores/shot-chart/194611080TRH.html'
+        message = '404 Client Error: Not Found for url: '+ \
+            'https://www.basketball-reference.com/boxscores/shot-chart/194611080TRH.html'
         assert str(e) == message
 
     try:

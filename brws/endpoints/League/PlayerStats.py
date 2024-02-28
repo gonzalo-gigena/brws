@@ -12,10 +12,10 @@ class PlayerStatsReponse(Response):
 
         df = convert_to_df(
             table_element,
-            extract_links='body',    
+            extract_links='body',
             remove_headers=REMOVE_DEFAULT
         )
-        unnamed_columns = df.columns[df.columns.str.startswith('Unnamed')]        
+        unnamed_columns = df.columns[df.columns.str.startswith('Unnamed')]
         df.drop(columns=unnamed_columns, inplace=True)
 
         for column in df.columns:
@@ -25,9 +25,9 @@ class PlayerStatsReponse(Response):
                 df['Tm'] = df['Tm'].apply(lambda x: get_reference(x[1]) if x[1] != None else x[0])
             else:
                 df[column] = df[column].apply(lambda x: x[0])
-        
+
         df.index = df.index.map(lambda x: x[0])
-        
+
         return df
 
 

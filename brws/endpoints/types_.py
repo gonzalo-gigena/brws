@@ -81,6 +81,15 @@ class LeaguesTables(CustomEnum):
     COACHES = 'coaches'
     LEADERS = 'div_leaders'
 
+class LeaguesTables(CustomEnum):
+    SCHEDULE = 'schedule'
+    INDEX = 'stats'
+    COACHES = 'coaches'
+    LEADERS = 'div_leaders'
+
+class SummaryTables(CustomEnum):
+    SERIES = 'all_playoffs'
+
 
 class StandingsTables(CustomEnum):
     EASTERN_DIVISION = 'divs_standings_E'

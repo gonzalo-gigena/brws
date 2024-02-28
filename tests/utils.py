@@ -2,25 +2,25 @@ import math
 
 def check_row_tuples(df, columns, expected):
     assert len(columns) == len(expected)
-    for i in range(len(columns)):
-        assert df[columns[i]][0] == expected[i]
+    for i, column in enumerate(columns):
+        assert df[column][0] == expected[i]
 
 def check_row(df, columns, expected):
     assert len(columns) == len(expected)
-    for i in range(len(columns)):
-        print(df[columns[i]], expected[i], i)
-        assert df[columns[i]] == expected[i]
+    for i, column in enumerate(columns):
+        print(df[column], expected[i], i)
+        assert df[column] == expected[i]
 
 def check_row_with_nan(df, columns, expected, nans):
     assert len(columns) == len(expected)
-    for i in range(len(columns)):
+    for i, column in enumerate(columns):
         if i in nans:
             continue
-        print(df[columns[i]], expected[i], i)
-        assert df[columns[i]] == expected[i]
-    for i in range(len(nans)):
-        assert math.isnan(df[columns[nans[i]]])
-        assert math.isnan(expected[nans[i]])
+        print(df[column], expected[i], i)
+        assert df[column] == expected[i]
+    for nan_elem in nans:
+        assert math.isnan(df[columns[nan_elem]])
+        assert math.isnan(expected[nan_elem])
 
 def check_columns(columns, expected):
     assert len(columns) == len(expected)

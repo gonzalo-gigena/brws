@@ -12,7 +12,7 @@ class Endpoint(HTTP):
     def _check_date(self, day, month, year):
         # if the date is invalid, raises an exception
         date = pd.to_datetime(f"{year}-{month}-{day}")
-    
+
     def _check_league(self, league, year):
         if league not in Leagues or league not in get_leagues(year):
             raise InvalidLeague(league)

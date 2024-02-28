@@ -8,17 +8,17 @@ class PeopleResponse(Response):
     def process_data(self, **kwargs):
         table_id = kwargs['table']
         extract_links = kwargs['extract_links']
-        
+
         df = self._load_table(table_id, extract_links)
         column = 'Player'
-        
+
         if table_id == PeopleTables.COACHES:
             column = 'Coach'
         elif table_id == PeopleTables.EXECUTIVES:
             column = 'Executive'
-        
+
         df.index = df.index.map(lambda x: x[0])
-        
+
         for c in df.columns:
             if c == column:
                 df[f'{column} Reference'] = df[column].apply(

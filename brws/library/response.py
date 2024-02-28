@@ -30,9 +30,8 @@ class Response:
             try:
                 df_table = self._load_table(table_id)
                 data[table_id.value] = df_table
-            except Exception as e:
-                # Handle specific exceptions if needed
-                print(f'Error loading table {table_id.value}: {e}')
+            except AttributeError:
+                print(f'Could not find table {table_id.value}')
         return data
 
     def process_data(self, **kwargs):
