@@ -146,7 +146,7 @@ class YByYStatsTypes(CustomEnum):
     YEAR_OVER_YEAR = 'yr_yr'
 
 
-class TeamPeopleTables(CustomEnum):
+class PeopleTables(CustomEnum):
     PLAYERS = 'franchise_register'
     COACHES = 'coaches'
     EXECUTIVES = 'executives'

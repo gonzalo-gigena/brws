@@ -1,9 +1,9 @@
 import matplotlib.pyplot as plt
 
 from brws.endpoints.League import PlayerStats
-from brws.endpoints.Team import Leaders
+from brws.endpoints.Team import Leaders, People
 from brws.endpoints.Boxscores import ShotChart
-from brws.endpoints.types_ import PlayerStatsTables, LeadersTable, Team
+from brws.endpoints.types_ import PlayerStatsTables, LeadersTable, Team, PeopleTables
 from brws.library.utils import get_leagues
 from utils import req
 
@@ -56,6 +56,6 @@ def iamge_plot():
     
 if __name__ == '__main__':
     #iamge_plot()
-    leaders = Leaders(Team.ATLANTA_HAWKS, LeadersTable.CAREER_LEADERS, load=True)
-    print(leaders.get_table())
+    people = People(Team.ATLANTA_HAWKS, PeopleTables.PLAYERS, load=True)
+    print(people.get_table())
     

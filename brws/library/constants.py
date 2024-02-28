@@ -1,4 +1,4 @@
-from brws.endpoints.types_ import PlayerStatsTables, TeamPeopleTables
+from brws.endpoints.types_ import PlayerStatsTables, PeopleTables
 
 PLAYER_STATS_TABLE_ID_TO_URL = {
     PlayerStatsTables.TOTALS.value: 'totals',
@@ -12,9 +12,9 @@ PLAYER_STATS_TABLE_ID_TO_URL = {
 }
 
 PEOPLE_TABLE_ID_TO_URL = {
-    TeamPeopleTables.PLAYERS.value: 'players',
-    TeamPeopleTables.COACHES.value: 'coaches',
-    TeamPeopleTables.EXECUTIVES.value: 'executives',
+    PeopleTables.PLAYERS.value: 'players',
+    PeopleTables.COACHES.value: 'coaches',
+    PeopleTables.EXECUTIVES.value: 'executives',
 }
 
 BOXSCORES_COMMON_COL = [
