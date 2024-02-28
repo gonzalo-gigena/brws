@@ -52,7 +52,7 @@ class Team(CustomEnum):
 
 
 # Table name to id
-class TeamTables(CustomEnum):
+class StatsTables(CustomEnum):
     ROSTER = 'roster'
     INJURY = 'injuries'
     TEAM_AND_OPPONENT_STATS = 'team_and_opponent'
@@ -151,16 +151,20 @@ class TeamPeopleTables(CustomEnum):
     COACHES = 'coaches'
     EXECUTIVES = 'executives'
 
-
-class TeamH2HTable(CustomEnum):
-    HEAD_2_HEAD = 'head2head'
-    
-class DraftTable(CustomEnum):
-    Draft = 'draft'
-    
 class HonorsTable(CustomEnum):
     HALL_OF_FAME = 'hof'
     ALL_STAR = 'all_star'
+
+class LeadersTable(CustomEnum):
+    SEASON_LEADERS = 'leaders_season'
+    CAREER_LEADERS = 'leaders_career'
+
+class TeamTable(CustomEnum):
+    Draft = 'draft'
+    HEAD_2_HEAD = 'head2head'
+    YBYSTATS = 'stats'
+    LEADERS = 'div_leaders'
+    HONORS = 'div_leaderboard'
 
 
 class PlayersTable(CustomEnum):

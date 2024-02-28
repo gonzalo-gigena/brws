@@ -1,4 +1,4 @@
-from brws.endpoints.types_ import DraftTable
+from brws.endpoints.types_ import TeamTable
 from brws.library.constants import REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
@@ -33,7 +33,7 @@ class Draft(Endpoint):
             f'teams/{team}/draft.html',
             kwargs.get('output', self._calling_directory()),
             response = DraftResponse,
-            table = DraftTable.Draft,
+            table = TeamTable.Draft,
             extract_links = 'body'
         )
         self.get_request(**kwargs)

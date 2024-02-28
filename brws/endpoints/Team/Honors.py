@@ -1,6 +1,6 @@
 import pandas as pd
 
-from brws.endpoints.types_ import HonorsTable
+from brws.endpoints.types_ import HonorsTable, TeamTable
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
 from brws.library.utils import get_reference
@@ -42,6 +42,6 @@ class Honors(Endpoint):
             f'teams/{team}/{table}.html',
             kwargs.get('output', self._calling_directory()),
             response = HonorsResponse,
-            table = 'div_leaderboard',
+            table = TeamTable.HONORS,
         )
         self.get_request(**kwargs)

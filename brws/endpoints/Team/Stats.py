@@ -1,13 +1,13 @@
-from brws.endpoints.types_ import TeamTables
+from brws.endpoints.types_ import StatsTables
 from brws.library.endpoint import Endpoint
 
 
 class Stats(Endpoint):
 
     def __init__(self, team, season_end_year, **kwargs):
-        tables = kwargs.get('tables', TeamTables)
+        tables = kwargs.get('tables', StatsTables)
         self._check_team(team)
-        self._check_tables(tables, TeamTables)
+        self._check_tables(tables, StatsTables)
 
         super().__init__(
             f'teams/{team}/{season_end_year}.html',
