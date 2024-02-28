@@ -152,10 +152,6 @@ class TeamPeopleTables(CustomEnum):
     EXECUTIVES = 'executives'
 
 
-class TeamDraftTable(CustomEnum):
-    DRAFT = 'draft'
-
-
 class TeamH2HTable(CustomEnum):
     HEAD_2_HEAD = 'head2head'
 

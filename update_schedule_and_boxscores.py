@@ -1,8 +1,8 @@
 import requests
 import pandas as pd
 
-from brws.endpoints.Boxscores.Stats import Stats
-from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
+from brws.endpoints.Boxscores import Stats
+from brws.endpoints.League import ScheduleByMonth
 from brws.endpoints.Playoffs import Playoffs
 from brws.endpoints.types_ import Leagues
 from brws.library.constants import SCHEDULE_COL, BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL

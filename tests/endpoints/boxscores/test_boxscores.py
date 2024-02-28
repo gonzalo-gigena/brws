@@ -1,6 +1,6 @@
-from brws.endpoints.Boxscores.ShotChart import ShotChart
-from brws.endpoints.Boxscores.Stats import Stats
-from brws.endpoints.Boxscores.ByDate import ByDate
+from brws.endpoints.Boxscores import ShotChart
+from brws.endpoints.Boxscores import Stats
+from brws.endpoints.Boxscores import ByDate
 from tests.utils import check_row, check_row_tuples, check_tables
 
 def test_game_stats():

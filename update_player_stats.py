@@ -1,5 +1,5 @@
 import pandas as pd
-from brws.endpoints.League.PlayerStats import PlayerStats
+from brws.endpoints.League import PlayerStats
 from brws.endpoints.types_ import PlayerStatsTables
 
 from brws.library.utils import get_leagues

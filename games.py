@@ -2,7 +2,7 @@ from time import time
 import pandas as pd
 from joblib import Parallel, delayed
 
-from brws.endpoints.Boxscores.Stats import Stats
+from brws.endpoints.Boxscores import Stats
 from brws.library.constants import BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL, BOXSCORES_COMMON_COL
 from brws.library.utils import data_from_table_name, get_leagues, get_reference
 from utils import req, fetched, calculate_time

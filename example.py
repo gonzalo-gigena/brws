@@ -1,9 +1,9 @@
 import matplotlib.pyplot as plt
 
-from brws.endpoints.League.PlayerStats import PlayerStats
-from brws.endpoints.League.Rookies import Rookies
-from brws.endpoints.Boxscores.ShotChart import ShotChart
-from brws.endpoints.types_ import PlayerStatsTables, Leagues, RookiesTables
+from brws.endpoints.League import PlayerStats
+from brws.endpoints.Team import Draft
+from brws.endpoints.Boxscores import ShotChart
+from brws.endpoints.types_ import PlayerStatsTables, Leagues, RookiesTables, Team
 from brws.library.utils import get_leagues
 from utils import req
 
@@ -56,6 +56,6 @@ def iamge_plot():
     
 if __name__ == '__main__':
     #iamge_plot()
-    rookies = Rookies(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 1957, RookiesTables.ROOKIE_SEASON, load=True)
-    print(rookies.get_table())
+    draft = Draft(Team.ATLANTA_HAWKS, load=True)
+    print(draft.get_table())
     

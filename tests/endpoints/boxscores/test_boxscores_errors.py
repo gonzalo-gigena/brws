@@ -1,9 +1,9 @@
 import requests
 
 from brws.endpoints.types_ import Team
-from brws.endpoints.Boxscores.Stats import Stats
-from brws.endpoints.Boxscores.ByDate import ByDate
-from brws.endpoints.Boxscores.ShotChart import ShotChart
+from brws.endpoints.Boxscores import Stats
+from brws.endpoints.Boxscores import ByDate
+from brws.endpoints.Boxscores import ShotChart
 from brws.library.errors import InvalidTableName
 
 def test_game_stats():
