@@ -1,8 +1,14 @@
-from brws.endpoints.types_ import PeopleTables
-from brws.library.constants import PEOPLE_TABLE_ID_TO_URL
+from brws.endpoints.Team.tables import PeopleTables
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
 from brws.library.utils import get_reference
+
+
+PEOPLE_TABLE_ID_TO_URL = {
+    PeopleTables.PLAYERS.value: 'players',
+    PeopleTables.COACHES.value: 'coaches',
+    PeopleTables.EXECUTIVES.value: 'executives',
+}
 
 class PeopleResponse(Response):
     def process_data(self, **kwargs):

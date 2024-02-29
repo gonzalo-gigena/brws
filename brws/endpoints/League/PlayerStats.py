@@ -1,9 +1,21 @@
-from brws.endpoints.types_ import PlayerStatsTables
-from brws.library.constants import PLAYER_STATS_TABLE_ID_TO_URL, REMOVE_DEFAULT
+from brws.endpoints.League.tables import PlayerStatsTables
+from brws.library.constants import REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
 from brws.library.to_dataframe import convert_to_df
 from brws.library.utils import get_reference
+
+
+PLAYER_STATS_TABLE_ID_TO_URL = {
+    PlayerStatsTables.TOTALS.value: 'totals',
+    PlayerStatsTables.PER_GAME.value: 'per_game',
+    PlayerStatsTables.PER_36_MIN.value: 'per_minute',
+    PlayerStatsTables.PER_100_POSS.value: 'per_poss',
+    PlayerStatsTables.ADVANCED.value: 'advanced',
+    PlayerStatsTables.PLAY_BY_PLAY.value: 'play-by-play',
+    PlayerStatsTables.SHOOTING.value: 'shooting',
+    PlayerStatsTables.ADJUSTED_SHOOTING.value: 'adj_shooting'
+}
 
 class PlayerStatsReponse(Response):
     def process_data(self, **kwargs):
@@ -29,7 +41,6 @@ class PlayerStatsReponse(Response):
         df.index = df.index.map(lambda x: x[0])
 
         return df
-
 
 class PlayerStats(Endpoint):
 

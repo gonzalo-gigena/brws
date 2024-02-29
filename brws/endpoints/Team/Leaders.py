@@ -1,10 +1,15 @@
 import pandas as pd
 
-from brws.endpoints.types_ import LeadersTable, TeamTable
+from brws.endpoints.Team.tables import LeadersTable
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
 from brws.library.utils import get_reference
 
+
+LEADERS_TABLE_ID_TO_URL = {
+    LeadersTable.CAREER_LEADERS: 'leaders_career',
+    LeadersTable.SEASON_LEADERS: 'leaders_season'
+}
 
 class LeadersResponse(Response):
     def process_data(self, **kwargs):
@@ -36,14 +41,15 @@ class LeadersResponse(Response):
         return data
 
 class Leaders(Endpoint):
-    def __init__(self, team, table, **kwargs):
+    def __init__(self, team, table_id, **kwargs):
         self._check_team(team)
-        self._check_table(table, LeadersTable)
+        self._check_table(table_id, LeadersTable)
 
+        talbe_url = LEADERS_TABLE_ID_TO_URL[table_id]
         super().__init__(
-            f'teams/{team}/{table}.html',
+            f'teams/{team}/{talbe_url}.html',
             kwargs.get('output', self._calling_directory()),
             response = LeadersResponse,
-            table = TeamTable.LEADERS,
+            table = table_id,
         )
         self.get_request(**kwargs)

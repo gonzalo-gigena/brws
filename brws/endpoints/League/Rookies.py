@@ -1,11 +1,16 @@
-import pandas as pd
-
-from brws.endpoints.types_ import RookiesTables
+from brws.endpoints.League.columns import ROOKIES_COL
+from brws.endpoints.League.tables import RookiesTables
 from brws.library.endpoint import Endpoint
-from brws.library.constants import REMOVE_DEFAULT, ROOKIES_COL
+from brws.library.constants import REMOVE_DEFAULT
 from brws.library.response import Response
 from brws.library.to_dataframe import convert_to_df
 from brws.library.utils import get_reference
+
+
+ROOKIES_TABLE_ID_TO_URL = {
+    RookiesTables.CAREER.value: 'rookies-career-stats',
+    RookiesTables.ROOKIE_SEASON.value: 'rookies-season-stats'
+}
 
 
 class RookiesResponse(Response):
@@ -16,8 +21,7 @@ class RookiesResponse(Response):
         table = convert_to_df(
             table_element,
             extract_links='body',
-            remove_headers=REMOVE_DEFAULT,
-            columns=ROOKIES_COL
+            remove_headers=REMOVE_DEFAULT
         )
         for column in table.columns:
             if column == 'Player':
@@ -31,8 +35,7 @@ class RookiesResponse(Response):
             else:
                 table[column] = table[column].apply(lambda x: x[0])
 
-        table.index = table.index.map(lambda x: x[0])
-
+        table.columns = ROOKIES_COL
         return table
 
 class Rookies(Endpoint):
@@ -41,10 +44,11 @@ class Rookies(Endpoint):
         self._check_league(league, season_end_year)
         self._check_table(table_id, RookiesTables)
 
+        table_url = ROOKIES_TABLE_ID_TO_URL[table_id.value]
         super().__init__(
-            f'leagues/{league}_{season_end_year}_{table_id}.html',
+            f'leagues/{league}_{season_end_year}_{table_url}.html',
             kwargs.get('output', self._calling_directory()),
-            table = 'rookies',
+            table = table_id,
             response = RookiesResponse
         )
 

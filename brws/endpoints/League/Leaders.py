@@ -1,6 +1,6 @@
 import pandas as pd
 
-from brws.endpoints.types_ import LeaguesTables
+from brws.endpoints.League.tables import LeaguesTables
 from brws.library.response import Response
 from brws.library.endpoint import Endpoint
 from brws.library.utils import get_reference
@@ -11,7 +11,6 @@ class LeadersResponse(Response):
         div_element = self._find_element('div', attrs={'id': table_id})
         table_elements = div_element.find_all('table', attrs={'class', 'columns'})
 
-        data = pd.DataFrame(columns=['Type', 'Player Name', 'Player Reference', 'Value'])
         rows = []
         for table_element in table_elements:
             caption_element = table_element.find('caption')
@@ -31,7 +30,7 @@ class LeadersResponse(Response):
                 'Value': value
             }
             rows.append(new_row)
-        data = pd.concat([data, pd.DataFrame(rows)], ignore_index=True)
+        data = pd.DataFrame(rows)
         return data
 
 class Leaders(Endpoint):

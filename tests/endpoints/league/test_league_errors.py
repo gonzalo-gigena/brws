@@ -1,7 +1,8 @@
 from brws.endpoints.League import Leaders
 from brws.endpoints.League import Coaches
 from brws.endpoints.League import Standings
-from brws.endpoints.types_ import Leagues, StandingsTables
+from brws.endpoints.League.tables import StandingsTables
+from brws.endpoints.types_ import Leagues
 from brws.library.errors import InvalidLeague, InvalidTableName
 
 def test_game_stats():

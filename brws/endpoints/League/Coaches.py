@@ -1,7 +1,6 @@
-import pandas as pd
-
-from brws.endpoints.types_ import LeaguesTables
-from brws.library.constants import COACHES_COL, REMOVE_DEFAULT
+from brws.endpoints.League.columns import COACHES_COL
+from brws.endpoints.League.tables import LeaguesTables
+from brws.library.constants import REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
 from brws.library.to_dataframe import convert_to_df
@@ -15,17 +14,20 @@ class CoachesResponse(Response):
 
         df = convert_to_df(
             table_element,
-            columns=COACHES_COL,
             extract_links=extract_links,
             remove_headers=REMOVE_DEFAULT
         )
-        df.drop(columns=[''], inplace=True)
+        unnamed_columns = df.columns[df.columns.str.startswith('Unnamed')]
+        df.drop(columns=unnamed_columns, inplace=True)
 
         for column in df.columns:
             if column == 'Coach':
                 df['Coach Reference'] = df['Coach'].apply(lambda x: get_reference(x[1]))
 
             df[column] = df[column].apply(lambda x: x[0])
+
+        df.columns = COACHES_COL
+
         return df
 
 class Coaches(Endpoint):

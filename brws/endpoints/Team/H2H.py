@@ -1,4 +1,4 @@
-from brws.endpoints.types_ import TeamTable
+from brws.endpoints.Team.tables import TeamTables
 from brws.library.endpoint import Endpoint
 
 
@@ -9,7 +9,7 @@ class H2H(Endpoint):
         super().__init__(
             f'teams/{team}/head2head.html',
             kwargs.get('output', self._calling_directory()),
-            table = TeamTable.HEAD_2_HEAD
+            table = TeamTables.HEAD_2_HEAD
         )
 
         self.get_request(**kwargs)

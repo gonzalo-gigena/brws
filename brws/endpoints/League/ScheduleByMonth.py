@@ -1,7 +1,8 @@
 import pandas as pd
 
-from brws.endpoints.types_ import LeaguesTables
-from brws.library.constants import REMOVE_DEFAULT, SCHEDULE_BY_MONTH_COL
+from brws.endpoints.League.columns import SCHEDULE_BY_MONTH_COL
+from brws.endpoints.League.tables import LeaguesTables
+from brws.library.constants import REMOVE_DEFAULT
 from brws.library.response import Response
 from brws.library.endpoint import Endpoint
 from brws.library.to_dataframe import convert_to_df
@@ -21,14 +22,14 @@ class ScheduleByMonthResponse(Response):
         table_element = self._find_element('table', {'id': table_id})
         df = convert_to_df(table_element, extract_links=extract_links, remove_headers=REMOVE_DEFAULT)
 
+        if 'Notes' in df.columns:
+            df.drop(columns=['Notes'], inplace=True)
+
         start_time = True
         if 'Start (ET)' not in df.columns:
             columns.pop(1) # Remove 'Start (ET)' columns
             start_time = False
         df.columns = columns
-
-        columns.pop(-1) # Remove 'Notes' columns
-        data = pd.DataFrame(columns=columns)
 
         new_rows = []
         for index in df.index:
@@ -46,7 +47,7 @@ class ScheduleByMonthResponse(Response):
             }
             new_rows.append(new_row)
 
-        data = pd.concat([data, pd.DataFrame(new_rows)], ignore_index=True)
+        data = pd.DataFrame(new_rows)
         return data
 
 class ScheduleByMonth(Endpoint):

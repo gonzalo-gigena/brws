@@ -1,10 +1,11 @@
 import matplotlib.pyplot as plt
 
-from brws.endpoints.League import PlayerStats
+from brws.endpoints.League import Coaches, PlayerStats, ScheduleByMonth
+from brws.endpoints.League.tables import PlayerStatsTables
 from brws.endpoints.Player import Summary
 from brws.endpoints.Team import Leaders, People
 from brws.endpoints.Boxscores import ShotChart, Stats
-from brws.endpoints.types_ import PlayerStatsTables, Leagues
+from brws.endpoints.types_ import Leagues
 from brws.library.utils import get_leagues
 from utils import req
 
@@ -57,5 +58,5 @@ def iamge_plot():
 
 if __name__ == '__main__':
     #iamge_plot()
-    stats = Stats('202402100ORL', load=True)
+    stats = ScheduleByMonth(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2024, load=True)
     print(stats.get_table())

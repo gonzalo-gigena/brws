@@ -1,10 +1,14 @@
 import pandas as pd
 
-from brws.endpoints.types_ import HonorsTable, TeamTable
+from brws.endpoints.Team.tables import HonorsTable
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
 from brws.library.utils import get_reference
 
+HONORS_TABLE_ID_TO_URL = {
+    HonorsTable.ALL_STAR: 'all_star',
+    HonorsTable.HALL_OF_FAME: 'hof'
+}
 
 class HonorsResponse(Response):
     def process_data(self, **kwargs):
@@ -34,14 +38,15 @@ class HonorsResponse(Response):
         return data
 
 class Honors(Endpoint):
-    def __init__(self, team, table, **kwargs):
+    def __init__(self, team, table_id, **kwargs):
         self._check_team(team)
-        self._check_table(table, HonorsTable)
+        self._check_table(table_id, HonorsTable)
 
+        table_url = table_id
         super().__init__(
-            f'teams/{team}/{table}.html',
+            f'teams/{team}/{table_url}.html',
             kwargs.get('output', self._calling_directory()),
             response = HonorsResponse,
-            table = TeamTable.HONORS,
+            table = table_id,
         )
         self.get_request(**kwargs)
