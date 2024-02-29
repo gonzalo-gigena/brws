@@ -2,10 +2,11 @@ import requests
 import pandas as pd
 
 from brws.endpoints.Boxscores import Stats
+from brws.endpoints.Boxscores.columns import BOXSCORES_BASIC_COL, BOXSCORES_ADVANCED_COL
 from brws.endpoints.League import ScheduleByMonth
+from brws.endpoints.League.columns import SCHEDULE_BY_MONTH_COL
 from brws.endpoints.Playoffs import Summary
 from brws.endpoints.types_ import Leagues
-from brws.library.constants import SCHEDULE_COL, BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL
 from brws.library.utils import data_from_table_name, get_reference
 
 
@@ -57,7 +58,7 @@ def get_schedule(month, season_end_year):
         table = schedule.get_table()
         return table
     except requests.exceptions.HTTPError:
-        return pd.DataFrame(columns=SCHEDULE_COL)
+        return pd.DataFrame(columns=SCHEDULE_BY_MONTH_COL)
 
 def merge_stats(game, game_reference):
     basic_rows = []

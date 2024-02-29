@@ -2,8 +2,8 @@ import os
 import pandas as pd
 
 from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
+from brws.endpoints.League.columns import SCHEDULE_BY_MONTH_COL
 from brws.endpoints.Playoffs import Summary
-from brws.library.constants import SCHEDULE_COL
 from brws.library.utils import data_from_file_name, get_leagues
 from utils import req
 
@@ -42,7 +42,7 @@ def get_schedule():
 
 
 def merge_schedule():
-    schedule = pd.DataFrame(columns=SCHEDULE_COL + ['Playoffs', 'Series'])
+    schedule = pd.DataFrame(columns=['League','Season'] + SCHEDULE_BY_MONTH_COL + ['Playoffs', 'Series'])
 
     files = os.listdir('./schedule_by_month')
 
