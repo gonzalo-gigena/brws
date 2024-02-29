@@ -1,4 +1,4 @@
-from brws.endpoints.types_ import TeamYByYStatsTables, YByYStatsTypes
+from brws.endpoints.types_ import TeamTable, TeamYByYStatsTables, YByYStatsTypes
 from brws.library.endpoint import Endpoint
 
 
@@ -12,7 +12,7 @@ class YByYStats(Endpoint):
         super().__init__(
             f'teams/{team}/{table}{stats_type}.html',
             kwargs.get('output', self._calling_directory()),
-            table = 'stats'
+            table = TeamTable.YBYSTATS
         )
 
         self.get_request(**kwargs)

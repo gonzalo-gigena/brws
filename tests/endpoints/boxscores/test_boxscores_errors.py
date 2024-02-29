@@ -1,9 +1,9 @@
 import requests
 
 from brws.endpoints.types_ import Team
-from brws.endpoints.Boxscores.Stats import Stats
-from brws.endpoints.Boxscores.ByDate import ByDate
-from brws.endpoints.Boxscores.ShotChart import ShotChart
+from brws.endpoints.Boxscores import Stats
+from brws.endpoints.Boxscores import ByDate
+from brws.endpoints.Boxscores import ShotChart
 from brws.library.errors import InvalidTableName
 
 def test_game_stats():
@@ -36,7 +36,8 @@ def test_shot_chart():
         ShotChart('194611080TRH', load=True)
         assert False, 'Exception not raised'
     except requests.exceptions.HTTPError as e:
-        message = '404 Client Error: Not Found for url: https://www.basketball-reference.com/boxscores/shot-chart/194611080TRH.html'
+        message = '404 Client Error: Not Found for url: '+ \
+            'https://www.basketball-reference.com/boxscores/shot-chart/194611080TRH.html'
         assert str(e) == message
 
     try:

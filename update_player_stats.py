@@ -1,5 +1,6 @@
 import pandas as pd
-from brws.endpoints.League.PlayerStats import PlayerStats
+import requests
+from brws.endpoints.League import PlayerStats
 from brws.endpoints.types_ import PlayerStatsTables
 
 from brws.library.utils import get_leagues
@@ -21,12 +22,12 @@ def get_stats(season_end_year):
                 table['League'] = league
 
                 df = pd.concat([table, df], ignore_index=True)
-            except Exception as e:
+            except requests.HTTPError as e:
                 print(e)
 
         df.to_csv(f'./nba/player_stats/{table_id}.csv',index=False)
-        
-        
+
+
 if __name__ == '__main__':
     season_end_year = 2024
     get_stats(season_end_year)

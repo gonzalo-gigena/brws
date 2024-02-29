@@ -23,10 +23,9 @@ class CoachesResponse(Response):
 
         for column in df.columns:
             if column == 'Coach':
-                df[['Coach', 'Coach Reference']] = df['Coach'].apply(lambda x: pd.Series(x))
-                df['Coach Reference'] = df['Coach Reference'].apply(lambda x: get_reference(x))
-            else:
-                df[column] = df[column].apply(lambda x: x[0])
+                df['Coach Reference'] = df['Coach'].apply(lambda x: get_reference(x[1]))
+
+            df[column] = df[column].apply(lambda x: x[0])
         return df
 
 class Coaches(Endpoint):

@@ -1,4 +1,4 @@
-from brws.endpoints.types_ import PlayerStatsTables, TeamPeopleTables
+from brws.endpoints.types_ import PlayerStatsTables, PeopleTables
 
 PLAYER_STATS_TABLE_ID_TO_URL = {
     PlayerStatsTables.TOTALS.value: 'totals',
@@ -12,9 +12,9 @@ PLAYER_STATS_TABLE_ID_TO_URL = {
 }
 
 PEOPLE_TABLE_ID_TO_URL = {
-    TeamPeopleTables.PLAYERS.value: 'players',
-    TeamPeopleTables.COACHES.value: 'coaches',
-    TeamPeopleTables.EXECUTIVES.value: 'executives',
+    PeopleTables.PLAYERS.value: 'players',
+    PeopleTables.COACHES.value: 'coaches',
+    PeopleTables.EXECUTIVES.value: 'executives',
 }
 
 BOXSCORES_COMMON_COL = [
@@ -132,4 +132,37 @@ SCHEDULE_BY_MONTH_COL = [
     'Attendance',
     'Arena',
     'Notes'
+]
+
+ROOKIES_COL = [
+    'Rk',
+    'Player',
+    'Debut',
+    'Age',
+    'Yrs',
+    'G',
+    'MP',
+    'FG',
+    'FGA',
+    '3P',
+    '3PA',
+    'FT',
+    'FTA',
+    'ORB',
+    'TRB',
+    'AST',
+    'STL',
+    'BLK',
+    'TOV',
+    'PF',
+    'PTS',
+    'FG%',
+    '3P%',
+    'FT%',
+    'PER GAME MP',
+    'PER GAME  PTS',
+    'PER GAME TRB',
+    'PER GAME AST',
+    'PER GAME STL',
+    'PER GAME BLK',
 ]

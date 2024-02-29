@@ -52,7 +52,7 @@ class Team(CustomEnum):
 
 
 # Table name to id
-class TeamTables(CustomEnum):
+class StatsTables(CustomEnum):
     ROSTER = 'roster'
     INJURY = 'injuries'
     TEAM_AND_OPPONENT_STATS = 'team_and_opponent'
@@ -81,6 +81,15 @@ class LeaguesTables(CustomEnum):
     COACHES = 'coaches'
     LEADERS = 'div_leaders'
 
+class LeaguesTables(CustomEnum):
+    SCHEDULE = 'schedule'
+    INDEX = 'stats'
+    COACHES = 'coaches'
+    LEADERS = 'div_leaders'
+
+class SummaryTables(CustomEnum):
+    SERIES = 'all_playoffs'
+
 
 class StandingsTables(CustomEnum):
     EASTERN_DIVISION = 'divs_standings_E'
@@ -91,6 +100,10 @@ class StandingsTables(CustomEnum):
     EXPANDED_STANDINGS = 'expanded_standings'
     TEAM_VS_TEAM = 'team_vs_team'
 
+
+class RookiesTables(CustomEnum):
+    CAREER = 'rookies'
+    ROOKIE_SEASON = 'rookies-season-stats'
 
 class PlayerStatsTables(CustomEnum):
     TOTALS = 'totals_stats'
@@ -142,18 +155,25 @@ class YByYStatsTypes(CustomEnum):
     YEAR_OVER_YEAR = 'yr_yr'
 
 
-class TeamPeopleTables(CustomEnum):
+class PeopleTables(CustomEnum):
     PLAYERS = 'franchise_register'
     COACHES = 'coaches'
     EXECUTIVES = 'executives'
 
+class HonorsTable(CustomEnum):
+    HALL_OF_FAME = 'hof'
+    ALL_STAR = 'all_star'
 
-class TeamDraftTable(CustomEnum):
-    DRAFT = 'draft'
+class LeadersTable(CustomEnum):
+    SEASON_LEADERS = 'leaders_season'
+    CAREER_LEADERS = 'leaders_career'
 
-
-class TeamH2HTable(CustomEnum):
+class TeamTable(CustomEnum):
+    Draft = 'draft'
     HEAD_2_HEAD = 'head2head'
+    YBYSTATS = 'stats'
+    LEADERS = 'div_leaders'
+    HONORS = 'div_leaderboard'
 
 
 class PlayersTable(CustomEnum):

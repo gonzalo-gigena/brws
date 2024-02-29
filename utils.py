@@ -43,7 +43,7 @@ def fetched():
                 game_reference = last_3_to_upper(parts[1].split('.')[0])
                 if len(game_reference) == 12:
                     games.add(game_reference)
-            
+
     return games
 
 

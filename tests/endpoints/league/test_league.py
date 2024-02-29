@@ -1,9 +1,9 @@
-from brws.endpoints.League.Leaders import Leaders
-from brws.endpoints.League.Coaches import Coaches
-from brws.endpoints.League.Index import Index
-from brws.endpoints.League.LeagueStandings import Standings
-from brws.endpoints.League.PlayerStats import PlayerStats
-from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
+from brws.endpoints.League import Leaders
+from brws.endpoints.League import Coaches
+from brws.endpoints.League import Index
+from brws.endpoints.League import Standings
+from brws.endpoints.League import PlayerStats
+from brws.endpoints.League import ScheduleByMonth
 from brws.endpoints.types_ import Leagues, StandingsTables
 from brws.library.constants import COACHES_COL, INDEX_COL
 from tests.utils import check_row, check_columns, check_tables, check_row_with_nan
