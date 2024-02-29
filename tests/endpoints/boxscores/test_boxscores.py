@@ -69,13 +69,12 @@ def test_game_stats():
 def test_game_stats_play_in():
     game_reference = '202304140MIN'
     game = Stats(game_reference, load=True)
-    scores = game.get_table('scores')
-    assert scores == [None, None]
+    tables = game.get_tables()
+    assert 'scores' not in tables
 
     filters = game.get_table('filters')
     assert filters == ['box-score', 'play-by-play', 'shot-charts', 'plus/minus']
 
-    tables = game.get_tables()
     expected_tables = [
         'line_score',
         'four_factors',
@@ -96,7 +95,6 @@ def test_game_stats_play_in():
         'box-OKC-h2-basic',
         'box-MIN-h2-basic',
         'filters',
-        'scores'
     ]
     check_tables(tables, expected_tables)
 
@@ -135,15 +133,13 @@ def test_game_stats_old():
     scores = game.get_table('scores')
     assert scores == ['0-2', '1-0']
 
-    scores = game.get_table('filters')
-    assert scores == []
-
     tables = game.get_tables()
+    assert 'filters' not in tables
+
     expected_tables = [
         'line_score',
         'box-TRH-game-basic',
         'box-CLR-game-basic',
-        'filters',
         'scores'
     ]
 

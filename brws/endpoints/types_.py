@@ -116,29 +116,6 @@ class PlayerStatsTables(CustomEnum):
     ADJUSTED_SHOOTING = 'adj-shooting'
 
 
-class GameTables(CustomEnum):
-    LINE_SCORE = 'line_score'
-    FOUR_FACTORS = 'four_factors'
-    BASIC = 'basic'
-    ADVANCED = 'advanced'
-
-
-class Location(CustomEnum):
-    HOME = 'home'
-    AWAY = 'away'
-
-
-class PeriodType(CustomEnum):
-    GAME = 'game'
-    Q1 = 'q1'
-    Q2 = 'q2'
-    H1 = 'h1'
-    Q3 = 'q3'
-    Q4 = 'q4'
-    H2 = 'h2'
-    OT = 'ot\d+'
-
-
 class TeamYByYStatsTables(CustomEnum):
     TEAM_STATS = 'stats_basic_'
     STATS_PER_GAME = 'stats_per_game_'

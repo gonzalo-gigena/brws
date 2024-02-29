@@ -57,5 +57,5 @@ def iamge_plot():
 
 if __name__ == '__main__':
     #iamge_plot()
-    stats = Stats('202304140MIA', load=True)
+    stats = Stats('202402100ORL', load=True)
     print(stats.get_table())
