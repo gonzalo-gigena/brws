@@ -1,6 +1,6 @@
 import pandas as pd
 
-from brws.endpoints.types_ import LeaguesTables
+from brws.endpoints.Playoffs.tables import PlayoffsTables
 from brws.library.response import Response
 from brws.library.endpoint import Endpoint
 from brws.library.utils import get_reference
@@ -43,7 +43,7 @@ class Leaders(Endpoint):
             f'playoffs/{league}_{season_end_year}_leaders.html',
             kwargs.get('output', self._calling_directory()),
             response = LeadersResponse,
-            table = LeaguesTables.LEADERS
+            table = PlayoffsTables.LEADERS
         )
 
         self.get_request(**kwargs)

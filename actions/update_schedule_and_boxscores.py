@@ -1,66 +1,13 @@
-import requests
 import pandas as pd
 
+from action_utils import LEAGUE, PATH, SEASON, SEASON_END_YEAR, get_playoffs_by_year, get_yesterdays_games
 from brws.endpoints.Boxscores import Stats
 from brws.endpoints.Boxscores.columns import BOXSCORES_BASIC_COL, BOXSCORES_ADVANCED_COL
-from brws.endpoints.League import ScheduleByMonth
-from brws.endpoints.League.columns import SCHEDULE_BY_MONTH_COL
-from brws.endpoints.Playoffs import Summary
-from brws.endpoints.types_ import Leagues
+from brws.library.errors import InvalidTableName
 from brws.library.utils import data_from_table_name, get_reference
 
 
-def get_playoffs_by_year(season_end_year):
-    try:
-        df = pd.DataFrame(columns=['Game Reference', 'Series'])
-        playoffs = Summary(
-            Leagues.NATIONAL_BASKETBALL_ASSOCIATION,
-            season_end_year,
-            load=True,
-            rewrite=True
-        )
-        df = pd.concat([df, playoffs.get_table()], ignore_index=True)
-        return df
-    except requests.exceptions.HTTPError:
-        return pd.DataFrame(columns=['Game Reference', 'Series'])
-
-def get_yesterdays_games(season_end_year):
-    # Get today's date
-    today_date = pd.Timestamp.now().date()
-
-    # Get yesterday's date
-    yesterdays_date = today_date - pd.Timedelta(days=1)
-
-    month = yesterdays_date.month
-    day = yesterdays_date.day
-    year = yesterdays_date.year
-    print(day, month, year)
-
-    month_name = yesterdays_date.strftime('%B').lower()
-    this_month_schedule = get_schedule(month_name, season_end_year)
-
-    yesterdays_date = yesterdays_date.strftime('%Y-%m-%d')
-    yesterdays_games = this_month_schedule[
-        this_month_schedule['Date'] == yesterdays_date
-    ]
-    print(yesterdays_games)
-    return yesterdays_games, yesterdays_date
-
-def get_schedule(month, season_end_year):
-    try:
-        schedule = ScheduleByMonth(
-            Leagues.NATIONAL_BASKETBALL_ASSOCIATION,
-            season_end_year,
-            month,
-            load=True,
-            rewrite=True,
-        )
-        table = schedule.get_table()
-        return table
-    except requests.exceptions.HTTPError:
-        return pd.DataFrame(columns=SCHEDULE_BY_MONTH_COL)
-
-def merge_stats(game, game_reference):
+def get_basic_and_advanced_stats(game, game_reference):
     basic_rows = []
     advanced_rows = []
 
@@ -105,22 +52,19 @@ def merge_stats(game, game_reference):
             advanced_rows = advanced_rows + rows
     return basic_rows, advanced_rows
 
-def merge_datasets(season_end_year):
+def get_schedule_and_boxscores(season_end_year):
     games, yesterdays_date = get_yesterdays_games(season_end_year)
 
     if len(games) == 0:
         return
 
-    league = Leagues.NATIONAL_BASKETBALL_ASSOCIATION
-    season = f'{season_end_year - 1}-{season_end_year}'
-
     df_playoffs = get_playoffs_by_year(season_end_year)
     playoffs_games = set(df_playoffs['Game Reference'].values)
 
 
-    basic_file_path = f'./nba/boxscores_by_year/{league}_{season}_basic.csv'
-    advanced_file_path = f'./nba/boxscores_by_year/{league}_{season}_advanced.csv'
-    schedule_file_path = './nba/schedule.csv'
+    basic_file_path = f'{PATH}/boxscores_by_year/{LEAGUE}_{SEASON}_basic.csv'
+    advanced_file_path = f'{PATH}/boxscores_by_year/{LEAGUE}_{SEASON}_advanced.csv'
+    schedule_file_path = f'{PATH}/schedule.csv'
 
     games_basic = pd.read_csv(basic_file_path)
     games_advanced = pd.read_csv(advanced_file_path)
@@ -132,30 +76,25 @@ def merge_datasets(season_end_year):
         print(game_reference)
         game = Stats(game_reference, load=True)
 
-        # Merge Game Stats
-        basic, advanced = merge_stats(game, game_reference)
-
-        if basic:
-            new_rows_df = pd.DataFrame(basic, columns=games_basic.columns)
-            games_basic = pd.concat([new_rows_df, games_basic], ignore_index=True)
-        if advanced:
-            new_rows_df = pd.DataFrame(advanced, columns=games_advanced.columns)
-            games_advanced = pd.concat([new_rows_df, games_advanced], ignore_index=True)
-
-        # Merge Schedule
         playoffs = False
         series = None
         if game_reference in playoffs_games:
             playoffs = True
             series = df_playoffs.loc[df_playoffs['Game Reference'] == game_reference, 'Series'].values[0]
 
-        score = game.get_table('scores')
-        home_record = score[1]
-        away_record = score[0]
+        home_record = None
+        away_record = None
+        try:
+            score = game.get_table('scores')
+            home_record = score[1]
+            away_record = score[0]
+        except InvalidTableName as e:
+            print(e)
 
+        # New Schedule rows
         new_row = {
-            'League': league,
-            'Season': season,
+            'League': LEAGUE,
+            'Season': SEASON,
             'Date': yesterdays_date,
             'Start (ET)': games['Start (ET)'][index],
             'Visitor': games['Visitor'][index],
@@ -173,23 +112,31 @@ def merge_datasets(season_end_year):
         }
         new_rows.append(new_row)
 
+        # Basic and Advanced Stats
+        basic, advanced = get_basic_and_advanced_stats(game, game_reference)
+
+        if basic:
+            new_rows_df = pd.DataFrame(basic, columns=games_basic.columns)
+            games_basic = pd.concat([new_rows_df, games_basic], ignore_index=True)
+        if advanced:
+            new_rows_df = pd.DataFrame(advanced, columns=games_advanced.columns)
+            games_advanced = pd.concat([new_rows_df, games_advanced], ignore_index=True)
+
     new_rows_df = pd.DataFrame(new_rows, columns=schedule.columns)
     schedule = pd.concat([new_rows_df, schedule], ignore_index=True)
 
     # Remove duplicate rows
     schedule = schedule.drop_duplicates()
-    schedule = schedule.sort_values(by='Date', ascending=False)
     games_basic = games_basic.drop_duplicates()
     games_advanced = games_advanced.drop_duplicates()
+
+    schedule = schedule.sort_values(by='Date', ascending=False)
+
 
     schedule.to_csv(schedule_file_path, index=False)
-
-    games_basic = games_basic.drop_duplicates()
-    games_advanced = games_advanced.drop_duplicates()
     games_basic.to_csv(basic_file_path, index=False)
     games_advanced.to_csv(advanced_file_path, index=False)
 
 
 if __name__ == '__main__':
-    season_end_year = 2024
-    merge_datasets(season_end_year)
+    get_schedule_and_boxscores(SEASON_END_YEAR)
