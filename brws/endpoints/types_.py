@@ -49,33 +49,3 @@ class Team(CustomEnum):
     ST_LOUIS_HAWKS = 'STL'
     VANCOUVER_GRIZZLIES = 'VAN'
     WASHINGTON_BULLETS = 'WSB'
-
-
-class SummaryTables(CustomEnum):
-    SERIES = 'all_playoffs'
-
-class PlayersTable(CustomEnum):
-    PER_GAME = 'per_game'
-    PER_GAME_PLAYOFFS = 'playoffs_per_game'
-    HIGHLIGHTS = 'stathead_insights'
-    TOTALS = 'totals'
-    TOTALS_PLAYOFFS = 'playoffs_totals'
-    PER_36_MINUTE = 'per_minute'
-    PER_36_MINUTE_PLAYOFFS = 'playoffs_per_minute'
-    PER_100_POSS = 'per_poss'
-    PER_100_POSS_PLAYOFFS = 'playoffs_per_poss'
-    ADVANCED = 'advanced'
-    ADVANCED_PLAYOFFS = 'playoffs_advanced'
-    ADJUSTED_SHOOTING = 'adj_shooting'
-    PLAY_BY_PLAY = 'pbp'
-    PLAY_BY_PLAY_PLAYOFFS = 'playoffs_pbp'
-    SHOOTING = 'shooting'
-    SHOOTING_PLAYOFFS = 'playoffs_shooting'
-    GAME_HIGHS = 'highs-reg-season'
-    GAME_HIGHS_PLAYOFFS = 'highs-playoffs'
-    PLAYOFFS_SERIES = 'playoffs-series'
-    ALL_STAR = 'all_star'
-    COLLEGE = 'all_college_stats'
-    SIMILARITY_SCORE = 'sims-thru'
-    SIMILARITY_SCORE_CAREER = 'sims-career'
-    SALARY = 'all_salaries'

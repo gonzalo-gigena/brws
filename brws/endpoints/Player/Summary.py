@@ -1,4 +1,4 @@
-from brws.endpoints.types_ import PlayersTable
+from brws.endpoints.Player.tables import PlayersTable
 from brws.library.endpoint import Endpoint
 
 
