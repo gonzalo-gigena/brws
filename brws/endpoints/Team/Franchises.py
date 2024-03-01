@@ -1,4 +1,4 @@
-from brws.endpoints.Team.tables import TeamFranchisesTables
+from brws.endpoints.Team.Tables import TeamFranchisesTables
 from brws.library.endpoint import Endpoint
 
 

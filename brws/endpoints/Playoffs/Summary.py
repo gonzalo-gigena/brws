@@ -1,6 +1,6 @@
 import pandas as pd
 
-from brws.endpoints.Playoffs.tables import SummaryTables
+from brws.endpoints.Playoffs.Tables import SummaryTables
 from brws.library.response import Response
 from brws.library.endpoint import Endpoint
 

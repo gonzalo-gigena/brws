@@ -1,6 +1,6 @@
 import re
 
-from brws.endpoints.Boxscores.tables import StatsTables, Period
+from brws.endpoints.Boxscores.Tables import StatsTables, Period
 from brws.library.constants import REMOVE_DEFAULT
 from brws.library.response import Response
 from brws.library.endpoint import Endpoint

@@ -1,6 +1,6 @@
 import pandas as pd
 
-from brws.endpoints.Team.tables import LeadersTable
+from brws.endpoints.Team.Tables import LeadersTable
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
 from brws.library.utils import get_reference

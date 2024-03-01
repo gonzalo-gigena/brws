@@ -1,4 +1,4 @@
-from brws.endpoints.League.tables import StandingsTables
+from brws.endpoints.League.Tables import StandingsTables
 from brws.library.endpoint import Endpoint
 
 

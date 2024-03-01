@@ -1,4 +1,4 @@
-from brws.endpoints.League.tables import PlayerStatsTables
+from brws.endpoints.League.Tables import PlayerStatsTables
 from brws.library.constants import REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response

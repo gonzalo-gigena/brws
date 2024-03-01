@@ -1,4 +1,4 @@
-from brws.endpoints.Team.tables import PeopleTables
+from brws.endpoints.Team.Tables import PeopleTables
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
 from brws.library.utils import get_reference

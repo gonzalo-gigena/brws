@@ -1,4 +1,4 @@
-from brws.endpoints.Team.tables import TeamYByYStatsTables, YByYStatsTypes, TeamTables
+from brws.endpoints.Team.Tables import TeamYByYStatsTables, YByYStatsTypes, TeamTables
 from brws.library.endpoint import Endpoint
 
 

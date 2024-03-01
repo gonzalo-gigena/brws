@@ -1,4 +1,4 @@
-from brws.endpoints.Team.tables import TeamTables
+from brws.endpoints.Team.Tables import TeamTables
 from brws.library.constants import REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response

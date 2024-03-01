@@ -1,5 +1,5 @@
-from brws.endpoints.League.columns import ROOKIES_COL
-from brws.endpoints.League.tables import RookiesTables
+from brws.endpoints.League.Columns import ROOKIES_COL
+from brws.endpoints.League.Tables import RookiesTables
 from brws.library.endpoint import Endpoint
 from brws.library.constants import REMOVE_DEFAULT
 from brws.library.response import Response
