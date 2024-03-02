@@ -8,7 +8,7 @@ class PlusMinusResponse(Response):
         try:
             table_element = self._find_elements('table', {'id': 'pbp'})
             data = table_element
-        except Exception as e:
+        except AttributeError as e:
             print(e)
         return data
 
