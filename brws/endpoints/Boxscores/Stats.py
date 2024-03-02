@@ -1,6 +1,6 @@
 import re
 
-from brws.endpoints.types_ import GameTables, PeriodType
+from brws.endpoints.Boxscores.Tables import StatsTables, Period
 from brws.library.constants import REMOVE_DEFAULT
 from brws.library.response import Response
 from brws.library.endpoint import Endpoint
@@ -32,17 +32,17 @@ class StatsResponse(Response):
 
     def process_data(self, **kwargs):
         data = {}
-        simple_tables = [GameTables.LINE_SCORE, GameTables.FOUR_FACTORS]
+        simple_tables = [StatsTables.LINE_SCORE, StatsTables.FOUR_FACTORS]
         for table_id in simple_tables:
             table = self._find_element('table', {'id': table_id})
-            if table is not None:
-                data[table_id.value] = table
+            if table:
+                data[table_id.value] = convert_to_df(table, remove_headers=REMOVE_DEFAULT)
 
-        for period_type in PeriodType:
+        for period_type in Period:
 
-            game_tables = [GameTables.BASIC]
-            if period_type == PeriodType.GAME:
-                game_tables.append(GameTables.ADVANCED)
+            game_tables = [StatsTables.BASIC]
+            if period_type == Period.GAME:
+                game_tables.append(StatsTables.ADVANCED)
 
             for game_table in game_tables:
                 # This is for q1, q2, h1, q3, q4 , h2, game_basic and game_advanced
@@ -52,12 +52,12 @@ class StatsResponse(Response):
 
         scores = self.get_scores()
         filters = self.get_filters()
-
+        
         if scores:
             data['scores'] = self.get_scores()
         if filters:
             data['filters'] = self.get_filters()
-
+        
         return data
 
     def __find_boxscores(self, table_id, period_type):

@@ -1,5 +1,6 @@
-from brws.endpoints.types_ import LeaguesTables
-from brws.library.constants import INDEX_COL, REMOVE_DEFAULT
+from brws.endpoints.League.Columns import INDEX_COL
+from brws.endpoints.League.Tables import LeaguesTables
+from brws.library.constants import REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
 from brws.library.response import Response
 from brws.library.to_dataframe import convert_to_df
@@ -10,7 +11,7 @@ class IndexResponse(Response):
 
         table_element = self._find_element('table', {'id': table_id})
         df = convert_to_df(
-            table_element, 
+            table_element,
             columns=INDEX_COL,
             remove_headers=REMOVE_DEFAULT
         )

@@ -1,14 +1,14 @@
-from brws.endpoints.types_ import PlayersTable
+from brws.endpoints.Player.Tables import PlayersTable
 from brws.library.endpoint import Endpoint
 
 
-class Player(Endpoint):
+class Summary(Endpoint):
     def __init__(self, player_reference, **kwargs):
         tables = kwargs.get('tables', PlayersTable)
         self._check_tables(tables, PlayersTable)
 
         super().__init__(
-            f'players/a/{player_reference}.html',
+            f'players/b/{player_reference}.html',
             kwargs.get('output', self._calling_directory()),
             tables = tables
         )

@@ -1,3 +1,4 @@
+from brws.endpoints.Boxscores.ShotChart import ShotChart
 from brws.endpoints.Boxscores.Stats import Stats
 from brws.endpoints.Boxscores.ByDate import ByDate
 from tests.utils import check_row, check_row_tuples, check_tables
@@ -68,13 +69,12 @@ def test_game_stats():
 def test_game_stats_play_in():
     game_reference = '202304140MIN'
     game = Stats(game_reference, load=True)
-    scores = game.get_table('scores')
-    assert scores == [None, None]
+    tables = game.get_tables()
+    assert 'scores' not in tables
 
     filters = game.get_table('filters')
     assert filters == ['box-score', 'play-by-play', 'shot-charts', 'plus/minus']
 
-    tables = game.get_tables()
     expected_tables = [
         'line_score',
         'four_factors',
@@ -95,7 +95,6 @@ def test_game_stats_play_in():
         'box-OKC-h2-basic',
         'box-MIN-h2-basic',
         'filters',
-        'scores'
     ]
     check_tables(tables, expected_tables)
 
@@ -134,15 +133,13 @@ def test_game_stats_old():
     scores = game.get_table('scores')
     assert scores == ['0-2', '1-0']
 
-    scores = game.get_table('filters')
-    assert scores == []
-
     tables = game.get_tables()
+    assert 'filters' not in tables
+
     expected_tables = [
         'line_score',
         'box-TRH-game-basic',
         'box-CLR-game-basic',
-        'filters',
         'scores'
     ]
 
@@ -202,7 +199,7 @@ def test_by_date():
     assert len(df) == 6
 
     columns = df.columns
-    firs_row = df.iloc[0]
+    first_row = df.iloc[0]
     expected_data = [
         'GSW',
         '134',
@@ -211,7 +208,7 @@ def test_by_date():
         '202402030ATL',
         'OT'
     ]
-    check_row(firs_row, columns, expected_data)
+    check_row(first_row, columns, expected_data)
 
     second_row = df.iloc[1]
     expected_data = [
@@ -231,7 +228,7 @@ def test_by_date_old():
     assert len(df) == 2
     print(df)
     columns = df.columns
-    firs_row = df.iloc[0]
+    first_row = df.iloc[0]
     expected_data = [
         'WSC',
         '67',
@@ -240,7 +237,7 @@ def test_by_date_old():
         '194702090CHS',
         None
     ]
-    check_row(firs_row, columns, expected_data)
+    check_row(first_row, columns, expected_data)
 
     second_row = df.iloc[1]
     expected_data = [
@@ -267,10 +264,32 @@ def test_play_by_play_old():
     pass
 
 def test_shot_chart():
-    pass
+    shotChart = ShotChart('202402040OKC', load=True)
 
-def test_shot_chart_old():
-    pass
+    tables = shotChart.get_tables()
+    expected_tables = ['OKC', 'TOR']
+    check_tables(tables, expected_tables)
+
+    df_okc = shotChart.get_table('OKC')
+    assert len(df_okc) == 110
+
+    first_row = df_okc.iloc[0]
+    columns = df_okc.columns
+    expected_data = [
+        'OKC',
+        'Luguentz Dort',
+        'dortlu01',
+        238,
+        103,
+        'q1',
+        '11:43',
+        'miss',
+        '25',
+        '3',
+        '0-0'
+    ]
+
+    check_row(first_row, columns, expected_data)
 
 def test_plus_minus():
     pass

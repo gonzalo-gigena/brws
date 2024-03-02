@@ -1,11 +1,12 @@
 from brws.endpoints.League.Leaders import Leaders
 from brws.endpoints.League.Coaches import Coaches
 from brws.endpoints.League.Index import Index
-from brws.endpoints.League.LeagueStandings import Standings
+from brws.endpoints.League.Standings import Standings
 from brws.endpoints.League.PlayerStats import PlayerStats
 from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
-from brws.endpoints.types_ import Leagues, StandingsTables
-from brws.library.constants import COACHES_COL, INDEX_COL
+from brws.endpoints.League.Columns import COACHES_COL, INDEX_COL
+from brws.endpoints.League.Tables import StandingsTables
+from brws.endpoints.types_ import Leagues
 from tests.utils import check_row, check_columns, check_tables, check_row_with_nan
 
 def test_leaders():
@@ -45,7 +46,7 @@ def test_coaches():
     df = coaches.get_table()
 
     columns = df.columns
-    expected_columns = list(filter(len, COACHES_COL + ['Coach Reference']))
+    expected_columns = COACHES_COL
     check_columns(columns, expected_columns)
 
     first_row = df.iloc[0]
@@ -82,7 +83,7 @@ def test_coaches_old():
     df = coaches.get_table()
 
     columns = df.columns
-    expected_columns = list(filter(len, COACHES_COL + ['Coach Reference']))
+    expected_columns = COACHES_COL
     check_columns(columns, expected_columns)
 
     first_row = df.iloc[0]
@@ -223,6 +224,7 @@ def test_standings():
     columns = tvt.columns
     first_row = tvt.iloc[0]
     expected_data = [
+        1,
         'Atlanta Hawks',
         float('NaN'),
         '0-3',
@@ -255,7 +257,7 @@ def test_standings():
         '1-1',
         '3-1'
     ]
-    check_row_with_nan(first_row, columns, expected_data, [1])
+    check_row_with_nan(first_row, columns, expected_data, [2])
 
     expanded = standings.get_table(StandingsTables.EXPANDED_STANDINGS)
     assert len(expanded) == 30
@@ -263,6 +265,7 @@ def test_standings():
     columns = expanded.columns
     first_row = expanded.iloc[0]
     expected_data = [
+        1,
         'Milwaukee Bucks',
         '58-24',
         '32-9',
@@ -324,6 +327,7 @@ def test_standings_old():
     columns = tvt.columns
     first_row = tvt.iloc[0]
     expected_data = [
+        1,
         'Boston Celtics',
         float('NaN'),
         '0-6',
@@ -337,7 +341,7 @@ def test_standings_old():
         '4-2',
         '1-5'
     ]
-    check_row_with_nan(first_row, columns, expected_data, [1])
+    check_row_with_nan(first_row, columns, expected_data, [2])
 
 
     expanded = standings.get_table(StandingsTables.EXPANDED_STANDINGS)
@@ -346,6 +350,7 @@ def test_standings_old():
     columns = expanded.columns
     first_row = expanded.iloc[0]
     expected_data = [
+        1,
         'Washington Capitols',
         '49-11',
         '29-1',

@@ -12,8 +12,6 @@ def convert_to_df(table, extract_links=None, columns=None, remove_headers=[]):
     if columns:
         df.columns = columns
 
-    set_rank_as_index(df)
-
     return df
 
 
