@@ -1,7 +1,8 @@
 import pandas as pd
 
-from brws.endpoints.types_ import LeaguesTables
-from brws.library.constants import REMOVE_DEFAULT, SCHEDULE_BY_MONTH_COL
+from brws.endpoints.League.Tables import LeaguesTables
+from brws.endpoints.League.Columns import SCHEDULE_BY_MONTH_COL
+from brws.library.constants import REMOVE_DEFAULT
 from brws.library.response import Response
 from brws.library.endpoint import Endpoint
 from brws.library.to_dataframe import convert_to_df
