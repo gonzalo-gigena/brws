@@ -24,6 +24,7 @@ def get_shot_charts(season_end_year):
 
         for table in tables:
             shots_by_team = shots.get_table(table)
+            shots_by_team['Game Reference'] = game_reference
             shots_by_team['Season'] = SEASON
             shots_by_team['League'] = LEAGUE
             shots_by_team['Date'] = yesterdays_date
