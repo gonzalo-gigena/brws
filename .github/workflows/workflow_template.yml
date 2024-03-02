@@ -1,0 +1,61 @@
+name: Workflow Template
+
+on:
+  workflow_call:
+    inputs:
+      file_path:
+        required: true
+        type: string
+    secrets:
+      token:
+        required: true
+      email:
+        required: true
+      name:
+        required: true
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout main repository
+      uses: actions/checkout@v4
+
+    - name: Checkout NBA repository
+      uses: actions/checkout@v4
+      with:
+        path: 'nba'
+        ref: 'main'
+        repository: 'gonzalo-gigena/nba-datasets'
+        token: ${{ secrets.token }}
+        persist-credentials: true
+
+    - name: Install Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.11"
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      
+    - name: Run update script
+      run: python3 ${{ inputs.file_path }}
+      
+    - name: Get yesterday's date
+      id: date
+      run: echo "::set-output name=date::$(date -d 'yesterday' +'%Y-%m-%d')"
+      
+    - name: Commit and push changes
+      working-directory: nba
+      run: |
+        if [[ -n $(git status -s) ]]; then
+          git config user.email ${{ secrets.email }}
+          git config user.name ${{ secrets.name }}
+          git add .
+          git commit -m "Updated Player Stats: ${{ steps.date.outputs.date }}"
+          git push
+        else
+          echo "No changes detected."
+        fi
