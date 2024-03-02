@@ -2,7 +2,7 @@ import pandas as pd
 
 
 from action_utils import PATH, SEASON_END_YEAR, SEASON, LEAGUE, get_yesterdays_games
-from brws.endpoints.Boxscores import ShotChart
+from brws.endpoints.Boxscores.ShotChart import ShotChart
 
 
 def get_shot_charts(season_end_year):
