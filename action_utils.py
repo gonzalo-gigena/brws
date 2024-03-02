@@ -22,7 +22,7 @@ def get_playoffs_by_year(season_end_year):
         df = pd.concat([df, playoffs.get_table()], ignore_index=True)
         return df
     except requests.exceptions.HTTPError:
-        return pd.DataFrame()
+        return pd.DataFrame(columns=['Game Reference', 'Series'])
 
 def get_yesterdays_games(season_end_year):
     # Get today's date

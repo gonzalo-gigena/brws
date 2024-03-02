@@ -2,7 +2,7 @@ import pandas as pd
 import requests
 
 from action_utils import PATH, SEASON_END_YEAR, SEASON, LEAGUE
-from brws.endpoints.League import PlayerStats
+from brws.endpoints.League.PlayerStats import PlayerStats
 from brws.endpoints.types_ import PlayerStatsTables
 
 def get_stats(season_end_year):

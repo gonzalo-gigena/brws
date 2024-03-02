@@ -1,7 +1,7 @@
 import pandas as pd
 
 from action_utils import LEAGUE, PATH, SEASON, SEASON_END_YEAR, get_playoffs_by_year, get_yesterdays_games
-from brws.endpoints.Boxscores import Stats
+from brws.endpoints.Boxscores.Stats import Stats
 from brws.library.constants import BOXSCORES_ADVANCED_COL, BOXSCORES_BASIC_COL
 from brws.library.errors import InvalidTableName
 from brws.library.utils import data_from_table_name, get_reference
