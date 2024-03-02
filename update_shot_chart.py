@@ -19,7 +19,7 @@ def get_shot_charts(season_end_year):
         game_reference = games['Game Reference'][index]
         print(game_reference)
 
-        shots = ShotChart(game_reference)
+        shots = ShotChart(game_reference, load=True)
         tables = shots.get_tables()
 
         for table in tables:
@@ -30,7 +30,10 @@ def get_shot_charts(season_end_year):
 
             shot_chart = pd.concat([shots_by_team, shot_chart], ignore_index=True)
 
-    shot_chart.to_csv(shot_chart_file_path)
+    # Remove duplicate rows
+    shot_chart = shot_chart.drop_duplicates()
+    shot_chart.to_csv(shot_chart_file_path, index=False)
+
 
 
 if __name__ == '__main__':

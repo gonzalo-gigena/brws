@@ -52,7 +52,7 @@ def get_schedule(month, season_end_year):
             Leagues.NATIONAL_BASKETBALL_ASSOCIATION,
             season_end_year,
             month,
-            load=True,
+            load=True
         )
         table = schedule.get_table()
         return table
