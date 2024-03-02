@@ -7,47 +7,10 @@ on:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
-    
-    steps:
-    - name: Checkout main repository
-      uses: actions/checkout@v4
-
-    - name: Checkout NBA repository
-      uses: actions/checkout@v4
-      with:
-        path: 'nba'
-        ref: 'main'
-        repository: 'gonzalo-gigena/nba-datasets'
-        token: ${{ secrets.GH_PAT }}
-        persist-credentials: true
-
-    - name: Install Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: "3.11"
-    
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-      
-    - name: Run update script
-      run: python3 update_player_stats.py
-      
-    - name: Get yesterday's date
-      id: date
-      run: echo "::set-output name=date::$(date -d 'yesterday' +'%Y-%m-%d')"
-      
-    - name: Commit and push changes
-      working-directory: nba
-      run: |
-        if [[ -n $(git status -s) ]]; then
-          git config user.email ${{ secrets.GH_EMAIL }}
-          git config user.name ${{ secrets.GH_NAME }}
-          git add .
-          git commit -m "Updated Player Stats: ${{ steps.date.outputs.date }}"
-          git push
-        else
-          echo "No changes detected."
-        fi
+    uses: ./.github/workflows/workflow_template.yml
+    with:
+      file_path: update_player_stats.py
+    secrets:
+      token: ${{ secrets.GH_PAT }}
+      email: ${{ secrets.GH_EMAIL }}
+      name: ${{ secrets.GH_NAME }}
