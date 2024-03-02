@@ -2,7 +2,7 @@ import pandas as pd
 import requests
 
 from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
-from brws.endpoints.Playoffs import Playoffs
+from brws.endpoints.Playoffs.Summary import Summary
 from brws.endpoints.types_ import Leagues
 
 
@@ -14,7 +14,7 @@ SEASON = f'{SEASON_END_YEAR - 1}-{SEASON_END_YEAR}'
 def get_playoffs_by_year(season_end_year):
     try:
         df = pd.DataFrame(columns=['Game Reference', 'Series'])
-        playoffs = Playoffs(
+        playoffs = Summary(
             Leagues.NATIONAL_BASKETBALL_ASSOCIATION,
             season_end_year,
             load=True,

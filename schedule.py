@@ -2,7 +2,7 @@ import os
 import pandas as pd
 
 from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
-from brws.endpoints.Playoffs import Playoffs
+from brws.endpoints.Playoffs.Summary import Summary
 from brws.library.constants import SCHEDULE_COL
 from brws.library.utils import data_from_file_name, get_leagues
 from utils import req
@@ -16,7 +16,7 @@ def get_playoffs():
         for league in my_leagues:
             print(league, year)
             num_requests = req(num_requests)
-            playoffs = Playoffs(league, year)
+            playoffs = Summary(league, year)
             df = pd.concat([df, playoffs.get_table()], ignore_index=True)
     df.to_csv('playoffs.csv', index=False)
 
