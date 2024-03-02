@@ -18,8 +18,8 @@ class StatsResponse(Response):
             filter_elements = self._find_element('div', attrs={'class': 'filter'}).find_all('a')
             filters = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in filter_elements]
             return filters
-        except:
-            return []
+        except AttributeError:
+            return None
 
     def get_scores(self):
         try:
@@ -27,8 +27,8 @@ class StatsResponse(Response):
             score_divs = scorebox_div.find_all('div', attrs={'class':'scores'})
             scores = [div.find_next_sibling('div').get_text(strip=True) for div in score_divs]
             return scores
-        except:
-            return [None, None]
+        except AttributeError:
+            return None
 
     def process_data(self, **kwargs):
         data = {}
@@ -50,8 +50,14 @@ class StatsResponse(Response):
                 for table_name, table in name_and_tables:
                     data[table_name] = table
 
-        data['filters'] = self.get_filters()
-        data['scores'] = self.get_scores()
+        scores = self.get_scores()
+        filters = self.get_filters()
+
+        if scores:
+            data['scores'] = self.get_scores()
+        if filters:
+            data['filters'] = self.get_filters()
+
         return data
 
     def __find_boxscores(self, table_id, period_type):
