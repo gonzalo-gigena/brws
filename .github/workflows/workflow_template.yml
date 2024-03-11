@@ -54,7 +54,7 @@ jobs:
           git config user.email ${{ secrets.email }}
           git config user.name ${{ secrets.name }}
           git add .
-          git commit -m "Updated Player Stats: ${{ steps.date.outputs.date }}"
+          git commit -m "Updated: ${{ steps.date.outputs.date }}"
           git push
         else
           echo "No changes detected."
