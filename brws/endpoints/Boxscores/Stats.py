@@ -12,15 +12,6 @@ class StatsResponse(Response):
     Depending on the season the game was played the amount of tables varies
     for instance in the first nba season the four factors table does not exist
     """
-
-    def get_filters(self):
-        try:
-            filter_elements = self._find_element('div', attrs={'class': 'filter'}).find_all('a')
-            filters = ['-'.join(element.get_text(strip=True).lower().split(' ')) for element in filter_elements]
-            return filters
-        except AttributeError:
-            return None
-
     def get_scores(self):
         try:
             scorebox_div = self._find_element('div', attrs={'class': 'scorebox'})
@@ -51,12 +42,9 @@ class StatsResponse(Response):
                     data[table_name] = table
 
         scores = self.get_scores()
-        filters = self.get_filters()
         
         if scores:
-            data['scores'] = self.get_scores()
-        if filters:
-            data['filters'] = self.get_filters()
+            data['scores'] = scores
         
         return data
 

@@ -9,9 +9,6 @@ def test_game_stats():
     scores = game.get_table('scores')
     assert scores == ['24-17', '16-25']
 
-    filters = game.get_table('filters')
-    assert filters == ['box-score', 'play-by-play', 'shot-charts', 'plus/minus']
-
     tables = game.get_tables()
     expected_tables = [
         'line_score',
@@ -32,7 +29,6 @@ def test_game_stats():
         'box-TOR-q4-basic',
         'box-MIA-h2-basic',
         'box-TOR-h2-basic',
-        'filters',
         'scores'
     ]
     check_tables(tables, expected_tables)
@@ -72,9 +68,6 @@ def test_game_stats_play_in():
     tables = game.get_tables()
     assert 'scores' not in tables
 
-    filters = game.get_table('filters')
-    assert filters == ['box-score', 'play-by-play', 'shot-charts', 'plus/minus']
-
     expected_tables = [
         'line_score',
         'four_factors',
@@ -94,7 +87,6 @@ def test_game_stats_play_in():
         'box-MIN-q4-basic',
         'box-OKC-h2-basic',
         'box-MIN-h2-basic',
-        'filters',
     ]
     check_tables(tables, expected_tables)
 
@@ -134,7 +126,6 @@ def test_game_stats_old():
     assert scores == ['0-2', '1-0']
 
     tables = game.get_tables()
-    assert 'filters' not in tables
 
     expected_tables = [
         'line_score',
