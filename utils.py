@@ -9,7 +9,7 @@ STORAGE_DIRECTORY = './storage'
 def req(num_request):
     count = num_request + 1
     if count > 0 and count % 20 == 0:
-        print('Sleep')
+        print('SLEEP')
         sleep(SLEEP_TIME)
     return count
 

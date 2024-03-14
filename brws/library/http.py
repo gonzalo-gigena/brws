@@ -42,7 +42,7 @@ class HTTP:
             content = self._get_request(save)
         else:
             content = self._load_request(save)
-        self._response = self._response(content=content, url=self._url)
+        self._response = self._response(content=content, endpoint=self._endpoint)
 
     def load(self):
         if self._table is None and self._tables is None:
