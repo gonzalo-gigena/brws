@@ -7,13 +7,13 @@ class Row:
             type_ = column[2]
             
             if type_ == 'text':
-                data[name] = self.__get_text(query)
+                data[name] = self._get_text(query)
             elif type_ == 'get':
                 attr = column[3]
-                data[name] = self.__get_attribute(query, attr)
+                data[name] = self._get_attribute(query, attr)
         return data
     
-    def __get_text(self, query):
+    def _get_text(self, query):
         cells = self.html.xpath(query)
 
         if len(cells) > 0:
@@ -21,7 +21,7 @@ class Row:
 
         return None
     
-    def __get_attribute(self, query, attr):
+    def _get_attribute(self, query, attr):
         cells = self.html.xpath(query)
 
         if len(cells) > 0:
