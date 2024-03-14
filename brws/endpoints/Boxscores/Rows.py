@@ -1,6 +1,7 @@
 import re
 
 from brws.library.Row import Row
+from brws.library.utils import get_reference
 
 
 class BasicBoxScoreRow(Row):
@@ -63,11 +64,41 @@ class AdvancedBoxScoreRow(Row):
             ('Reason', "td[@data-stat='reason']", 'text'),
         ]
 
+class ByDateRow:
+    def __init__(self, html):
+        self.html = html
+
+    def to_dict(self):
+        tr_elements = self.html.xpath(".//tr")
+        firs_tr, second_tr = tr_elements[0], tr_elements[1]
+
+        away_team = self.__get_team(firs_tr)
+        away_score = self.__get_score(firs_tr)
+        game_reference = get_reference(firs_tr.xpath("./td[contains(@class, 'right gamelink')]/a/@href")[0])
+
+        home_team = self.__get_team(second_tr)
+        home_score = self.__get_score(second_tr)
+        overtime = second_tr.xpath("./td[contains(@class, 'right')][2]/text()")[0].strip()
+
+        return {
+            'Visitor': away_team,
+            'Visitor PTS': away_score,
+            'Home': home_team,
+            'Home PTS': home_score,
+            'Game Reference': game_reference,
+            'OT': overtime if 'OT' in overtime else None
+        }
+
+    def __get_score(self, elem):
+        return elem.xpath(".//td[@class='right']")[0].text_content()
+
+    def __get_team(self, elem):
+        return get_reference(elem.xpath("./td/a/@href")[0])
 class ShotCharRow:
     def __init__(self, html, team):
         self.html = html
         self.team = team
-    
+
     def to_dict(self):
         style = self.html.get('style')
         tip = self.html.get('tip')
@@ -76,7 +107,7 @@ class ShotCharRow:
         top_value, left_value = self.__parse_syle(style)
         time_remaining, player_name, distance, points, score = self.__parse_tip(tip)
         period, player_reference, shot = self.__parse_class(_class)
-        
+
         return {
             'Team': self.team,
             'Player Name': player_name,

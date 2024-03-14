@@ -1,41 +1,31 @@
 import pandas as pd
 
-from brws.library.response import Response
+from brws.endpoints.Boxscores.Rows import ByDateRow
+from brws.library.response import Responsev2
 from brws.library.endpoint import Endpoint
-from brws.library.utils import get_reference
 
 
-class ByDateResponse(Response):
+class ByDateResponse(Responsev2):
+    
+    @property
+    def div_query(self):
+        return "//div[contains(@class, 'game_summary')]"
+    
+    @property
+    def table_query(self):
+        return ".//table[@class='teams']"
 
     def process_data(self, **kwargs):
-        games_div = self._find_elements('div', attrs={'class': lambda x: x and 'game_summary' in x})
+        games_div = self._find_elements(self.div_query)
 
         rows = []
         for div in games_div:
-            table_element = div.find('table', attrs={'class', 'teams'})
-            tr_elements = table_element.find_all('tr')
-            firs_tr, second_tr = tr_elements[0], tr_elements[1]
+            table_element = div.xpath(self.table_query)[0]
+            rows.append(ByDateRow(table_element).to_dict())
+        
+        print(pd.DataFrame(rows))
 
-            away_team = get_reference(firs_tr.find('td').a['href'])
-            away_score = firs_tr.find('td', class_='right').text
-            game_reference = get_reference(firs_tr.find('td', class_='right gamelink').a['href'])
-
-            home_team = get_reference(second_tr.find('td').a['href'])
-            home_score = second_tr.find('td', class_='right').text
-            overtime = second_tr.find_all('td', class_='right')[1].text.strip()
-
-            new_row = {
-                'Visitor': away_team,
-                'Visitor PTS': away_score,
-                'Home': home_team,
-                'Home PTS': home_score,
-                'Game Reference': game_reference,
-                'OT': overtime if 'OT' in overtime else None
-            }
-            rows.append(new_row)
-        data = pd.DataFrame(rows)
-
-        return data
+        return pd.DataFrame(rows)
 
 
 class ByDate(Endpoint):
