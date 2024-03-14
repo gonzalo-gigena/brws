@@ -6,23 +6,19 @@ from brws.library.endpoint import Endpoint
 
 
 class ByDateResponse(Responsev2):
-    
+
     @property
     def div_query(self):
         return "//div[contains(@class, 'game_summary')]"
-    
-    @property
-    def table_query(self):
-        return ".//table[@class='teams']"
 
     def process_data(self, **kwargs):
         games_div = self._find_elements(self.div_query)
 
         rows = []
         for div in games_div:
-            table_element = div.xpath(self.table_query)[0]
+            table_element = div.xpath(".//table[@class='teams']")[0]
             rows.append(ByDateRow(table_element).to_dict())
-        
+
         print(pd.DataFrame(rows))
 
         return pd.DataFrame(rows)

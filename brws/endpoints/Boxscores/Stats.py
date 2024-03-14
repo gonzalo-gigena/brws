@@ -24,17 +24,12 @@ class StatsResponse(Responsev2):
             res.appen(match.text_content())
         return res if len(res) else None
 
-    @property
-    def table_query(self):
-        return "//table[contains(@id, 'box-')]"
-
-
     def process_data(self, **kwargs):
         data = {}
         basic_rows = []
         advanced_rows = []
 
-        table_elements = self._find_elements(self.table_query)
+        table_elements = self._find_elements("//table[contains(@id, 'box-')]")
         for table_element in table_elements:
             """
             Depending on the year the column name is either Starters or Player, if it Starters
