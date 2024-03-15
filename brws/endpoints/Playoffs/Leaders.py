@@ -1,38 +1,21 @@
 import pandas as pd
 
 from brws.endpoints.Playoffs.Tables import PlayoffsTables
-from brws.library.response import Response
+from brws.library.Row import LeadersRow
+from brws.library.response import Responsev2
 from brws.library.endpoint import Endpoint
-from brws.library.utils import get_reference
 
-class LeadersResponse(Response):
+class LeadersResponse(Responsev2):
     def process_data(self, **kwargs):
         table_id = kwargs['table']
-        div_element = self._find_element('div', attrs={'id': table_id})
-        table_elements = div_element.find_all('table', attrs={'class', 'columns'})
+        div_element = self._find_elements(f"//div[@id='{table_id}']")[0]
+        table_elements = div_element.xpath(".//table[@class='columns']")
 
-        data = pd.DataFrame(columns=['Type', 'Player Name', 'Player Reference', 'Value'])
         rows = []
         for table_element in table_elements:
-            caption_element = table_element.find('caption')
-            caption = caption_element.get_text(strip=True)
+            rows.append(LeadersRow(table_element).to_dict())
 
-            tr_element = table_element.find('tr', attrs={'class': 'first_place'})
-            who = tr_element.find('td', class_='who')
-            a_element = who.find('a')
-            player = a_element.text.strip()
-            reference = get_reference(a_element['href'], 'player')
-            value = tr_element.find('td', class_='value').text.strip()
-
-            new_row = {
-                'Type': caption,
-                'Player Name': player,
-                'Player Reference': reference,
-                'Value': value
-            }
-            rows.append(new_row)
-        data = pd.concat([data, pd.DataFrame(rows)], ignore_index=True)
-        return data
+        return pd.DataFrame(rows)
 
 class Leaders(Endpoint):
 

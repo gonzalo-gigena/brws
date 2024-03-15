@@ -71,3 +71,17 @@ class ScheduleRow(Row):
             ('Attendance', "td[@data-stat='attendance']", 'text'),
             ('Arena', "td[@data-stat='arena_name']", 'text'),
         ]
+
+class LeadersRow(Row):
+    def __init__(self, html):
+        self.html = html
+
+    @property
+    def columns(self):
+        return [
+            ('Type', "caption[@class='poptip']", 'text'),
+            ('Player Name', "tr[@class='first_place']/td[@class='who']/a", 'text'),
+            ('Player Name', "tr[@class='first_place']/td[@class='who']/a", 'text'),
+            ('Player Reference', "tr[@class='first_place']/td[@class='who']/a/@href", 'func', lambda x : get_reference(x, 'player')),
+            ('Value', "tr[@class='first_place']/td[@class='value']", 'text'),
+        ]

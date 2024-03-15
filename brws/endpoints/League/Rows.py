@@ -35,20 +35,6 @@ class CoachesRow(Row):
             ('Playoffs Career L', "td[@data-stat='car_l_p']", 'text'),
         ]
 
-class LeadersRow(Row):
-    def __init__(self, html):
-        self.html = html
-
-    @property
-    def columns(self):
-        return [
-            ('Type', "caption[@class='poptip']", 'text'),
-            ('Player Name', "tr[@class='first_place']/td[@class='who']/a", 'text'),
-            ('Player Name', "tr[@class='first_place']/td[@class='who']/a", 'text'),
-            ('Player Reference', "tr[@class='first_place']/td[@class='who']/a/@href", 'func', lambda x : get_reference(x, 'player')),
-            ('Value', "tr[@class='first_place']/td[@class='value']", 'text'),
-        ]
-
 class IndexRow(Row):
     def __init__(self, html):
         self.html = html

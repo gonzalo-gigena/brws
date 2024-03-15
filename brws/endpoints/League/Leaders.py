@@ -1,7 +1,7 @@
 import pandas as pd
 
-from brws.endpoints.League.Rows import LeadersRow
 from brws.endpoints.League.Tables import LeaguesTables
+from brws.library.Row import LeadersRow
 from brws.library.response import Responsev2
 from brws.library.endpoint import Endpoint
 
