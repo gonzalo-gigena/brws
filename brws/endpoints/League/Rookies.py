@@ -1,10 +1,9 @@
-from brws.endpoints.League.Columns import ROOKIES_COL
+import pandas as pd
+
+from brws.endpoints.League.Rows import RookiesRow
 from brws.endpoints.League.Tables import RookiesTables
 from brws.library.endpoint import Endpoint
-from brws.library.constants import REMOVE_DEFAULT
-from brws.library.response import Response
-from brws.library.to_dataframe import convert_to_df
-from brws.library.utils import get_reference
+from brws.library.response import Responsev2
 
 
 ROOKIES_TABLE_ID_TO_URL = {
@@ -13,30 +12,18 @@ ROOKIES_TABLE_ID_TO_URL = {
 }
 
 
-class RookiesResponse(Response):
+class RookiesResponse(Responsev2):
     def process_data(self, **kwargs):
+        rows = []
         table_id = kwargs['table']
-        table_element = self._find_element('table', attrs={'id': table_id})
 
-        table = convert_to_df(
-            table_element,
-            extract_links='body',
-            remove_headers=REMOVE_DEFAULT
-        )
-        for column in table.columns:
-            if column == 'Player':
-                table['Player Reference'] = table['Player'].apply(
-                    lambda x: get_reference(x[1], reference_type='player')
-                )
-            if column == 'Debut':
-                table['Debut'] = table['Debut'].apply(
-                    lambda x: get_reference(x[1])
-                )
-            else:
-                table[column] = table[column].apply(lambda x: x[0])
+        table_element = self._find_elements(self._table_query(table_id))[0]
+        trs = table_element.xpath(self._exclude_rows_query())
+        for tr in trs:
+            rows.append(RookiesRow(tr).to_dict())
+            break
 
-        table.columns = ROOKIES_COL
-        return table
+        return pd.DataFrame(data=rows)
 
 class Rookies(Endpoint):
 

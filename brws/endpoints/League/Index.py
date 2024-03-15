@@ -10,12 +10,15 @@ class IndexResponse(Responsev2):
     def process_data(self, **kwargs):
         rows = []
         table_id = kwargs['table']
-
+        """
+            For some reason when a table contains only <tr> elements
+            the browser adds the <tbody> and <theader>, therefore when you see
+            the HTML in the browser those tags appear, but when you fetch it 
+            they don't.
+        """
         table_element = self._find_elements(self._table_query(table_id))[0]
         trs = table_element.xpath(".//tr[not(contains(@class, 'thead'))]")
-
         for tr in trs:
-            print(lxml.html.tostring(tr))
             rows.append(IndexRow(tr).to_dict())
 
         return pd.DataFrame(data=rows)
