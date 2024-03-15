@@ -1,7 +1,7 @@
 import pandas as pd
 
-from brws.endpoints.League.Rows import ScheduleByMonthRow
 from brws.endpoints.League.Tables import LeaguesTables
+from brws.library.Row import ScheduleRow
 from brws.library.response import Responsev2
 from brws.library.endpoint import Endpoint
 
@@ -17,7 +17,7 @@ class ScheduleByMonthResponse(Responsev2):
         table_element = self._find_elements(self._table_query(table_id))[0]
         trs = table_element.xpath(self._exclude_rows_query())
         for tr in trs:
-            rows.append(ScheduleByMonthRow(tr).to_dict())
+            rows.append(ScheduleRow(tr).to_dict())
 
         return pd.DataFrame(data=rows)
 

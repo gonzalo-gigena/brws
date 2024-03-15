@@ -1,4 +1,4 @@
-import lxml.html
+from brws.library.utils import get_date, get_reference
 
 class Row:
     def to_dict(self):
@@ -52,3 +52,22 @@ class Row:
             return int(cells[0].text_content())
 
         return None
+
+class ScheduleRow(Row):
+    def __init__(self, html):
+        self.html = html
+
+    @property
+    def columns(self):
+        return [
+            ('Date', "th[@data-stat='date_game']/a/@href", 'func', get_date),
+            ('Start (ET)', "td[@data-stat='game_start_time']", 'text'),
+            ('Visitor', "td[@data-stat='visitor_team_name']/a/@href", 'func', get_reference),
+            ('Visitor PTS', "td[@data-stat='visitor_pts']", 'int'),
+            ('Home', "td[@data-stat='home_team_name']/a/@href", 'func', get_reference),
+            ('Home PTS', "td[@data-stat='home_pts']", 'int'),
+            ('Game Reference', "td[@data-stat='box_score_text']/a/@href", 'func', get_reference),
+            ('OT', "td[@data-stat='overtimes']", 'text'),
+            ('Attendance', "td[@data-stat='attendance']", 'text'),
+            ('Arena', "td[@data-stat='arena_name']", 'text'),
+        ]
