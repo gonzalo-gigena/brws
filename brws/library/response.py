@@ -54,12 +54,12 @@ class Responsev2():
     def _to_string(self, elem):
         return lxml.html.tostring(elem).decode()
     
-    def table_query(self, table_id):
+    def _table_query(self, table_id):
         return f"//table[@id='{table_id}']"
 
-    def exclude_rows_query(self, exclude=None):
+    def _exclude_rows_query(self, exclude=None):
         exclude_classes = exclude or ['thead']
         return ".//tbody/tr[not(" + " or ".join(f"contains(@class, '{c}')" for c in exclude_classes) + ")]"
 
-    def rows_query(self):
+    def _rows_query(self):
         return ".//tbody//tr"

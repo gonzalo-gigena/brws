@@ -1,22 +1,24 @@
-from brws.endpoints.League.Columns import INDEX_COL
-from brws.endpoints.League.Tables import LeaguesTables
-from brws.library.constants import REMOVE_DEFAULT
-from brws.library.endpoint import Endpoint
-from brws.library.response import Response
-from brws.library.to_dataframe import convert_to_df
+import pandas as pd
+import lxml.html
 
-class IndexResponse(Response):
+from brws.endpoints.League.Rows import IndexRow
+from brws.endpoints.League.Tables import LeaguesTables
+from brws.library.endpoint import Endpoint
+from brws.library.response import Responsev2
+
+class IndexResponse(Responsev2):
     def process_data(self, **kwargs):
+        rows = []
         table_id = kwargs['table']
 
-        table_element = self._find_element('table', {'id': table_id})
-        df = convert_to_df(
-            table_element,
-            columns=INDEX_COL,
-            remove_headers=REMOVE_DEFAULT
-        )
+        table_element = self._find_elements(self._table_query(table_id))[0]
+        trs = table_element.xpath(".//tr[not(contains(@class, 'thead'))]")
 
-        return df
+        for tr in trs:
+            print(lxml.html.tostring(tr))
+            rows.append(IndexRow(tr).to_dict())
+
+        return pd.DataFrame(data=rows)
 
 class Index(Endpoint):
 

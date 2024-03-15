@@ -14,8 +14,8 @@ class ScheduleByMonthResponse(Responsev2):
         rows = []
         table_id = kwargs['table']
 
-        table_element = self._find_elements(self.table_query(table_id))[0]
-        trs = table_element.xpath(self.exclude_rows_query())
+        table_element = self._find_elements(self._table_query(table_id))[0]
+        trs = table_element.xpath(self._exclude_rows_query())
         for tr in trs:
             rows.append(ScheduleByMonthRow(tr).to_dict())
 

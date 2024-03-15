@@ -9,9 +9,9 @@ class CoachesResponse(Responsev2):
     def process_data(self, **kwargs):
         rows = []
         table_id = kwargs['table']
-        table_element = self._find_elements(self.table_query(table_id))[0]
+        table_element = self._find_elements(self._table_query(table_id))[0]
 
-        trs = table_element.xpath(self.rows_query())
+        trs = table_element.xpath(self._rows_query())
         for tr in trs:
             rows.append(CoachesRow(tr).to_dict())
 

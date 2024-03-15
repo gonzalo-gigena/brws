@@ -40,7 +40,7 @@ class StatsResponse(Responsev2):
             table_id = table_element.get('id')
             team, period, type_ = data_from_table_name(table_id)
 
-            trs = table_element.xpath(self.exclude_rows_query())
+            trs = table_element.xpath(self._exclude_rows_query())
             for i, tr in enumerate(trs):
                 new_row = {
                     'Game Reference': self.game_reference,

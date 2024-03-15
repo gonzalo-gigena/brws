@@ -4,7 +4,7 @@ from brws.library.Row import Row
 class CoachesRow(Row):
     def __init__(self, html):
         self.html = html
-    
+
     @property
     def columns(self):
         return [
@@ -34,15 +34,14 @@ class CoachesRow(Row):
             ('Playoffs Career W', "td[@data-stat='car_w_p']", 'text'),
             ('Playoffs Career L', "td[@data-stat='car_l_p']", 'text'),
         ]
-        
+
 class ScheduleByMonthRow(Row):
     def __init__(self, html):
         self.html = html
-    
+
     @property
     def columns(self):
         return [
-            #TODO find some kind of abbreviation
             ('Date', "th[@data-stat='date_game']/a/@href", 'func', get_date),
             ('Start (ET)', "td[@data-stat='game_start_time']", 'text'),
             ('Visitor', "td[@data-stat='visitor_team_name']/a/@href", 'func', get_reference),
@@ -58,14 +57,31 @@ class ScheduleByMonthRow(Row):
 class LeadersRow(Row):
     def __init__(self, html):
         self.html = html
-    
+
     @property
     def columns(self):
         return [
-            #TODO find some kind of abbreviation
             ('Type', "caption[@class='poptip']", 'text'),
             ('Player Name', "tr[@class='first_place']/td[@class='who']/a", 'text'),
             ('Player Name', "tr[@class='first_place']/td[@class='who']/a", 'text'),
             ('Player Reference', "tr[@class='first_place']/td[@class='who']/a/@href", 'func', lambda x : get_reference(x, 'player')),
             ('Value', "tr[@class='first_place']/td[@class='value']", 'text'),
+        ]
+
+class IndexRow(Row):
+    def __init__(self, html):
+        self.html = html
+
+    @property
+    def columns(self):
+        return [
+            ('Season', "th[@data-stat='season']/a", 'text'),
+            ('League', "td[@data-stat='lg_id']/a", 'text'),
+            ('Champion', "td[@data-stat='champion']/a/@href", 'func', get_reference),
+            ('MVP', "td[@data-stat='mvp']/a/@href", 'func', lambda x: get_reference(x, 'player')),
+            ('Rookie of the Year', "td[@data-stat='roy']/a/@href", 'func', lambda x: get_reference(x, 'player')),
+            ('Points', "td[@data-stat='pts_leader_name']/a/@href", 'func', lambda x: get_reference(x, 'player')),
+            ('Rebounds', "td[@data-stat='trb_leader_name']/a/@href", 'func', lambda x: get_reference(x, 'player')),
+            ('Assists', "td[@data-stat='ast_leader_name']/a/@href", 'func', lambda x: get_reference(x, 'player')),
+            ('Win Shares', "td[@data-stat='ws_leader_name']/a/@href", 'func', lambda x: get_reference(x, 'player')),
         ]
