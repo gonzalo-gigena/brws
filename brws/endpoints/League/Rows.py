@@ -14,25 +14,25 @@ class CoachesRow(Row):
             ('Team', "td[@data-stat='team']", 'text'),
             ('Seasons w/Franch', "td[@data-stat='seas_num_franch']", 'text'),
             ('Seasons Overall', "td[@data-stat='seas_num_overall']", 'text'),
-            ('Current Season Games', "td[@data-stat='cur_g']", 'text'),
-            ('Current Season Wins', "td[@data-stat='cur_w']", 'text'),
-            ('Current Season Loses', "td[@data-stat='cur_l']", 'text'),
-            ('Regular Season w/Franch Games', "td[@data-stat='fr_g']", 'text'),
-            ('Regular Season w/Franch Wins', "td[@data-stat='fr_w']", 'text'),
-            ('Regular Season w/Franch Loses', "td[@data-stat='fr_l']", 'text'),
-            ('Regular Season Career Games', "td[@data-stat='car_g']", 'text'),
-            ('Regular Season Career Wins', "td[@data-stat='car_w']", 'text'),
-            ('Regular Season Career Loses', "td[@data-stat='car_l']", 'text'),
+            ('Current Season F', "td[@data-stat='cur_g']", 'text'),
+            ('Current Season W', "td[@data-stat='cur_w']", 'text'),
+            ('Current Season L', "td[@data-stat='cur_l']", 'text'),
+            ('Regular Season w/Franch G', "td[@data-stat='fr_g']", 'text'),
+            ('Regular Season w/Franch W', "td[@data-stat='fr_w']", 'text'),
+            ('Regular Season w/Franch L', "td[@data-stat='fr_l']", 'text'),
+            ('Regular Season Career G', "td[@data-stat='car_g']", 'text'),
+            ('Regular Season Career W', "td[@data-stat='car_w']", 'text'),
+            ('Regular Season Career L', "td[@data-stat='car_l']", 'text'),
             ('Regular Season Career W%', "td[@data-stat='car_wpct']", 'text'),
-            ('Current Season Playoffs Games', "td[@data-stat='cur_g_p']", 'text'),
-            ('Current Season Playoffs Wins', "td[@data-stat='cur_w_p']", 'text'),
-            ('Current Season Playoffs Loses', "td[@data-stat='cur_l_p']", 'text'),
-            ('Playoffs w/Franch Games', "td[@data-stat='fr_g_p']", 'text'),
-            ('Playoffs w/Franch Wins', "td[@data-stat='fr_w_p']", 'text'),
-            ('Playoffs w/Franch Loses', "td[@data-stat='fr_l_p']", 'text'),
-            ('Playoffs Career Games', "td[@data-stat='car_g_p']", 'text'),
-            ('Playoffs Career Wins', "td[@data-stat='car_w_p']", 'text'),
-            ('Playoffs Career Loses', "td[@data-stat='car_l_p']", 'text'),
+            ('Current Season Playoffs G', "td[@data-stat='cur_g_p']", 'text'),
+            ('Current Season Playoffs W', "td[@data-stat='cur_w_p']", 'text'),
+            ('Current Season Playoffs L', "td[@data-stat='cur_l_p']", 'text'),
+            ('Playoffs w/Franch G', "td[@data-stat='fr_g_p']", 'text'),
+            ('Playoffs w/Franch W', "td[@data-stat='fr_w_p']", 'text'),
+            ('Playoffs w/Franch L', "td[@data-stat='fr_l_p']", 'text'),
+            ('Playoffs Career G', "td[@data-stat='car_g_p']", 'text'),
+            ('Playoffs Career W', "td[@data-stat='car_w_p']", 'text'),
+            ('Playoffs Career L', "td[@data-stat='car_l_p']", 'text'),
         ]
         
 class ScheduleByMonthRow(Row):
@@ -53,4 +53,19 @@ class ScheduleByMonthRow(Row):
             ('OT', "td[@data-stat='overtimes']", 'text'),
             ('Attendance', "td[@data-stat='attendance']", 'text'),
             ('Arena', "td[@data-stat='arena_name']", 'text'),
+        ]
+
+class LeadersRow(Row):
+    def __init__(self, html):
+        self.html = html
+    
+    @property
+    def columns(self):
+        return [
+            #TODO find some kind of abbreviation
+            ('Type', "caption[@class='poptip']", 'text'),
+            ('Player Name', "tr[@class='first_place']/td[@class='who']/a", 'text'),
+            ('Player Name', "tr[@class='first_place']/td[@class='who']/a", 'text'),
+            ('Player Reference', "tr[@class='first_place']/td[@class='who']/a/@href", 'func', lambda x : get_reference(x, 'player')),
+            ('Value', "tr[@class='first_place']/td[@class='value']", 'text'),
         ]
