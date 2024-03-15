@@ -1,5 +1,4 @@
-from brws.library.utils import get_reference
-
+import lxml.html
 
 class Row:
     def to_dict(self):
@@ -11,12 +10,14 @@ class Row:
 
             if type_ == 'text':
                 data[name] = self._get_text(query)
+            elif type_ == 'int':
+                data[name] = self._get_int(query)
             elif type_ == 'get':
                 attr = column[3]
                 data[name] = self._get_attribute(query, attr)
-            elif type_ == 'href':
-                reference_type = column[3]
-                data[name] = self._get_href(query, reference_type)
+            elif type_ == 'func':
+                func = column[3]
+                data[name] = self._apply_func(query, func)
 
         return data
 
@@ -24,7 +25,9 @@ class Row:
         cells = self.html.xpath(query)
 
         if len(cells) > 0:
-            return cells[0].text_content()
+            text = cells[0].text_content()
+            if len(text) > 0:
+                return text
 
         return None
 
@@ -36,8 +39,16 @@ class Row:
 
         return None
 
-    def _get_href(self, query, reference_type):
+    def _apply_func(self, query, func):
         cells = self.html.xpath(query)
 
         if len(cells) > 0:
-            return get_reference(cells[0], reference_type)
+            return func(cells[0])
+
+    def _get_int(self, query):
+        cells = self.html.xpath(query)
+
+        if len(cells) > 0:
+            return int(cells[0].text_content())
+
+        return None
