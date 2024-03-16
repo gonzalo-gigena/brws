@@ -1,5 +1,5 @@
-from brws.endpoints.Playoffs.Leaders import Leaders
-from brws.endpoints.types_ import Leagues
+from brws.endpoints.Team.Index import Index
+from brws.endpoints.types_ import Team
 
-stats = Leaders(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2023, load=True)
+stats = Index(Team.ATLANTA_HAWKS, load=True)
 print(stats.get_table())

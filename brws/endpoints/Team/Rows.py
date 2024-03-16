@@ -1,0 +1,34 @@
+from brws.library.Row import Row
+from brws.library.utils import get_reference
+
+import lxml.html
+class IndexRow(Row):
+    def __init__(self, html):
+        self.html = html
+    
+    def extract_coaches(self, element):
+        a_elements = element.xpath('.//a')
+        for a_element in a_elements:
+            print(lxml.html.tostring(a_element))
+        return ','.join([get_reference(a_element.get('href')) for a_element in a_elements])
+
+    @property
+    def columns(self):
+        return [
+            ('Season', "th[@data-stat='season']/a", 'text'),
+            ('League', "td[@data-stat='lg_id']/a", 'text'),
+            ('W', "td[@data-stat='wins']", 'text'),
+            ('L', "td[@data-stat='losses']", 'text'),
+            ('W/L%', "td[@data-stat='win_loss_pct']", 'text'),
+            ('Finish', "td[@data-stat='rank_team']", 'text'),
+            ('SRS', "td[@data-stat='srs']", 'text'),
+            ('Pace', "td[@data-stat='pace']", 'text'),
+            ('Rel Pace', "td[@data-stat='pace_rel']", 'text'),
+            ('ORtg', "td[@data-stat='off_rtg']", 'text'),
+            ('Rel ORtg', "td[@data-stat='off_rtg_rel']", 'text'),
+            ('DRtg', "td[@data-stat='def_rtg']", 'text'),
+            ('Rel DRtg', "td[@data-stat='def_rtg_rel']", 'text'),
+            ('Playoffs', "td[@data-stat='rank_team_playoffs']", 'text'),
+            ('Coaches', "td[@data-stat='coaches']", 'func', self.extract_coaches),
+            ('Top Ws', "td[@data-stat='top_ws']/a/@href", 'func', lambda x: get_reference(x, 'player')),
+        ]
