@@ -6,22 +6,14 @@ from brws.library.endpoint import Endpoint
 
 
 class ShotChartResponse(Responsev2):
-    @property
-    def div_query(self):
-        return "//div[contains(@id, 'shots-')]"
-
-    @property
-    def shot_div_query(self):
-        return './/div'
-
     def process_data(self, **kwargs):
         rows = []
 
-        div_elements = self._find_elements(self.div_query)
+        div_elements = self._find_elements("//div[contains(@id, 'shots-')]")
         for div_element in div_elements:
             team = div_element.get('id').split('-')[-1]
 
-            shot_divs = div_element.xpath(self.shot_div_query)
+            shot_divs = div_element.xpath('.//div')
             for shot_div in shot_divs:
                 rows.append(ShotCharRow(shot_div, team).to_dict())
 

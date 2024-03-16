@@ -57,8 +57,7 @@ class StatsResponse(Responsev2):
 
         data['basic'] = pd.DataFrame(data=basic_rows)
         data['advanced'] = pd.DataFrame(data=advanced_rows)
-        if self.scores:
-            data['scores'] = self.scores
+        data['scores'] = self.scores
 
         return data
 

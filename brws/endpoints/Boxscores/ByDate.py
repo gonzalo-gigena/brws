@@ -6,13 +6,8 @@ from brws.library.endpoint import Endpoint
 
 
 class ByDateResponse(Responsev2):
-
-    @property
-    def div_query(self):
-        return "//div[contains(@class, 'game_summary')]"
-
     def process_data(self, **kwargs):
-        games_div = self._find_elements(self.div_query)
+        games_div = self._find_elements("//div[contains(@class, 'game_summary')]")
 
         rows = []
         for div in games_div:
