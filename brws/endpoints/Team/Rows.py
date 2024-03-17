@@ -32,3 +32,21 @@ class IndexRow(Row):
             ('Coaches', "td[@data-stat='coaches']", 'func', self.extract_coaches),
             ('Top Ws', "td[@data-stat='top_ws']/a/@href", 'func', lambda x: get_reference(x, 'player')),
         ]
+
+class HonorsRow(Row):
+    def __init__(self, html):
+        self.html = html
+    
+    def extract_players_reference(self, elements):
+        return ','.join([get_reference(element.get('href'), 'player') for element in elements])
+    
+    def extract_players_name(self, elements):
+        return ','.join([element.text for element in elements])
+
+    @property
+    def columns(self):
+        return [
+            ('Type', "caption[@class='poptip']", 'text'),
+            ('Player Name', './/a', 'func', self.extract_players_name),
+            ('Player Reference', './/a', 'func', self.extract_players_reference),
+        ]

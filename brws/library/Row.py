@@ -10,8 +10,6 @@ class Row:
 
             if type_ == 'text':
                 data[name] = self._get_text(query)
-            elif type_ == 'int':
-                data[name] = self._get_int(query)
             elif type_ == 'get':
                 attr = column[3]
                 data[name] = self._get_attribute(query, attr)
@@ -42,16 +40,9 @@ class Row:
     def _apply_func(self, query, func):
         cells = self.html.xpath(query)
 
+        #TODO check all updated endpoints, made a change that can break everything
         if len(cells) > 0:
-            return func(cells[0])
-
-    def _get_int(self, query):
-        cells = self.html.xpath(query)
-
-        if len(cells) > 0:
-            return int(cells[0].text_content())
-
-        return None
+            return func(cells)
 
 class ScheduleRow(Row):
     def __init__(self, html):
