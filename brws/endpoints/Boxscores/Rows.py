@@ -8,6 +8,17 @@ class BasicBoxScoreRow(Row):
     def __init__(self, html):
         self.html = html
 
+    def to_dict(self, game_reference, team, period, starter):
+        data = super().to_dict()
+        new_data = {
+            'Game Reference': game_reference,
+            'Team': team,
+            'Period': period,
+            'Starter': starter,
+        }
+        new_data.update(data)
+        return new_data
+
     @property
     def columns(self):
         return [
@@ -39,6 +50,17 @@ class BasicBoxScoreRow(Row):
 class AdvancedBoxScoreRow(Row):
     def __init__(self, html):
         self.html = html
+
+    def to_dict(self, game_reference, team, period, starter):
+        data = super().to_dict()
+        new_data = {
+            'Game Reference': game_reference,
+            'Team': team,
+            'Period': period,
+            'Starter': starter,
+        }
+        new_data.update(data)
+        return new_data
 
     @property
     def columns(self):

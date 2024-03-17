@@ -21,7 +21,7 @@ class StatsResponse(Responsev2):
         matches = scorebox.xpath(".//*[re:match(text(), '^\d+-\d+$')]", namespaces={"re": "http://exslt.org/regular-expressions"})
         res = []
         for match in matches:
-            res.appen(match.text_content())
+            res.append(match.text_content())
         return res if len(res) else None
 
     def process_data(self, **kwargs):
@@ -42,18 +42,12 @@ class StatsResponse(Responsev2):
 
             trs = table_element.xpath(self._exclude_rows_query())
             for i, tr in enumerate(trs):
-                new_row = {
-                    'Game Reference': self.game_reference,
-                    'Team': team,
-                    'Period': period,
-                    'Starter': i < 5 if starter else None,
-                }
                 if type_ == 'basic':
-                    new_row.update(BasicBoxScoreRow(tr).to_dict())
-                    basic_rows.append(new_row)
+                    row = BasicBoxScoreRow(tr).to_dict(self.game_reference, team, period, i < 5 if starter else None)
+                    basic_rows.append(row)
                 else:
-                    new_row.update(AdvancedBoxScoreRow(tr).to_dict())
-                    advanced_rows.append(new_row)
+                    row = AdvancedBoxScoreRow(tr).to_dict(self.game_reference, team, period, i < 5 if starter else None)
+                    advanced_rows.append(row)
 
         data['basic'] = pd.DataFrame(data=basic_rows)
         data['advanced'] = pd.DataFrame(data=advanced_rows)

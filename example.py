@@ -1,7 +1,6 @@
-from brws.endpoints.Team.Franchise import Franchises
-from brws.endpoints.Team.Honors import Honors
-from brws.endpoints.Team.Tables import HonorsTable
-from brws.endpoints.types_ import Team
+from brws.endpoints.Boxscores.Stats import Stats
 
-stats = Franchises(load=True)
-print(stats.get_table())
+stats = Stats('202310240DEN', load=True)
+print(stats.get_table('basic'))
+print(stats.get_table('advanced'))
+print(stats.get_table('scores'))
