@@ -41,8 +41,12 @@ class Row:
         cells = self.html.xpath(query)
 
         #TODO check all updated endpoints, made a change that can break everything
-        if len(cells) > 0:
+        if len(cells) == 1:
+            return func(cells[0])
+        elif len(cells) > 1:
             return func(cells)
+
+        return None
 
 class ScheduleRow(Row):
     def __init__(self, html):

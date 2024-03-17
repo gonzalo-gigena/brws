@@ -5,7 +5,7 @@ import lxml.html
 class IndexRow(Row):
     def __init__(self, html):
         self.html = html
-    
+
     def extract_coaches(self, element):
         a_elements = element.xpath('.//a')
         for a_element in a_elements:
@@ -36,10 +36,10 @@ class IndexRow(Row):
 class HonorsRow(Row):
     def __init__(self, html):
         self.html = html
-    
+
     def extract_players_reference(self, elements):
         return ','.join([get_reference(element.get('href'), 'player') for element in elements])
-    
+
     def extract_players_name(self, elements):
         return ','.join([element.text for element in elements])
 
@@ -49,4 +49,33 @@ class HonorsRow(Row):
             ('Type', "caption[@class='poptip']", 'text'),
             ('Player Name', './/a', 'func', self.extract_players_name),
             ('Player Reference', './/a', 'func', self.extract_players_reference),
+        ]
+
+class FranchiseRow(Row):
+    def __init__(self, html):
+        self.html = html
+    
+    def to_dict(self, active):
+        data = super().to_dict()
+        data.update({
+            'Active': active
+        })
+        return data
+    
+    @property
+    def columns(self):
+        return [
+            ('Franchise', "th[@data-stat='franch_name' or @data-stat='team_name']", 'text'),
+            ('League', "td[@data-stat='lg_id']", 'text'),
+            ('From', "td[@data-stat='year_min']", 'text'),
+            ('To', "td[@data-stat='year_max']", 'text'),
+            ('Years', "td[@data-stat='years']", 'text'),
+            ('G', "td[@data-stat='g']", 'text'),
+            ('W', "td[@data-stat='wins']", 'text'),
+            ('L', "td[@data-stat='losses']", 'text'),
+            ('W/L%', "td[@data-stat='win_loss_pct']", 'text'),
+            ('Playoffs', "td[@data-stat='years_playoffs']", 'text'),
+            ('Div', "td[@data-stat='years_playoffs']", 'years_division_champion'),
+            ('Conf', "td[@data-stat='years_playoffs']", 'years_conference_champion'),
+            ('Champ', "td[@data-stat='years_playoffs']", 'years_league_champion'),
         ]
