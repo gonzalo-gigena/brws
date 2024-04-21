@@ -8,7 +8,7 @@ from brws.endpoints.types_ import Leagues
 
 
 SEASON_END_YEAR = 2024
-PATH = '../nba-datasets'
+PATH = './nba'
 LEAGUE = Leagues.NATIONAL_BASKETBALL_ASSOCIATION
 SEASON = f'{SEASON_END_YEAR - 1}-{SEASON_END_YEAR}'
 
