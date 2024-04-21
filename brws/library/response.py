@@ -1,12 +1,13 @@
 from bs4 import BeautifulSoup
+import lxml.html
 
 from brws.library.constants import REMOVE_DEFAULT
 from brws.library.to_dataframe import convert_to_df
 
 class Response:
-    def __init__(self, content, url):
+    def __init__(self, content, endpoint):
         self._content = content
-        self._url = url
+        self._endpoint = endpoint
 
     def _find_elements(self, elem_type, attrs):
         soup = BeautifulSoup(self._content, 'html.parser')
@@ -39,3 +40,26 @@ class Response:
         if 'table' in kwargs:
             return self._load_table(kwargs['table'], kwargs['extract_links'])
         return self._load_tables(kwargs['tables'])
+
+class Responsev2():
+    def __init__(self, content, endpoint):
+        self._content = content
+        self._endpoint = endpoint
+
+    def _find_elements(self, query):
+        html = lxml.html.fromstring(self._content)
+        element = html.xpath(query)
+        return element
+
+    def _to_string(self, elem):
+        return lxml.html.tostring(elem).decode()
+    
+    def _table_query(self, table_id):
+        return f"//table[@id='{table_id}']"
+
+    def _exclude_rows_query(self, exclude=None):
+        exclude_classes = exclude or ['thead']
+        return ".//tbody/tr[not(" + " or ".join(f"contains(@class, '{c}')" for c in exclude_classes) + ")]"
+
+    def _rows_query(self):
+        return ".//tbody//tr"

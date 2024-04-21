@@ -1,6 +1,6 @@
-from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
+from brws.endpoints.Playoffs.Summary import Summary
+from brws.endpoints.Playoffs.Tables import SummaryTables
 from brws.endpoints.types_ import Leagues
 
-
-bydate = ScheduleByMonth(Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA, 1947, 'december', load=True,  save=False)
-print(bydate.get_table())
+stats = Summary(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2024, load=True)
+print(stats.get_table()[SummaryTables.SERIES])

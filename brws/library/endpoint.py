@@ -42,10 +42,10 @@ class Endpoint(HTTP):
     def get_table(self, table_name=None):
         if not table_name:
             return self._data
-        if str(table_name) not in self._data.keys():
+        if table_name not in self._data.keys():
             raise InvalidTableName(table_name)
 
-        return self._data[str(table_name)]
+        return self._data[table_name]
 
     def _calling_directory(self):
         calling_script_path = inspect.stack()[2].filename

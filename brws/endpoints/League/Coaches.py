@@ -1,34 +1,21 @@
-from brws.endpoints.League.Columns import COACHES_COL
+import pandas as pd
+
+from brws.endpoints.League.Rows import CoachesRow
 from brws.endpoints.League.Tables import LeaguesTables
-from brws.library.constants import REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
-from brws.library.response import Response
-from brws.library.to_dataframe import convert_to_df
-from brws.library.utils import get_reference
+from brws.library.response import Responsev2
 
-class CoachesResponse(Response):
+class CoachesResponse(Responsev2):
     def process_data(self, **kwargs):
+        rows = []
         table_id = kwargs['table']
-        extract_links = kwargs['extract_links']
-        table_element = self._find_element('table', {'id': table_id})
+        table_element = self._find_elements(self._table_query(table_id))[0]
 
-        df = convert_to_df(
-            table_element,
-            extract_links=extract_links,
-            remove_headers=REMOVE_DEFAULT
-        )
-        unnamed_columns = df.columns[df.columns.str.startswith('Unnamed')]
-        df.drop(columns=unnamed_columns, inplace=True)
+        trs = table_element.xpath(self._rows_query())
+        for tr in trs:
+            rows.append(CoachesRow(tr).to_dict())
 
-        for column in df.columns:
-            if column == 'Coach':
-                df['Coach Reference'] = df['Coach'].apply(lambda x: get_reference(x[1]))
-
-            df[column] = df[column].apply(lambda x: x[0])
-
-        df.columns = COACHES_COL
-
-        return df
+        return pd.DataFrame(data=rows)
 
 class Coaches(Endpoint):
 
@@ -39,7 +26,6 @@ class Coaches(Endpoint):
             f'leagues/{league}_{season_end_year}_coaches.html',
             kwargs.get('output', self._calling_directory()),
             response = CoachesResponse,
-            extract_links = 'body',
             table = f'{league}_{LeaguesTables.COACHES}'
         )
 

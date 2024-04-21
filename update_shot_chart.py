@@ -23,7 +23,7 @@ def get_shot_charts(season_end_year):
         tables = shots.get_tables()
 
         for table in tables:
-            shots_by_team = shots.get_table(table)
+            shots_by_team = shots.get_table(table).copy()
             shots_by_team['Game Reference'] = game_reference
             shots_by_team['Season'] = SEASON
             shots_by_team['League'] = LEAGUE
@@ -34,7 +34,6 @@ def get_shot_charts(season_end_year):
     # Remove duplicate rows
     shot_chart = shot_chart.drop_duplicates()
     shot_chart.to_csv(shot_chart_file_path, index=False)
-
 
 
 if __name__ == '__main__':

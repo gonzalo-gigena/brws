@@ -10,7 +10,7 @@ PLAYER_STATS_TABLE_ID_TO_URL = {
     PlayerStatsTables.TOTALS.value: 'totals',
     PlayerStatsTables.PER_GAME.value: 'per_game',
     PlayerStatsTables.PER_36_MIN.value: 'per_minute',
-    PlayerStatsTables.PER_100_POSS.value: 'per_poss',
+    PlayerStatsTables.PER_POSS.value: 'per_poss',
     PlayerStatsTables.ADVANCED.value: 'advanced',
     PlayerStatsTables.PLAY_BY_PLAY.value: 'play-by-play',
     PlayerStatsTables.SHOOTING.value: 'shooting',
@@ -43,7 +43,6 @@ class PlayerStatsReponse(Response):
 class PlayerStats(Endpoint):
 
     def __init__(self, league, season_end_year, table_id, **kwargs):
-        print(league, season_end_year, table_id)
         self._check_league(league, season_end_year)
         self._check_table(table_id, PlayerStatsTables)
 

@@ -59,7 +59,7 @@ def test_player_stats_per_game():
 def test_player_stats_per36_minute():
     pass
 
-def test_player_stats_per_100_poss():
+def test_player_stats_per_poss():
     pass
 
 def test_player_stats_pbp():

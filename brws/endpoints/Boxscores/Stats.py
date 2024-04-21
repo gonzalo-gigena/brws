@@ -1,66 +1,62 @@
-import re
+import pandas as pd
 
-from brws.endpoints.Boxscores.Tables import StatsTables, Period
-from brws.library.constants import REMOVE_DEFAULT
-from brws.library.response import Response
+from brws.endpoints.Boxscores.Rows import AdvancedBoxScoreRow, BasicBoxScoreRow
 from brws.library.endpoint import Endpoint
-from brws.library.to_dataframe import convert_to_df
+from brws.library.response import Responsev2
+from brws.library.utils import data_from_table_name
 
 
-class StatsResponse(Response):
-    """
-    Depending on the season the game was played the amount of tables varies
-    for instance in the first nba season the four factors table does not exist
-    """
-    def get_scores(self):
-        try:
-            scorebox_div = self._find_element('div', attrs={'class': 'scorebox'})
-            score_divs = scorebox_div.find_all('div', attrs={'class':'scores'})
-            scores = [div.find_next_sibling('div').get_text(strip=True) for div in score_divs]
-            return scores
-        except AttributeError:
-            return None
+"""
+Depending on the season the game was played the amount of tables varies
+for instance in the first nba season the four factors table does not exist
+"""
+class StatsResponse(Responsev2):
+    @property
+    def game_reference(self):
+        return self._endpoint.split('.')[0].split('/')[-1]
+
+    @property
+    def scores(self):
+        scorebox = self._find_elements("//div[@class='scorebox']")[0]
+        matches = scorebox.xpath(
+            ".//*[re:match(text(), '^\d+-\d+$')]",
+            namespaces={"re": "http://exslt.org/regular-expressions"}
+        )
+        res = []
+        for match in matches:
+            res.append(match.text_content())
+        return res if len(res) else None
 
     def process_data(self, **kwargs):
         data = {}
-        simple_tables = [StatsTables.LINE_SCORE, StatsTables.FOUR_FACTORS]
-        for table_id in simple_tables:
-            table = self._find_element('table', {'id': table_id})
-            if table:
-                data[table_id.value] = convert_to_df(table, remove_headers=REMOVE_DEFAULT)
+        basic_rows = []
+        advanced_rows = []
 
-        for period_type in Period:
+        table_elements = self._find_elements("//table[contains(@id, 'box-')]")
+        for table_element in table_elements:
+            """
+            Depending on the year the column name is either Starters or Player, if it Starters
+            the first 5 players start the game the others are reserves, this happens for both
+            basic and advanced tables
+            """
+            starter = len(table_element.xpath(".//tr[th[@aria-label='Starters']]")) == 1
+            table_id = table_element.get('id')
+            team, period, type_ = data_from_table_name(table_id)
 
-            game_tables = [StatsTables.BASIC]
-            if period_type == Period.GAME:
-                game_tables.append(StatsTables.ADVANCED)
+            trs = table_element.xpath(self._exclude_rows_query())
+            for i, tr in enumerate(trs):
+                if type_ == 'basic':
+                    row = BasicBoxScoreRow(tr).to_dict(self.game_reference, team, period, i < 5 if starter else None)
+                    basic_rows.append(row)
+                else:
+                    row = AdvancedBoxScoreRow(tr).to_dict(self.game_reference, team, period, i < 5 if starter else None)
+                    advanced_rows.append(row)
 
-            for game_table in game_tables:
-                # This is for q1, q2, h1, q3, q4 , h2, game_basic and game_advanced
-                name_and_tables = self.__find_boxscores(game_table, period_type)
-                for table_name, table in name_and_tables:
-                    data[table_name] = table
+        data['basic'] = pd.DataFrame(data=basic_rows)
+        data['advanced'] = pd.DataFrame(data=advanced_rows)
+        data['scores'] = self.scores
 
-        scores = self.get_scores()
-        
-        if scores:
-            data['scores'] = scores
-        
         return data
-
-    def __find_boxscores(self, table_id, period_type):
-        pattern = f'^box-[a-zA-Z]+-{period_type}-{table_id}'
-
-        table_elements = self._find_elements('table', {'id': re.compile(pattern)})
-        name_and_tables = [
-            (
-                element.get('id'),
-                convert_to_df(element, extract_links='body', remove_headers=REMOVE_DEFAULT)
-            ) for element in table_elements
-        ]
-
-        return name_and_tables
-
 
 class Stats(Endpoint):
 
