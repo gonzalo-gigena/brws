@@ -24,13 +24,15 @@ class SummaryResponse(Response):
                     # Extract game reference
                     games = next_tr.find_all('tr')
                     for game in games:
-                        href = game.find('a')['href']
-                        game_reference = href.replace('.', '/').split('/')[2]
-                        new_row = {
-                            'Game Reference': game_reference,
-                            'Series': series
-                        }
-                        new_rows.append(new_row)
+                        a_element = game.find('a') # During Playoffs not all games are ava
+                        if a_element:
+                            href = a_element['href']
+                            game_reference = href.replace('.', '/').split('/')[2]
+                            new_row = {
+                                'Game Reference': game_reference,
+                                'Series': series
+                            }
+                            new_rows.append(new_row)
                     data = pd.concat([data, pd.DataFrame(new_rows)], ignore_index=True)
         return data
 
