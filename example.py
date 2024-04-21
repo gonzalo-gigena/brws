@@ -1,6 +1,6 @@
-from brws.endpoints.Boxscores.Stats import Stats
+from brws.endpoints.Playoffs.Summary import Summary
+from brws.endpoints.Playoffs.Tables import SummaryTables
+from brws.endpoints.types_ import Leagues
 
-stats = Stats('202310240DEN', load=True)
-print(stats.get_table('basic'))
-print(stats.get_table('advanced'))
-print(stats.get_table('scores'))
+stats = Summary(Leagues.NATIONAL_BASKETBALL_ASSOCIATION, 2024, load=True)
+print(stats.get_table()[SummaryTables.SERIES])
