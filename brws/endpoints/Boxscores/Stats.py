@@ -18,7 +18,10 @@ class StatsResponse(Responsev2):
     @property
     def scores(self):
         scorebox = self._find_elements("//div[@class='scorebox']")[0]
-        matches = scorebox.xpath(".//*[re:match(text(), '^\d+-\d+$')]", namespaces={"re": "http://exslt.org/regular-expressions"})
+        matches = scorebox.xpath(
+            ".//*[re:match(text(), '^\d+-\d+$')]",
+            namespaces={"re": "http://exslt.org/regular-expressions"}
+        )
         res = []
         for match in matches:
             res.append(match.text_content())

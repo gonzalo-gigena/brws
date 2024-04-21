@@ -2,19 +2,6 @@ import pandas as pd
 
 from action_utils import LEAGUE, PATH, SEASON, SEASON_END_YEAR, get_playoffs_by_year, get_yesterdays_games
 from brws.endpoints.Boxscores.Stats import Stats
-from brws.library.errors import InvalidTableName
-
-def retrieve_rows(table):
-    rows = []
-    for index in table.index:
-        row = table.iloc[index]
-        rows.append(row.to_dict())
-    return rows
-
-def get_basic_and_advanced_stats(game):
-    basic_rows = retrieve_rows(game.get_table('basic'))
-    advanced_rows = retrieve_rows(game.get_table('advanced'))
-    return basic_rows, advanced_rows
 
 def new_schedule_row(row, yesterdays_date, game_reference, score, playoffs, series):
     home_record = score[1] if score else None
@@ -44,7 +31,7 @@ def get_schedule_and_boxscores(season_end_year):
     schedule_file_path = f'{PATH}/schedule.csv'
 
     games, yesterdays_date = get_yesterdays_games(season_end_year)
-
+    print(games)
     if len(games) == 0:
         return
 
@@ -59,7 +46,7 @@ def get_schedule_and_boxscores(season_end_year):
     for index in games.index:
         game_reference = games['Game Reference'][index]
         print(game_reference)
-        game = Stats(game_reference, load=True)
+        stats = Stats(game_reference, load=True)
 
         playoffs, series = False, None
         if game_reference in playoffs_games:
@@ -68,20 +55,18 @@ def get_schedule_and_boxscores(season_end_year):
         
         schedule_rows.append(
             new_schedule_row(
-                game.iloc[index],
+                games.iloc[index],
                 yesterdays_date,
                 game_reference,
-                game.get_table('scores'),
+                stats.get_table('scores'),
                 playoffs,
                 series
             )
         )
 
         # Basic and Advanced Stats
-        basic, advanced = get_basic_and_advanced_stats(game)
-
-        games_basic = pd.concat([pd.DataFrame(basic), games_basic], ignore_index=True)        
-        games_advanced = pd.concat([pd.DataFrame(advanced), games_advanced], ignore_index=True)
+        games_basic = pd.concat([stats.get_table('basic'), games_basic], ignore_index=True)        
+        games_advanced = pd.concat([stats.get_table('advanced'), games_advanced], ignore_index=True)
 
     schedule = pd.concat([pd.DataFrame(schedule_rows), schedule], ignore_index=True)
 

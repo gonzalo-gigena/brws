@@ -19,7 +19,6 @@ class SummaryResponse(Responsev2):
                 games = next_tr.xpath('.//tr')
                 for game in games:
                     a_element =  game.xpath('.//a')
-                    print(a_element)
                     if a_element:
                         game_reference = a_element[0].get('href').replace('.', '/').split('/')[2]
                         new_row = {

@@ -27,7 +27,7 @@ class Summary(Endpoint):
         super().__init__(
             f'coaches/{coach_reference}.html',
             kwargs.get('output', self._calling_directory()),
-            response = IndexResponse,
+            response = SummaryResponse,
             tables = CoachTables
         )
 

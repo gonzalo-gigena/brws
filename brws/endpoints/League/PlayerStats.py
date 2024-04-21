@@ -43,7 +43,6 @@ class PlayerStatsReponse(Response):
 class PlayerStats(Endpoint):
 
     def __init__(self, league, season_end_year, table_id, **kwargs):
-        print(league, season_end_year, table_id)
         self._check_league(league, season_end_year)
         self._check_table(table_id, PlayerStatsTables)
 

@@ -39,4 +39,3 @@ class TransactionsRow(Row):
         return [
 
         ]
-
