@@ -31,7 +31,7 @@ def get_schedule_and_boxscores(season_end_year):
     schedule_file_path = f'{PATH}/schedule.csv'
 
     games, yesterdays_date = get_yesterdays_games(season_end_year)
-    print(games)
+
     if len(games) == 0:
         return
 
