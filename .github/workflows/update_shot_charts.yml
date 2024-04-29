@@ -6,7 +6,7 @@ on:
     - cron: "0 12 * * *"
 
 jobs:
-  update:
+  shot-chart:
     uses: ./.github/workflows/workflow_template.yml
     with:
       file_path: update_shot_chart.py
