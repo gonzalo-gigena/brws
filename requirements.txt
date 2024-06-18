@@ -1,5 +1,4 @@
-beautifulsoup4==4.12.3
-lxml==4.9.3
-joblib==1.2.0
-pandas==1.5.3
-Requests==2.31.0
+beautifulsoup4
+lxml
+pandas
+Requests
