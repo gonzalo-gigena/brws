@@ -15,22 +15,22 @@ class IndexRow(Row):
     @property
     def columns(self):
         return [
-            ('Season', "th[@data-stat='season']/a", 'text'),
-            ('League', "td[@data-stat='lg_id']/a", 'text'),
-            ('W', "td[@data-stat='wins']", 'text'),
-            ('L', "td[@data-stat='losses']", 'text'),
-            ('W/L%', "td[@data-stat='win_loss_pct']", 'text'),
-            ('Finish', "td[@data-stat='rank_team']", 'text'),
-            ('SRS', "td[@data-stat='srs']", 'text'),
-            ('Pace', "td[@data-stat='pace']", 'text'),
-            ('Rel Pace', "td[@data-stat='pace_rel']", 'text'),
-            ('ORtg', "td[@data-stat='off_rtg']", 'text'),
-            ('Rel ORtg', "td[@data-stat='off_rtg_rel']", 'text'),
-            ('DRtg', "td[@data-stat='def_rtg']", 'text'),
-            ('Rel DRtg', "td[@data-stat='def_rtg_rel']", 'text'),
-            ('Playoffs', "td[@data-stat='rank_team_playoffs']", 'text'),
-            ('Coaches', "td[@data-stat='coaches']", 'func', self.extract_coaches),
-            ('Top Ws', "td[@data-stat='top_ws']/a/@href", 'func', lambda x: get_reference(x, 'player')),
+            ('Season', "th[@data-stat='season']/a"),
+            ('League', "td[@data-stat='lg_id']/a"),
+            ('W', "td[@data-stat='wins']"),
+            ('L', "td[@data-stat='losses']"),
+            ('W/L%', "td[@data-stat='win_loss_pct']"),
+            ('Finish', "td[@data-stat='rank_team']"),
+            ('SRS', "td[@data-stat='srs']"),
+            ('Pace', "td[@data-stat='pace']"),
+            ('Rel Pace', "td[@data-stat='pace_rel']"),
+            ('ORtg', "td[@data-stat='off_rtg']"),
+            ('Rel ORtg', "td[@data-stat='off_rtg_rel']"),
+            ('DRtg', "td[@data-stat='def_rtg']"),
+            ('Rel DRtg', "td[@data-stat='def_rtg_rel']"),
+            ('Playoffs', "td[@data-stat='rank_team_playoffs']"),
+            ('Coaches', "td[@data-stat='coaches']", self.extract_coaches),
+            ('Top Ws', "td[@data-stat='top_ws']/a/@href", lambda x: get_reference(x, 'player')),
         ]
 
 class HonorsRow(Row):
@@ -46,9 +46,9 @@ class HonorsRow(Row):
     @property
     def columns(self):
         return [
-            ('Type', "caption[@class='poptip']", 'text'),
-            ('Player Name', './/a', 'func', self.extract_players_name),
-            ('Player Reference', './/a', 'func', self.extract_players_reference),
+            ('Type', "caption[@class='poptip']"),
+            ('Player Name', './/a', self.extract_players_name),
+            ('Player Reference', './/a', self.extract_players_reference),
         ]
 
 class FranchiseRow(Row):
@@ -65,17 +65,17 @@ class FranchiseRow(Row):
     @property
     def columns(self):
         return [
-            ('Franchise', "th[@data-stat='franch_name' or @data-stat='team_name']", 'text'),
-            ('League', "td[@data-stat='lg_id']", 'text'),
-            ('From', "td[@data-stat='year_min']", 'text'),
-            ('To', "td[@data-stat='year_max']", 'text'),
-            ('Years', "td[@data-stat='years']", 'text'),
-            ('G', "td[@data-stat='g']", 'text'),
-            ('W', "td[@data-stat='wins']", 'text'),
-            ('L', "td[@data-stat='losses']", 'text'),
-            ('W/L%', "td[@data-stat='win_loss_pct']", 'text'),
-            ('Playoffs', "td[@data-stat='years_playoffs']", 'text'),
-            ('Div', "td[@data-stat='years_playoffs']", 'years_division_champion'),
-            ('Conf', "td[@data-stat='years_playoffs']", 'years_conference_champion'),
-            ('Champ', "td[@data-stat='years_playoffs']", 'years_league_champion'),
+            ('Franchise', "th[@data-stat='franch_name' or @data-stat='team_name']"),
+            ('League', "td[@data-stat='lg_id']"),
+            ('From', "td[@data-stat='year_min']"),
+            ('To', "td[@data-stat='year_max']"),
+            ('Years', "td[@data-stat='years']"),
+            ('G', "td[@data-stat='g']"),
+            ('W', "td[@data-stat='wins']"),
+            ('L', "td[@data-stat='losses']"),
+            ('W/L%', "td[@data-stat='win_loss_pct']"),
+            ('Playoffs', "td[@data-stat='years_playoffs']"),
+            ('Div', "td[@data-stat='years_division_champion']"),
+            ('Conf', "td[@data-stat='years_conference_champion']"),
+            ('Champ', "td[@data-stat='years_league_champion']"),
         ]

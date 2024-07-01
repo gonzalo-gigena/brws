@@ -6,15 +6,14 @@ class Row:
         for column in self.columns:
             name = column[0]
             query = column[1]
-            type_ = column[2]
 
-            if type_ == 'text':
+            if len(column) == 2:
                 data[name] = self._get_text(query)
-            elif type_ == 'get':
-                attr = column[3]
+            elif type(column[2]) == str:
+                attr = column[2]
                 data[name] = self._get_attribute(query, attr)
-            elif type_ == 'func':
-                func = column[3]
+            elif callable(column[2]):
+                func = column[2]
                 data[name] = self._apply_func(query, func)
 
         return data
@@ -55,16 +54,16 @@ class ScheduleRow(Row):
     @property
     def columns(self):
         return [
-            ('Date', "th[@data-stat='date_game']/a/@href", 'func', get_date),
-            ('Start (ET)', "td[@data-stat='game_start_time']", 'text'),
-            ('Visitor', "td[@data-stat='visitor_team_name']/a/@href", 'func', get_reference),
-            ('Visitor PTS', "td[@data-stat='visitor_pts']", 'text'),
-            ('Home', "td[@data-stat='home_team_name']/a/@href", 'func', get_reference),
-            ('Home PTS', "td[@data-stat='home_pts']", 'text'),
-            ('Game Reference', "td[@data-stat='box_score_text']/a/@href", 'func', get_reference),
-            ('OT', "td[@data-stat='overtimes']", 'text'),
-            ('Attendance', "td[@data-stat='attendance']", 'text'),
-            ('Arena', "td[@data-stat='arena_name']", 'text'),
+            ('Date', "th[@data-stat='date_game']/a/@href", get_date),
+            ('Start (ET)', "td[@data-stat='game_start_time']"),
+            ('Visitor', "td[@data-stat='visitor_team_name']/a/@href", get_reference),
+            ('Visitor PTS', "td[@data-stat='visitor_pts']"),
+            ('Home', "td[@data-stat='home_team_name']/a/@href", get_reference),
+            ('Home PTS', "td[@data-stat='home_pts']"),
+            ('Game Reference', "td[@data-stat='box_score_text']/a/@href", get_reference),
+            ('OT', "td[@data-stat='overtimes']"),
+            ('Attendance', "td[@data-stat='attendance']"),
+            ('Arena', "td[@data-stat='arena_name']"),
         ]
 
 class LeadersRow(Row):
@@ -74,9 +73,9 @@ class LeadersRow(Row):
     @property
     def columns(self):
         return [
-            ('Type', "caption[@class='poptip']", 'text'),
-            ('Player Name', "tr[@class='first_place']/td[@class='who']/a", 'text'),
-            ('Player Name', "tr[@class='first_place']/td[@class='who']/a", 'text'),
-            ('Player Reference', "tr[@class='first_place']/td[@class='who']/a/@href", 'func', lambda x : get_reference(x, 'player')),
-            ('Value', "tr[@class='first_place']/td[@class='value']", 'text'),
+            ('Type', "caption[@class='poptip']"),
+            ('Player Name', "tr[@class='first_place']/td[@class='who']/a"),
+            ('Player Name', "tr[@class='first_place']/td[@class='who']/a"),
+            ('Player Reference', "tr[@class='first_place']/td[@class='who']/a/@href", lambda x : get_reference(x, 'player')),
+            ('Value', "tr[@class='first_place']/td[@class='value']"),
         ]
