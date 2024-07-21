@@ -48,6 +48,9 @@ def get_yesterdays_games(season_end_year):
     month_name = yesterdays_date.strftime('%B').lower()
     this_month_schedule = get_schedule(month_name, season_end_year)
 
+    if not len(this_month_schedule):
+        return this_month_schedule, yesterdays_date
+
     yesterdays_date = yesterdays_date.strftime('%Y-%m-%d')
     yesterdays_games = this_month_schedule[
         this_month_schedule['Date'] == yesterdays_date

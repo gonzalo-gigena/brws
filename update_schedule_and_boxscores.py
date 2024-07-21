@@ -32,7 +32,7 @@ def get_schedule_and_boxscores(season_end_year):
 
     games, yesterdays_date = get_yesterdays_games(season_end_year)
 
-    if len(games) == 0:
+    if not len(games):
         return
 
     df_playoffs = get_playoffs_by_year(season_end_year)
