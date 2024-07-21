@@ -1,6 +1,6 @@
 import pandas as pd
 
-from action_utils import LEAGUE, PATH, SEASON, SEASON_END_YEAR, get_playoffs_by_year, get_yesterdays_games
+from action_utils import LEAGUE, PATH, SEASON, SEASON_END_YEAR, get_playoffs_by_year, get_yesterdays_games, read_csv_or_create
 from brws.endpoints.Boxscores.Stats import Stats
 
 def new_schedule_row(row, yesterdays_date, game_reference, score, playoffs, series):
@@ -38,8 +38,8 @@ def get_schedule_and_boxscores(season_end_year):
     df_playoffs = get_playoffs_by_year(season_end_year)
     playoffs_games = set(df_playoffs['Game Reference'].values)
 
-    games_basic = pd.read_csv(basic_file_path)
-    games_advanced = pd.read_csv(advanced_file_path)
+    games_basic = read_csv_or_create(basic_file_path)
+    games_advanced = read_csv_or_create(advanced_file_path)
 
     schedule = pd.read_csv(schedule_file_path)
     schedule_rows = []

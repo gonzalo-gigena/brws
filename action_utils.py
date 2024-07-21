@@ -1,16 +1,24 @@
+import os
 import pandas as pd
 import requests
 
+from datetime import datetime
 from brws.endpoints.League.ScheduleByMonth import ScheduleByMonth
 from brws.endpoints.Playoffs.Summary import Summary
 from brws.endpoints.Playoffs.Tables import SummaryTables
 from brws.endpoints.types_ import Leagues
 
 
-SEASON_END_YEAR = 2024
+SEASON_END_YEAR = datetime.now().year if datetime.now().month <= 9 else datetime.now().year - 1 
 PATH = './nba'
 LEAGUE = Leagues.NATIONAL_BASKETBALL_ASSOCIATION
 SEASON = f'{SEASON_END_YEAR - 1}-{SEASON_END_YEAR}'
+
+def read_csv_or_create(file_path):
+    if not os.path.isfile(file_path):
+        # If it doesn't exist, create an empty DataFrame and save it as a CSV
+        df = pd.DataFrame()  # You can also specify columns if needed
+    return pd.read_csv(file_path)
 
 def get_playoffs_by_year(season_end_year):
     try:
