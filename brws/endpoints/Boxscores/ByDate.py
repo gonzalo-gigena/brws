@@ -1,33 +1,32 @@
 import pandas as pd
 
 from brws.endpoints.Boxscores.Rows import ByDateRow
-from brws.library.response import Responsev2
 from brws.library.endpoint import Endpoint
+from brws.library.rawHtmlResponse import RawHtmlResponsev2
 
 
-class ByDateResponse(Responsev2):
-    def process_data(self, **kwargs):
-        games_div = self._find_elements("//div[contains(@class, 'game_summary')]")
+class ByDateResponse(RawHtmlResponsev2):
+  def process_data(self, **kwargs):
+    games_div = self._find_elements("//div[contains(@class, 'game_summary')]")
 
-        rows = []
-        for div in games_div:
-            table_element = div.xpath(".//table[@class='teams']")[0]
-            rows.append(ByDateRow(table_element).to_dict())
+    rows = []
+    for div in games_div:
+      table_element = div.xpath(".//table[@class='teams']")[0]
+      rows.append(ByDateRow(table_element).to_dict())
 
-        print(pd.DataFrame(rows))
+    print(pd.DataFrame(rows))
 
-        return pd.DataFrame(rows)
+    return pd.DataFrame(rows)
 
 
 class ByDate(Endpoint):
+  def __init__(self, day, month, year, **kwargs):
+    self._check_date(day, month, year)
 
-    def __init__(self, day, month, year, **kwargs):
-        self._check_date(day, month, year)
+    super().__init__(
+        f'boxscores/?month={month}&day={day}&year={year}',
+        kwargs.get('output', self._calling_directory()),
+        response=ByDateResponse,
+    )
 
-        super().__init__(
-            f'boxscores/?month={month}&day={day}&year={year}',
-            kwargs.get('output', self._calling_directory()),
-            response = ByDateResponse
-        )
-
-        self.get_request(**kwargs)
+    self.get_request(**kwargs)

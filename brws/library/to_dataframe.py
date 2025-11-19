@@ -1,46 +1,48 @@
 from io import StringIO
+
 import pandas as pd
 
+
 def convert_to_df(table, extract_links=None, columns=None, remove_headers=[]):
-    for element, attrs in remove_headers:
-        remove_elements(table, element, attrs)
+  for element, attrs in remove_headers:
+    remove_elements(table, element, attrs)
 
-    table_str = str(table)
-    table_io = StringIO(table_str)
-    df = pd.read_html(table_io, extract_links=extract_links)[0]
+  table_str = str(table)
+  table_io = StringIO(table_str)
+  df = pd.read_html(table_io, extract_links=extract_links)[0]
 
-    if columns:
-        df.columns = columns
+  if columns:
+    df.columns = columns
 
-    return df
+  return df
 
 
 def set_rank_as_index(df):
-    if 'Rk' in df.columns:
-        df.set_index('Rk', inplace=True)
+  if 'Rk' in df.columns:
+    df.set_index('Rk', inplace=True)
 
 
 def get_columns(table):
-    columns = []
-    elements = table.find_all('th', attrs={'scope': 'col'})
-    for elem in elements:
-        column = elem.text
-        columns.append(column)
-    return columns
+  columns = []
+  elements = table.find_all('th', attrs={'scope': 'col'})
+  for elem in elements:
+    column = elem.text
+    columns.append(column)
+  return columns
 
 
 def remove_elements(table, tag, attrs=None):
-    elements = table.find_all(tag, attrs=attrs)
-    for elem in elements:
-        elem.decompose()
+  elements = table.find_all(tag, attrs=attrs)
+  for elem in elements:
+    elem.decompose()
 
 
 def remove_comments(content):
-    # Some tables are inside comments
-    new_content = content.decode('utf-8')  # Decode assuming it's a byte string
-    words_to_remove = ['<!--', '-->']
+  # Some tables are inside comments
+  new_content = content.decode('utf-8')  # Decode assuming it's a byte string
+  words_to_remove = ['<!--', '-->']
 
-    for word in words_to_remove:
-        new_content = new_content.replace(word, '')
+  for word in words_to_remove:
+    new_content = new_content.replace(word, '')
 
-    return new_content
+  return new_content

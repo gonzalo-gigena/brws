@@ -1,10 +1,9 @@
 from brws.endpoints.League.Tables import PlayerStatsTables
 from brws.library.constants import REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
-from brws.library.response import Response
+from brws.library.rawHtmlResponse import RawHtmlResponse
 from brws.library.to_dataframe import convert_to_df
 from brws.library.utils import get_reference
-
 
 PLAYER_STATS_TABLE_ID_TO_URL = {
     PlayerStatsTables.TOTALS.value: 'totals',
@@ -14,44 +13,47 @@ PLAYER_STATS_TABLE_ID_TO_URL = {
     PlayerStatsTables.ADVANCED.value: 'advanced',
     PlayerStatsTables.PLAY_BY_PLAY.value: 'play-by-play',
     PlayerStatsTables.SHOOTING.value: 'shooting',
-    PlayerStatsTables.ADJUSTED_SHOOTING.value: 'adj_shooting'
+    PlayerStatsTables.ADJUSTED_SHOOTING.value: 'adj_shooting',
 }
 
-class PlayerStatsReponse(Response):
-    def process_data(self, **kwargs):
-        table_id = kwargs['table']
-        table_element = self._find_element('table', {'id': table_id})
 
-        df = convert_to_df(
-            table_element,
-            extract_links='body',
-            remove_headers=REMOVE_DEFAULT
+class PlayerStatsReponse(RawHtmlResponse):
+  def process_data(self, **kwargs):
+    table_id = kwargs['table']
+    table_element = self._find_element('table', {'id': table_id})
+
+    df = convert_to_df(
+        table_element, extract_links='body', remove_headers=REMOVE_DEFAULT
+    )
+    unnamed_columns = df.columns[df.columns.str.startswith('Unnamed')]
+    df.drop(columns=unnamed_columns, inplace=True)
+
+    for column in df.columns:
+      if column == 'Player':
+        df['Player Reference'] = df['Player'].apply(
+            lambda x: get_reference(x[1], 'player')
         )
-        unnamed_columns = df.columns[df.columns.str.startswith('Unnamed')]
-        df.drop(columns=unnamed_columns, inplace=True)
+      if column == 'Tm':
+        df['Tm'] = df['Tm'].apply(
+            lambda x: get_reference(x[1]) if x[1] is not None else x[0]
+        )
+      else:
+        df[column] = df[column].apply(lambda x: x[0])
 
-        for column in df.columns:
-            if column == 'Player':
-                df['Player Reference'] = df['Player'].apply(lambda x: get_reference(x[1], 'player'))
-            if column == 'Tm':
-                df['Tm'] = df['Tm'].apply(lambda x: get_reference(x[1]) if x[1] != None else x[0])
-            else:
-                df[column] = df[column].apply(lambda x: x[0])
+    return df
 
-        return df
 
 class PlayerStats(Endpoint):
+  def __init__(self, league, season_end_year, table_id, **kwargs):
+    self._check_league(league, season_end_year)
+    self._check_table(table_id, PlayerStatsTables)
 
-    def __init__(self, league, season_end_year, table_id, **kwargs):
-        self._check_league(league, season_end_year)
-        self._check_table(table_id, PlayerStatsTables)
+    table_url = PLAYER_STATS_TABLE_ID_TO_URL[table_id.value]
+    super().__init__(
+        f'leagues/{league}_{season_end_year}_{table_url}.html',
+        kwargs.get('output', self._calling_directory()),
+        table=table_id,
+        response=PlayerStatsReponse,
+    )
 
-        table_url = PLAYER_STATS_TABLE_ID_TO_URL[table_id.value]
-        super().__init__(
-            f'leagues/{league}_{season_end_year}_{table_url}.html',
-            kwargs.get('output', self._calling_directory()),
-            table = table_id,
-            response = PlayerStatsReponse
-        )
-
-        self.get_request(**kwargs)
+    self.get_request(**kwargs)

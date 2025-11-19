@@ -22,7 +22,7 @@ COACHES_COL = [
     'Playoffs Career G',
     'Playoffs Career w',
     'Playoffs Career L',
-    'Coach Reference'
+    'Coach Reference',
 ]
 
 INDEX_COL = [
@@ -34,15 +34,10 @@ INDEX_COL = [
     'Points',
     'Rebounds',
     'Assists',
-    'Win Shares'
+    'Win Shares',
 ]
 
-LEADERS_COL = [
-    'Type',
-    'Player Name',
-    'Player Reference',
-    'Value'
-]
+LEADERS_COL = ['Type', 'Player Name', 'Player Reference', 'Value']
 
 ROOKIES_COL = [
     'Rk',
@@ -75,7 +70,7 @@ ROOKIES_COL = [
     'PER GAME AST',
     'PER GAME STL',
     'PER GAME BLK',
-    'Player Reference'
+    'Player Reference',
 ]
 
 SCHEDULE_BY_MONTH_COL = [
@@ -88,5 +83,5 @@ SCHEDULE_BY_MONTH_COL = [
     'Game Reference',
     'OT',
     'Attendance',
-    'Arena'
+    'Arena',
 ]

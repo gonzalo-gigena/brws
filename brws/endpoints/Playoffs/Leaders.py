@@ -1,32 +1,33 @@
 import pandas as pd
 
 from brws.endpoints.Playoffs.Tables import PlayoffsTables
-from brws.library.Row import LeadersRow
-from brws.library.response import Responsev2
 from brws.library.endpoint import Endpoint
+from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.Row import LeadersRow
 
-class LeadersResponse(Responsev2):
-    def process_data(self, **kwargs):
-        table_id = kwargs['table']
-        div_element = self._find_elements(f"//div[@id='{table_id}']")[0]
-        table_elements = div_element.xpath(".//table[@class='columns']")
 
-        rows = []
-        for table_element in table_elements:
-            rows.append(LeadersRow(table_element).to_dict())
+class LeadersResponse(RawHtmlResponsev2):
+  def process_data(self, **kwargs):
+    table_id = kwargs['table']
+    div_element = self._find_elements(f"//div[@id='{table_id}']")[0]
+    table_elements = div_element.xpath(".//table[@class='columns']")
 
-        return pd.DataFrame(rows)
+    rows = []
+    for table_element in table_elements:
+      rows.append(LeadersRow(table_element).to_dict())
+
+    return pd.DataFrame(rows)
+
 
 class Leaders(Endpoint):
+  def __init__(self, league, season_end_year, **kwargs):
+    self._check_league(league, season_end_year)
 
-    def __init__(self, league, season_end_year, **kwargs):
-        self._check_league(league, season_end_year)
+    super().__init__(
+        f'playoffs/{league}_{season_end_year}_leaders.html',
+        kwargs.get('output', self._calling_directory()),
+        response=LeadersResponse,
+        table=PlayoffsTables.LEADERS,
+    )
 
-        super().__init__(
-            f'playoffs/{league}_{season_end_year}_leaders.html',
-            kwargs.get('output', self._calling_directory()),
-            response = LeadersResponse,
-            table = PlayoffsTables.LEADERS
-        )
-
-        self.get_request(**kwargs)
+    self.get_request(**kwargs)
