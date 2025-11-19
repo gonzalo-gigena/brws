@@ -1,4 +1,5 @@
-from typing import Any, Optional, Type
+from copy import deepcopy
+from typing import Any, Dict, Optional, Type
 
 import requests
 
@@ -6,9 +7,12 @@ from brws.library.rawHtmlResponse import RawHtmlResponse
 from brws.library.storage import Storage
 from brws.library.to_dataframe import remove_comments
 
+Response = RawHtmlResponse
+
 
 class HTTP:
   __BASE_URL = 'https://www.basketball-reference.com/'
+  __DEFAULT_TIMEOUT = 10
   _data: Any = None
 
   def __init__(
@@ -26,12 +30,25 @@ class HTTP:
     self._response: Optional[Response] = None
     self._table: Optional[str] = kwargs.get('table')
     self._tables: Optional[Any] = kwargs.get('tables')
+    self._request_options: Dict[str, Any] = self._build_request_options(
+        kwargs.get('request_options')
+    )
 
   def fetched(self) -> bool:
     return self._fetched
 
+  def _build_request_options(
+      self, user_options: Optional[Dict[str, Any]]
+  ) -> Dict[str, Any]:
+    default_options: Dict[str, Any] = {'timeout': self.__DEFAULT_TIMEOUT}
+    if not user_options:
+      return default_options
+    merged = deepcopy(default_options)
+    merged.update(user_options)
+    return merged
+
   def _get_request(self, save: bool) -> str:
-    response = requests.get(url=self._url, timeout=10)
+    response = requests.get(url=self._url, **self._request_options)
     response.raise_for_status()
     content: str = remove_comments(response.content)
     if save:

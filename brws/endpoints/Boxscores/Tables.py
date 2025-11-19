@@ -1,7 +1,7 @@
-from brws.library.base_enum import CustomEnum
+from brws.types_ import Table
 
 
-class StatsTables(CustomEnum):
+class StatsTables(Table):
   LINE_SCORE = 'line_score'
   FOUR_FACTORS = 'four_factors'
   BASIC = 'basic'

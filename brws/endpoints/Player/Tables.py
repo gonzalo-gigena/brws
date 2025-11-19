@@ -1,7 +1,7 @@
-from brws.library.base_enum import CustomEnum
+from brws.types_ import Table
 
 
-class PlayersTable(CustomEnum):
+class PlayersTable(Table):
   PER_GAME = 'per_game'
   PER_GAME_PLAYOFFS = 'playoffs_per_game'
   HIGHLIGHTS = 'stathead_insights'

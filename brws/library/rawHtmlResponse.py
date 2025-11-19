@@ -9,19 +9,20 @@ class RawHtmlResponse:
   def __init__(self, content, endpoint):
     self._content = content
     self._endpoint = endpoint
+    self._soup = BeautifulSoup(self._content, 'html.parser')
 
   def _find_elements(self, elem_type, attrs):
-    soup = BeautifulSoup(self._content, 'html.parser')
-    elem = soup.find_all(elem_type, attrs=attrs)
+    elem = self._soup.find_all(elem_type, attrs=attrs)
     return elem
 
   def _find_element(self, elem_type, attrs):
-    soup = BeautifulSoup(self._content, 'html.parser')
-    elem = soup.find(elem_type, attrs=attrs)
+    elem = self._soup.find(elem_type, attrs=attrs)
     return elem
 
   def _load_table(self, table_id, extract_links=None):
     table_element = self._find_element('table', {'id': table_id})
+    if table_element is None:
+      raise ValueError(f'Could not find table with id `{table_id}` for {self._endpoint}')
 
     df_table = convert_to_df(
         table_element, extract_links, remove_headers=REMOVE_DEFAULT
@@ -49,10 +50,10 @@ class RawHtmlResponsev2:
   def __init__(self, content, endpoint):
     self._content = content
     self._endpoint = endpoint
+    self._html = lxml.html.fromstring(self._content)
 
   def _find_elements(self, query):
-    html = lxml.html.fromstring(self._content)
-    element = html.xpath(query)
+    element = self._html.xpath(query)
     return element
 
   def _to_string(self, elem):

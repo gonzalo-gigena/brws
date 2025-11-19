@@ -1,12 +1,12 @@
-from brws.library.base_enum import CustomEnum
+from brws.types_ import Table
 
 
-class PlayoffsTables(CustomEnum):
+class PlayoffsTables(Table):
   LEADERS = 'div_leaders'
   SCHEDULE = 'schedule'
 
 
-class SummaryTables(CustomEnum):
+class SummaryTables(Table):
   SERIES = 'all_playoffs'
   PER_GAME = 'per_game-team'
   PER_GAME_OPP = 'per_game-opponent'

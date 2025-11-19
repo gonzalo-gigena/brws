@@ -1,26 +1,26 @@
-from brws.library.base_enum import CustomEnum
+from brws.types_ import Table
 
 
-class TeamTables(CustomEnum):
+class TeamTables(Table):
   Draft = 'draft'
   HEAD_2_HEAD = 'head2head'
   YBYSTATS = 'stats'
 
 
-class TeamYByYStatsTables(CustomEnum):
+class TeamYByYStatsTables(Table):
   TEAM_STATS = 'stats_basic_'
   STATS_PER_GAME = 'stats_per_game_'
   OPPONENT_STATS = 'opp_stats_basic_'
   OPPONENT_STATS_PER_GAME = 'opp_stats_per_game_'
 
 
-class YByYStatsTypes(CustomEnum):
+class YByYStatsTypes(Table):
   BASIC = 'totals'
   RANKS = 'ranks'
   YEAR_OVER_YEAR = 'yr_yr'
 
 
-class StatsTables(CustomEnum):
+class StatsTables(Table):
   ROSTER = 'roster'
   INJURY = 'injuries'
   TEAM_AND_OPPONENT_STATS = 'team_and_opponent'
@@ -43,22 +43,22 @@ class StatsTables(CustomEnum):
   PLAY_BY_PLAY_PLAYOFFS = 'playoffs_pbp'
 
 
-class PeopleTables(CustomEnum):
+class PeopleTables(Table):
   PLAYERS = 'franchise_register'
   COACHES = 'coaches'
   EXECUTIVES = 'executives'
 
 
-class LeadersTable(CustomEnum):
+class LeadersTable(Table):
   SEASON_LEADERS = 'div_leaders'
   CAREER_LEADERS = 'div_leaders'
 
 
-class HonorsTable(CustomEnum):
+class HonorsTable(Table):
   HALL_OF_FAME = 'div_leaderboard'
   ALL_STAR = 'div_leaderboard'
 
 
-class TeamFranchisesTables(CustomEnum):
+class TeamFranchisesTables(Table):
   active = 'teams_active'
   defunct = 'teams_defunct'

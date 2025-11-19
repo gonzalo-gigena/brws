@@ -1,14 +1,14 @@
-from brws.library.base_enum import CustomEnum
+from brws.types_ import Table
 
 
-class LeaguesTables(CustomEnum):
+class LeaguesTables(Table):
   SCHEDULE = 'schedule'
   INDEX = 'stats'
   COACHES = 'coaches'
   LEADERS = 'div_leaders'
 
 
-class PlayerStatsTables(CustomEnum):
+class PlayerStatsTables(Table):
   TOTALS = 'totals_stats'
   PER_GAME = 'per_game_stats'
   PER_36_MIN = 'per_minute_stats'
@@ -19,12 +19,12 @@ class PlayerStatsTables(CustomEnum):
   ADJUSTED_SHOOTING = 'adj-shooting'
 
 
-class RookiesTables(CustomEnum):
+class RookiesTables(Table):
   CAREER = 'rookies'
   ROOKIE_SEASON = 'rookies'
 
 
-class StandingsTables(CustomEnum):
+class StandingsTables(Table):
   EASTERN_DIVISION = 'divs_standings_E'
   WESTERN_DIVISION = 'divs_standings_W'
   DIVISION = 'divs_standings_'

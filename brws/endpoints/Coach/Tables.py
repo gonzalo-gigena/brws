@@ -1,7 +1,7 @@
-from brws.library.base_enum import CustomEnum
+from brws.types_ import Table
 
 
-class CoachTables(CustomEnum):
+class CoachTables(Table):
   RECORD = 'coach-stats'
   AWARDS = 'coach-awards'
   VOTING = 'coach-of-the-year-voting'

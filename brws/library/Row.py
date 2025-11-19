@@ -1,9 +1,27 @@
+from collections.abc import Callable, Sequence
+from typing import Any
+
+# NOTE: HtmlElement is provided by lxml during runtime. We annotate it as Any so
+# typing-aware tooling can still understand the interface without requiring the
+# optional dependency.
+HtmlElement = Any
+
 from brws.library.utils import get_date, get_reference
 
 
+ColumnFunc = Callable[[HtmlElement | Sequence[HtmlElement]], Any]
+ColumnSpec = tuple[str, str] | tuple[str, str, str | ColumnFunc]
+
+
 class Row:
-  def to_dict(self):
-    data = {}
+  html: HtmlElement
+
+  @property
+  def columns(self) -> Sequence[ColumnSpec]:
+    raise NotImplementedError
+
+  def to_dict(self) -> dict[str, Any]:
+    data: dict[str, Any] = {}
     for column in self.columns:
       name = column[0]
       query = column[1]
@@ -19,8 +37,8 @@ class Row:
 
     return data
 
-  def _get_text(self, query):
-    cells = self.html.xpath(query)
+  def _get_text(self, query: str) -> str | None:
+    cells: list[HtmlElement] = self.html.xpath(query)
 
     if len(cells) > 0:
       text = cells[0].text_content()
@@ -29,16 +47,16 @@ class Row:
 
     return None
 
-  def _get_attribute(self, query, attr):
-    cells = self.html.xpath(query)
+  def _get_attribute(self, query: str, attr: str) -> str | None:
+    cells: list[HtmlElement] = self.html.xpath(query)
 
     if len(cells) > 0:
       return cells[0].get(attr)
 
     return None
 
-  def _apply_func(self, query, func):
-    cells = self.html.xpath(query)
+  def _apply_func(self, query: str, func: ColumnFunc) -> Any:
+    cells: list[HtmlElement] = self.html.xpath(query)
 
     # TODO check all updated endpoints, made a change that can break everything
     if len(cells) == 1:
@@ -50,11 +68,11 @@ class Row:
 
 
 class ScheduleRow(Row):
-  def __init__(self, html):
+  def __init__(self, html: HtmlElement):
     self.html = html
 
   @property
-  def columns(self):
+  def columns(self) -> Sequence[ColumnSpec]:
     return [
         ('Date', "th[@data-stat='date_game']/a/@href", get_date),
         ('Start (ET)', "td[@data-stat='game_start_time']"),
@@ -74,11 +92,11 @@ class ScheduleRow(Row):
 
 
 class LeadersRow(Row):
-  def __init__(self, html):
+  def __init__(self, html: HtmlElement):
     self.html = html
 
   @property
-  def columns(self):
+  def columns(self) -> Sequence[ColumnSpec]:
     return [
         ('Type', "caption[@class='poptip']"),
         ('Player Name', "tr[@class='first_place']/td[@class='who']/a"),
