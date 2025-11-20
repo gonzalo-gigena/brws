@@ -5,3 +5,5 @@ REMOVE_DEFAULT = [
     ('tr', {'class': 'over_header thead'}),
     ('tfoot', None),
 ]
+
+CURRENT_SEASON_END = 2026

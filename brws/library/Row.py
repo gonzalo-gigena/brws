@@ -1,12 +1,12 @@
 from collections.abc import Callable, Sequence
 from typing import Any
 
+from brws.library.utils import get_date, get_reference
+
 # NOTE: HtmlElement is provided by lxml during runtime. We annotate it as Any so
 # typing-aware tooling can still understand the interface without requiring the
 # optional dependency.
 HtmlElement = Any
-
-from brws.library.utils import get_date, get_reference
 
 
 ColumnFunc = Callable[[HtmlElement | Sequence[HtmlElement]], Any]

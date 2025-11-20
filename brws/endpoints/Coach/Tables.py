@@ -1,4 +1,4 @@
-from brws.types_ import Table
+from brws.endpoints.types_ import Table
 
 
 class CoachTables(Table):

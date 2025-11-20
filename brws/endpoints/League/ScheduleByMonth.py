@@ -9,7 +9,7 @@ from brws.library.Row import ScheduleRow
 class ScheduleByMonthResponse(RawHtmlResponsev2):
   def get_months(self):
     months = self._find_elements("//div[@class='filter']//a/text()")
-    return [month.lower() for month in months]
+    return ['-'.join(month.lower().split(' ')) for month in months]
 
   def process_data(self, **kwargs):
     rows = []

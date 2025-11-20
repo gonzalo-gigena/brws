@@ -50,6 +50,7 @@ class RawHtmlResponsev2:
   def __init__(self, content, endpoint):
     self._content = content
     self._endpoint = endpoint
+    # TODO if the payload is not processed it throws an error
     self._html = lxml.html.fromstring(self._content)
 
   def _find_elements(self, query):

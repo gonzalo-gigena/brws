@@ -7,8 +7,6 @@ from brws.library.rawHtmlResponse import RawHtmlResponse
 from brws.library.storage import Storage
 from brws.library.to_dataframe import remove_comments
 
-Response = RawHtmlResponse
-
 
 class HTTP:
   __BASE_URL = 'https://www.basketball-reference.com/'
@@ -26,8 +24,8 @@ class HTTP:
     self._storage: Storage = Storage(self._endpoint.lower(), output)
     self._fetched: bool = False
     self._extract_links: Optional[str] = kwargs.get('extract_links')
-    self._response_cls: Type[Response] = kwargs.get('response', Response)
-    self._response: Optional[Response] = None
+    self._response_cls: Type[RawHtmlResponse] = kwargs.get('response', RawHtmlResponse)
+    self._response: Optional[RawHtmlResponse] = None
     self._table: Optional[str] = kwargs.get('table')
     self._tables: Optional[Any] = kwargs.get('tables')
     self._request_options: Dict[str, Any] = self._build_request_options(
@@ -59,8 +57,8 @@ class HTTP:
   def _load_request(self) -> str:
     return self._storage.get(self._url)
 
-  def _send_request(self, save: bool, rewrite: bool) -> None:
-    if rewrite:
+  def _send_request(self, save: bool) -> None:
+    if save:
       content = self._get_request(save)
     else:
       content = self._load_request()
@@ -75,7 +73,6 @@ class HTTP:
   def get_request(self, **kwargs: Any) -> None:
     process: bool = kwargs.get('process', False)
     save: bool = kwargs.get('save', True)
-    rewrite: bool = kwargs.get('rewrite', False)
-    self._send_request(save, rewrite)
+    self._send_request(save)
     if process:
       self.process_raw_html()

@@ -35,8 +35,9 @@ class SummaryResponse(RawHtmlResponsev2):
     data = {}
     tables = kwargs['tables']
     for table_id in tables:
-      table_element = self._find_elements(self._table_query(table_id))[0]
+      # TODO implementation for the other tables
       if table_id == SummaryTables.SERIES:
+        table_element = self._find_elements(self._table_query(table_id))[0]
         data[table_id] = self.__get_series(table_element)
         continue
       """
@@ -49,7 +50,7 @@ class SummaryResponse(RawHtmlResponsev2):
                 df = pd.DataFrame(data=rows)
                 data[table_id] = df
             """
-    return data
+    return data[SummaryTables.SERIES]
 
 
 class Summary(Endpoint):
