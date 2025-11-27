@@ -1,52 +1,8 @@
 import lxml.html
-from bs4 import BeautifulSoup
-
-from brws.library.constants import REMOVE_DEFAULT
-from brws.library.to_dataframe import convert_to_df
+import pandas as pd
 
 
 class RawHtmlResponse:
-  def __init__(self, content, endpoint):
-    self._content = content
-    self._endpoint = endpoint
-    self._soup = BeautifulSoup(self._content, 'html.parser')
-
-  def _find_elements(self, elem_type, attrs):
-    elem = self._soup.find_all(elem_type, attrs=attrs)
-    return elem
-
-  def _find_element(self, elem_type, attrs):
-    elem = self._soup.find(elem_type, attrs=attrs)
-    return elem
-
-  def _load_table(self, table_id, extract_links=None):
-    table_element = self._find_element('table', {'id': table_id})
-    if table_element is None:
-      raise ValueError(f'Could not find table with id `{table_id}` for {self._endpoint}')
-
-    df_table = convert_to_df(
-        table_element, extract_links, remove_headers=REMOVE_DEFAULT
-    )
-    return df_table
-
-  def _load_tables(self, tables):
-    data = {}
-    for table_id in tables:
-      try:
-        df_table = self._load_table(table_id)
-        data[table_id.value] = df_table
-      except Exception as e:
-        # Handle specific exceptions if needed
-        print(f'Error loading table {table_id.value}: {e}')
-    return data
-
-  def process_data(self, **kwargs):
-    raise NotImplementedError(
-        'process_data method must be implemented in the subclass'
-    )
-
-
-class RawHtmlResponsev2:
   def __init__(self, content, endpoint):
     self._content = content
     self._endpoint = endpoint
@@ -78,3 +34,44 @@ class RawHtmlResponsev2:
     raise NotImplementedError(
         'process_data method must be implemented in the subclass'
     )
+
+
+class RawHtmlResponseSingleTable(RawHtmlResponse):
+  """
+  Sublass needs to define ROW in order to function
+  """
+
+  def process_data(self, **kwargs):
+    rows = []
+    table_id = kwargs['table']
+
+    table_element = self._find_elements(self._table_query(table_id))[0]
+    trs = table_element.xpath(self._exclude_rows_query())
+    for tr in trs:
+      rows.append(self.rowClass(tr).to_dict())
+
+    return pd.DataFrame(data=rows)
+
+
+class RawHtmlResponseMultiTable(RawHtmlResponse):
+  """
+  Sublass needs to define TABLE_IDS_TO_ROW in order to function
+  """
+
+  def process_data(self, **kwargs):
+    print('hola')
+    data = {}
+    tables = kwargs['tables']
+
+    for table_id in tables:
+      rows = []
+      table_element = self._find_elements(self._table_query(table_id))[0]
+
+      trs = table_element.xpath(self._rows_query())
+      row = self.rowClasses.get(table_id)
+      for tr in trs:
+        rows.append(row(tr).to_dict())
+
+      data[table_id] = pd.DataFrame(data=rows)
+
+    return data

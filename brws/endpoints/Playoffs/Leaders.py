@@ -2,11 +2,11 @@ import pandas as pd
 
 from brws.endpoints.Playoffs.Tables import PlayoffsTables
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponse
 from brws.library.Row import LeadersRow
 
 
-class LeadersResponse(RawHtmlResponsev2):
+class LeadersResponse(RawHtmlResponse):
   def process_data(self, **kwargs):
     table_id = kwargs['table']
     div_element = self._find_elements(f"//div[@id='{table_id}']")[0]

@@ -7,7 +7,7 @@ class PBPResponse(RawHtmlResponse):
   def process_data(self, **kwargs):
     table_id = kwargs['table']
     try:
-      table_element = self._find_elements('table', {'id': table_id})
+      table_element = self._table_query(table_id)
       data = table_element
     except AttributeError as e:
       print(e)

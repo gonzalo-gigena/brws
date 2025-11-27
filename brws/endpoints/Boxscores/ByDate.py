@@ -2,10 +2,10 @@ import pandas as pd
 
 from brws.endpoints.Boxscores.Rows import ByDateRow
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponse
 
 
-class ByDateResponse(RawHtmlResponsev2):
+class ByDateResponse(RawHtmlResponse):
   def process_data(self, **kwargs):
     games_div = self._find_elements("//div[contains(@class, 'game_summary')]")
 
@@ -13,8 +13,6 @@ class ByDateResponse(RawHtmlResponsev2):
     for div in games_div:
       table_element = div.xpath(".//table[@class='teams']")[0]
       rows.append(ByDateRow(table_element).to_dict())
-
-    print(pd.DataFrame(rows))
 
     return pd.DataFrame(rows)
 

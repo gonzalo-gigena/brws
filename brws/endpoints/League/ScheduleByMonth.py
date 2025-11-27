@@ -1,26 +1,15 @@
-import pandas as pd
-
 from brws.endpoints.League.Tables import LeaguesTables
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponseSingleTable
 from brws.library.Row import ScheduleRow
 
 
-class ScheduleByMonthResponse(RawHtmlResponsev2):
+class ScheduleByMonthResponse(RawHtmlResponseSingleTable):
+  rowClass = ScheduleRow
+
   def get_months(self):
     months = self._find_elements("//div[@class='filter']//a/text()")
     return ['-'.join(month.lower().split(' ')) for month in months]
-
-  def process_data(self, **kwargs):
-    rows = []
-    table_id = kwargs['table']
-
-    table_element = self._find_elements(self._table_query(table_id))[0]
-    trs = table_element.xpath(self._exclude_rows_query())
-    for tr in trs:
-      rows.append(ScheduleRow(tr).to_dict())
-
-    return pd.DataFrame(data=rows)
 
 
 class ScheduleByMonth(Endpoint):

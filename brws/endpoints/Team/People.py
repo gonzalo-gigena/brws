@@ -9,6 +9,8 @@ PEOPLE_TABLE_ID_TO_URL = {
     PeopleTables.EXECUTIVES.value: 'executives',
 }
 
+# TODO update to match the other endppints
+
 
 class PeopleResponse(RawHtmlResponse):
   def process_data(self, **kwargs):

@@ -1,9 +1,6 @@
 from brws.endpoints.League.Tables import PlayerStatsTables
-from brws.library.constants import REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponse
-from brws.library.to_dataframe import convert_to_df
-from brws.library.utils import get_reference
+from brws.library.rawHtmlResponse import RawHtmlResponseMultiTable
 
 PLAYER_STATS_TABLE_ID_TO_URL = {
     PlayerStatsTables.TOTALS.value: 'totals',
@@ -17,30 +14,9 @@ PLAYER_STATS_TABLE_ID_TO_URL = {
 }
 
 
-class PlayerStatsReponse(RawHtmlResponse):
-  def process_data(self, **kwargs):
-    table_id = kwargs['table']
-    table_element = self._find_element('table', {'id': table_id})
-
-    df = convert_to_df(
-        table_element, extract_links='body', remove_headers=REMOVE_DEFAULT
-    )
-    unnamed_columns = df.columns[df.columns.str.startswith('Unnamed')]
-    df.drop(columns=unnamed_columns, inplace=True)
-
-    for column in df.columns:
-      if column == 'Player':
-        df['Player Reference'] = df['Player'].apply(
-            lambda x: get_reference(x[1], 'player')
-        )
-      if column == 'Tm':
-        df['Tm'] = df['Tm'].apply(
-            lambda x: get_reference(x[1]) if x[1] is not None else x[0]
-        )
-      else:
-        df[column] = df[column].apply(lambda x: x[0])
-
-    return df
+class PlayerStatsReponse(RawHtmlResponseMultiTable):
+  # TODO complete
+  rowClasses = {}
 
 
 class PlayerStats(Endpoint):

@@ -119,3 +119,155 @@ class RookiesRow(Row):
         ('STL PG', "td[@data-stat='stl_per_g']"),
         ('BLK PG', "td[@data-stat='blk_per_g']"),
     ]
+
+
+class EasternConferenceRow(Row):
+  def __init__(self, html):
+    self.html = html
+
+  @property
+  def columns(self):
+    return [
+        ('Eastern Conference', "td[@data-stat='team_name']"),
+        ('Wins', "td[@data-stat='wins']"),
+        ('Losses', "td[@data-stat='losses']"),
+        ('Win-Loss Percentage', "td[@data-stat='win_loss_pct']"),
+        ('GB', "td[@data-stat='gb']"),
+        ('Points Per Game', "td[@data-stat='pts_per_g']"),
+        ('Opponent Points Per Game', "td[@data-stat='opp_pts_per_g']"),
+        ('Simple Rating System', "td[@data-stat='srs']")
+    ]
+
+
+class WestConferenceRow(Row):
+  def __init__(self, html):
+    self.html = html
+
+  @property
+  def columns(self):
+    return [
+        ('Western Conference', "td[@data-stat='team_name']"),
+        ('Wins', "td[@data-stat='wins']"),
+        ('Losses', "td[@data-stat='losses']"),
+        ('Win-Loss Percentage', "td[@data-stat='win_loss_pct']"),
+        ('GB', "td[@data-stat='gb']"),
+        ('Points Per Game', "td[@data-stat='pts_per_g']"),
+        ('Opponent Points Per Game', "td[@data-stat='opp_pts_per_g']"),
+        ('Simple Rating System', "td[@data-stat='srs']"),
+    ]
+
+
+class EasternDivisionRow(Row):
+  def __init__(self, html):
+    self.html = html
+
+  @property
+  def columns(self):
+    return [
+        ('Eastern Conference', "td[@data-stat='team_name']"),
+        ('Wins', "td[@data-stat='wins']"),
+        ('Losses', "td[@data-stat='losses']"),
+        ('Win-Loss Percentage', "td[@data-stat='win_loss_pct']"),
+        ('GB', "td[@data-stat='gb']"),
+        ('Points Per Game', "td[@data-stat='pts_per_g']"),
+        ('Opponent Points Per Game', "td[@data-stat='opp_pts_per_g']"),
+        ('Simple Rating System', "td[@data-stat='srs']"),
+    ]
+
+
+class WestDivisionRow(Row):
+  def __init__(self, html):
+    self.html = html
+
+  @property
+  def columns(self):
+    return [
+        ('Western Conference', "td[@data-stat='team_name']"),
+        ('Wins', "td[@data-stat='wins']"),
+        ('Losses', "td[@data-stat='losses']"),
+        ('Win-Loss Percentage', "td[@data-stat='win_loss_pct']"),
+        ('GB', "td[@data-stat='gb']"),
+        ('Points Per Game', "td[@data-stat='pts_per_g']"),
+        ('Opponent Points Per Game', "td[@data-stat='opp_pts_per_g']"),
+        ('Simple Rating System', "td[@data-stat='srs']"),
+    ]
+
+
+class ExpandedStandingsRow(Row):
+  def __init__(self, html):
+    self.html = html
+
+  @property
+  def columns(self):
+    return [
+        ('Rk', "td[@data-stat='ranker']"),
+        ('Team', "td[@data-stat='team_name']"),
+        ('Overall', "td[@data-stat='Overall']"),
+        ('Home', "td[@data-stat='Home']"),
+        ('Road', "td[@data-stat='Road']"),
+        ('E', "td[@data-stat='E']"),
+        ('W', "td[@data-stat='W']"),
+        ('A', "td[@data-stat='A']"),
+        ('C', "td[@data-stat='C']"),
+        ('SE', "td[@data-stat='SE']"),
+        ('NW', "td[@data-stat='NW']"),
+        ('P', "td[@data-stat='P']"),
+        ('SW', "td[@data-stat='SW']"),
+        ('Pre', "td[@data-stat='Pre']"),
+        ('Post', "td[@data-stat='Post']"),
+        ('≤3', "td[@data-stat='3']"),
+        ('≥10', "td[@data-stat='10']"),
+        ('Oct', "td[@data-stat='Oct']"),
+        ('Nov', "td[@data-stat='Nov']"),
+        ('Dec', "td[@data-stat='Dec']"),
+        ('Jan', "td[@data-stat='Jan']"),
+        ('Feb', "td[@data-stat='Feb']"),
+        ('Mar', "td[@data-stat='Mar']"),
+        ('Apr', "td[@data-stat='Apr']"),
+    ]
+
+
+class TeamvsTeamRow(Row):
+  def __init__(self, html):
+    self.html = html
+
+  # TODO: create a method that returns a list of the teams depending on the year.
+  def get_teams(self, league):
+    pass
+
+  @property
+  def columns(self):
+    return [
+        ('Rk', "td[@data-stat='ranker']"),
+        ('Team', "td[@data-stat='team_name']"),
+        ('ATL', "td[@data-stat='ATL']"),
+        ('BOS', "td[@data-stat='BOS']"),
+        ('BRK', "td[@data-stat='BRK']"),
+        ('CHI', "td[@data-stat='CHI']"),
+        ('CHO', "td[@data-stat='CHO']"),
+        ('CLE', "td[@data-stat='CLE']"),
+        ('DAL', "td[@data-stat='DAL']"),
+        ('DEN', "td[@data-stat='DEN']"),
+        ('DET', "td[@data-stat='DET']"),
+        ('GSW', "td[@data-stat='GSW']"),
+        ('HOU', "td[@data-stat='HOU']"),
+        ('IND', "td[@data-stat='IND']"),
+        ('LAC', "td[@data-stat='LAC']"),
+        ('LAL', "td[@data-stat='LAL']"),
+        ('MEM', "td[@data-stat='MEM']"),
+        ('MIA', "td[@data-stat='MIA']"),
+        ('MIL', "td[@data-stat='MIL']"),
+        ('MIN', "td[@data-stat='MIN']"),
+        ('NOP', "td[@data-stat='NOP']"),
+        ('NYK', "td[@data-stat='NYK']"),
+        ('OKC', "td[@data-stat='OKC']"),
+        ('ORL', "td[@data-stat='ORL']"),
+        ('PHI', "td[@data-stat='PHI']"),
+        ('PHO', "td[@data-stat='PHO']"),
+        ('POR', "td[@data-stat='POR']"),
+        ('SAC', "td[@data-stat='SAC']"),
+        ('SAS', "td[@data-stat='SAS']"),
+        ('TOR', "td[@data-stat='TOR']"),
+        ('UTA', "td[@data-stat='UTA']"),
+        ('WAS', "td[@data-stat='WAS']"),
+    ]

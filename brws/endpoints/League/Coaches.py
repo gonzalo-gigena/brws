@@ -3,20 +3,11 @@ import pandas as pd
 from brws.endpoints.League.Rows import CoachesRow
 from brws.endpoints.League.Tables import LeaguesTables
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponseSingleTable
 
 
-class CoachesResponse(RawHtmlResponsev2):
-  def process_data(self, **kwargs):
-    rows = []
-    table_id = kwargs['table']
-    table_element = self._find_elements(self._table_query(table_id))[0]
-
-    trs = table_element.xpath(self._rows_query())
-    for tr in trs:
-      rows.append(CoachesRow(tr).to_dict())
-
-    return pd.DataFrame(data=rows)
+class CoachesResponse(RawHtmlResponseSingleTable):
+  rowClass = CoachesRow
 
 
 class Coaches(Endpoint):

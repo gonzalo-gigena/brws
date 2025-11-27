@@ -3,10 +3,10 @@ import pandas as pd
 from brws.endpoints.Team.Rows import FranchiseRow
 from brws.endpoints.Team.Tables import TeamFranchisesTables
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponse
 
 
-class FranchiseResponse(RawHtmlResponsev2):
+class FranchiseResponse(RawHtmlResponse):
   def process_data(self, **kwargs):
     rows = []
     tables = kwargs['tables']

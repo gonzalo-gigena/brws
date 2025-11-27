@@ -2,10 +2,10 @@ import pandas as pd
 
 from brws.endpoints.Team.Rows import IndexRow
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponse
 
 
-class IndexResponse(RawHtmlResponsev2):
+class IndexResponse(RawHtmlResponse):
   def process_data(self, **kwargs):
     rows = []
     table_id = kwargs['table']

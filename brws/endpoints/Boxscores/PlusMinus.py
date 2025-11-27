@@ -7,7 +7,8 @@ class PlusMinusResponse(RawHtmlResponse):
   def process_data(self, **kwargs):
     data = {}
     try:
-      table_element = self._find_elements('table', {'id': 'pbp'})
+      query = ''
+      table_element = self._find_elements(query)
       data = table_element
     except AttributeError as e:
       print(e)

@@ -5,6 +5,8 @@ from brws.library.rawHtmlResponse import RawHtmlResponse
 from brws.library.to_dataframe import convert_to_df
 from brws.library.utils import get_reference
 
+# TODO update to match the other endppints
+
 
 class DraftResponse(RawHtmlResponse):
   def process_data(self, **kwargs):

@@ -2,10 +2,10 @@ import pandas as pd
 
 from brws.endpoints.Playoffs.Tables import SummaryTables
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponse
 
 
-class SummaryResponse(RawHtmlResponsev2):
+class SummaryResponse(RawHtmlResponse):
   def __get_series(self, table_element):
     data = pd.DataFrame(columns=['Game Reference', 'Series'])
     trs = table_element.xpath(self._exclude_rows_query([]))

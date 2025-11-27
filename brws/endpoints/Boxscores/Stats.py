@@ -2,16 +2,11 @@ import pandas as pd
 
 from brws.endpoints.Boxscores.Rows import AdvancedBoxScoreRow, BasicBoxScoreRow
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponse
 from brws.library.utils import data_from_table_name
 
-"""
-Depending on the season the game was played the amount of tables varies
-for instance in the first nba season the four factors table does not exist
-"""
 
-
-class StatsResponse(RawHtmlResponsev2):
+class StatsResponse(RawHtmlResponse):
   @property
   def game_reference(self):
     return self._endpoint.split('.')[0].split('/')[-1]

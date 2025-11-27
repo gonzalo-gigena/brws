@@ -57,11 +57,10 @@ class HTTP:
   def _load_request(self) -> str:
     return self._storage.get(self._url)
 
-  def _send_request(self, save: bool) -> None:
-    if save:
+  def _send_request(self, load: bool, save: bool) -> None:
+    content = self._load_request() if load else None
+    if not content:
       content = self._get_request(save)
-    else:
-      content = self._load_request()
     self._response = self._response_cls(content=content, endpoint=self._endpoint)
 
   def process_raw_html(self) -> None:
@@ -72,7 +71,8 @@ class HTTP:
 
   def get_request(self, **kwargs: Any) -> None:
     process: bool = kwargs.get('process', False)
+    load: bool = kwargs.get('load', True)
     save: bool = kwargs.get('save', True)
-    self._send_request(save)
+    self._send_request(load, save)
     if process:
       self.process_raw_html()

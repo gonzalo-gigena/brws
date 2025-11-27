@@ -2,10 +2,10 @@ import pandas as pd
 
 from brws.endpoints.Boxscores.Rows import ShotCharRow
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponse
 
 
-class ShotChartResponse(RawHtmlResponsev2):
+class ShotChartResponse(RawHtmlResponse):
   def process_data(self, **kwargs):
     rows = []
 

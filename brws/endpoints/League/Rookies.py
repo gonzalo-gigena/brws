@@ -1,28 +1,16 @@
-import pandas as pd
-
 from brws.endpoints.League.Rows import RookiesRow
 from brws.endpoints.League.Tables import RookiesTables
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponseSingleTable
 
 ROOKIES_TABLE_ID_TO_URL = {
-    RookiesTables.CAREER.value: 'rookies-career-stats',
-    RookiesTables.ROOKIE_SEASON.value: 'rookies-season-stats',
+    RookiesTables.CAREER: 'rookies-career-stats',
+    RookiesTables.ROOKIE_SEASON: 'rookies-season-stats',
 }
 
 
-class RookiesResponse(RawHtmlResponsev2):
-  def process_data(self, **kwargs):
-    rows = []
-    table_id = kwargs['table']
-
-    table_element = self._find_elements(self._table_query(table_id))[0]
-    trs = table_element.xpath(self._exclude_rows_query())
-    for tr in trs:
-      rows.append(RookiesRow(tr).to_dict())
-      break
-
-    return pd.DataFrame(data=rows)
+class RookiesResponse(RawHtmlResponseSingleTable):
+  rowClass = RookiesRow
 
 
 class Rookies(Endpoint):

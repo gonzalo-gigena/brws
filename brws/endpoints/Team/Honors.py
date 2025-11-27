@@ -3,16 +3,15 @@ import pandas as pd
 from brws.endpoints.Team.Rows import HonorsRow
 from brws.endpoints.Team.Tables import HonorsTable
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponse
 
-# TODO:There is an issue with enums having multiple same values
 HONORS_TABLE_ID_TO_URL = {
     HonorsTable.ALL_STAR: 'all_star',
     HonorsTable.HALL_OF_FAME: 'hof',
 }
 
 
-class HonorsResponse(RawHtmlResponsev2):
+class HonorsResponse(RawHtmlResponse):
   def process_data(self, **kwargs):
     rows = []
     table_id = kwargs['table']

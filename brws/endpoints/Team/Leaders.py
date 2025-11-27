@@ -2,7 +2,7 @@ import pandas as pd
 
 from brws.endpoints.Team.Tables import LeadersTable
 from brws.library.endpoint import Endpoint
-from brws.library.rawHtmlResponse import RawHtmlResponsev2
+from brws.library.rawHtmlResponse import RawHtmlResponse
 from brws.library.Row import LeadersRow
 
 # TODO:There is an issue with enums having multiple same values
@@ -12,7 +12,7 @@ LEADERS_TABLE_ID_TO_URL = {
 }
 
 
-class LeadersResponse(RawHtmlResponsev2):
+class LeadersResponse(RawHtmlResponse):
   def process_data(self, **kwargs):
     table_id = kwargs['table']
     div_element = self._find_elements(f"//div[@id='{table_id}']")[0]
