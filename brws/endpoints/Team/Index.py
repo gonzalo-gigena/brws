@@ -1,6 +1,7 @@
 import pandas as pd
 
 from brws.endpoints.Team.Rows import IndexRow
+from brws.endpoints.types_ import Team
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponse
 
@@ -18,7 +19,7 @@ class IndexResponse(RawHtmlResponse):
 
 
 class Index(Endpoint):
-  def __init__(self, team, **kwargs):
+  def __init__(self, team: Team, **kwargs):
     self._check_team(team)
 
     super().__init__(

@@ -1,6 +1,7 @@
-import pandas as pd
+from typing import List
 
 from brws.endpoints.Player.Tables import PlayersTable
+from brws.endpoints.types_ import PlayerReference
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponseMultiTable
 
@@ -11,7 +12,7 @@ class SummaryResponse(RawHtmlResponseMultiTable):
 
 
 class Summary(Endpoint):
-  def __init__(self, player_reference, tables=None, **kwargs):
+  def __init__(self, player_reference: PlayerReference, tables: List[PlayersTable] | None = None, **kwargs):
     self._check_tables(tables, PlayersTable)
 
     super().__init__(

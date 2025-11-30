@@ -1,4 +1,5 @@
 from brws.endpoints.Team.Tables import TeamTables
+from brws.endpoints.types_ import Team
 from brws.library.constants import REMOVE_DEFAULT
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponse
@@ -29,7 +30,7 @@ class DraftResponse(RawHtmlResponse):
 
 
 class Draft(Endpoint):
-  def __init__(self, team, **kwargs):
+  def __init__(self, team: Team, **kwargs):
     self._check_team(team)
 
     super().__init__(

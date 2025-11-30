@@ -1,9 +1,10 @@
 from brws.endpoints.Team.Tables import TeamTables, TeamYByYStatsTables, YByYStatsTypes
+from brws.endpoints.types_ import Team
 from brws.library.endpoint import Endpoint
 
 
 class YByYStats(Endpoint):
-  def __init__(self, team, table, stats_type, **kwargs):
+  def __init__(self, team: Team, table: TeamYByYStatsTables, stats_type: YByYStatsTypes, **kwargs):
     self._check_team(team)
     self._check_table(table, TeamYByYStatsTables)
     self._check_type(stats_type, table, YByYStatsTypes)

@@ -1,4 +1,6 @@
 from brws.endpoints.League.Tables import PlayerStatsTables
+from brws.endpoints.types_ import Leagues
+from brws.library.constants import SEASON_END_YEAR
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponseMultiTable
 
@@ -20,7 +22,7 @@ class PlayerStatsReponse(RawHtmlResponseMultiTable):
 
 
 class PlayerStats(Endpoint):
-  def __init__(self, league, season_end_year, table_id, **kwargs):
+  def __init__(self, league: Leagues, table_id: PlayerStatsTables, season_end_year: int = SEASON_END_YEAR, **kwargs):
     self._check_league(league, season_end_year)
     self._check_table(table_id, PlayerStatsTables)
 

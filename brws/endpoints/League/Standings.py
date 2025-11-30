@@ -1,3 +1,5 @@
+from typing import List
+
 from brws.endpoints.League.Rows import (
   EasternConferenceRow,
   EasternDivisionRow,
@@ -7,6 +9,8 @@ from brws.endpoints.League.Rows import (
   WestDivisionRow,
 )
 from brws.endpoints.League.Tables import StandingsTables
+from brws.endpoints.types_ import Leagues
+from brws.library.constants import SEASON_END_YEAR
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponseMultiTable
 
@@ -23,7 +27,12 @@ class StandingsResponse(RawHtmlResponseMultiTable):
 
 
 class Standings(Endpoint):
-  def __init__(self, league, season_end_year, tables=None, **kwargs):
+  def __init__(
+          self,
+          league: Leagues,
+          season_end_year: int = SEASON_END_YEAR,
+          tables: List[StandingsTables] | None = None,
+          **kwargs):
     self._check_league(league, season_end_year)
     self._check_tables(tables, StandingsTables)
 

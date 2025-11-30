@@ -18,7 +18,7 @@ class ByDateResponse(RawHtmlResponse):
 
 
 class ByDate(Endpoint):
-  def __init__(self, day, month, year, **kwargs):
+  def __init__(self, day: int, month: int, year: int, **kwargs):
     self._check_date(day, month, year)
 
     super().__init__(

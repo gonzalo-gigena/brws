@@ -1,5 +1,10 @@
+from typing import Optional, Type
+
 import lxml.html
 import pandas as pd
+
+from brws.endpoints.types_ import Table
+from brws.library.Row import Row
 
 
 class RawHtmlResponse:
@@ -38,8 +43,9 @@ class RawHtmlResponse:
 
 class RawHtmlResponseSingleTable(RawHtmlResponse):
   """
-  Sublass needs to define ROW in order to function
+  Subclass needs to define rowClass as a Row class in order to function
   """
+  rowClass: Optional[Type[Row]] = None
 
   def process_data(self, **kwargs):
     rows = []
@@ -55,8 +61,9 @@ class RawHtmlResponseSingleTable(RawHtmlResponse):
 
 class RawHtmlResponseMultiTable(RawHtmlResponse):
   """
-  Sublass needs to define TABLE_IDS_TO_ROW in order to function
+  Subclass needs to define rowClasses as a dictionary of Table values to Row classes in order to function
   """
+  rowClasses: dict[Table, Type[Row]] = {}
 
   def process_data(self, **kwargs):
     print('hola')

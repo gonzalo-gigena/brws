@@ -1,9 +1,13 @@
-from typing import Type
+from typing import Type, TypeAlias
 
 from brws.library.base_enum import CustomEnum
 
 Table = CustomEnum
 Tables = Type[CustomEnum]
+
+GameReference: TypeAlias = str
+PlayerReference: TypeAlias = str
+CoachReference: TypeAlias = str
 
 
 class Leagues(CustomEnum):

@@ -1,6 +1,8 @@
 import pandas as pd
 
 from brws.endpoints.Playoffs.Tables import PlayoffsTables
+from brws.endpoints.types_ import Leagues
+from brws.library.constants import SEASON_END_YEAR
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponse
 from brws.library.Row import LeadersRow
@@ -20,7 +22,7 @@ class LeadersResponse(RawHtmlResponse):
 
 
 class Leaders(Endpoint):
-  def __init__(self, league, season_end_year, **kwargs):
+  def __init__(self, league: Leagues, season_end_year: int = SEASON_END_YEAR, **kwargs):
     self._check_league(league, season_end_year)
 
     super().__init__(

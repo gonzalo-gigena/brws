@@ -1,3 +1,4 @@
+from brws.endpoints.types_ import GameReference
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponse
 
@@ -15,7 +16,7 @@ class PBPResponse(RawHtmlResponse):
 
 
 class PBP(Endpoint):
-  def __init__(self, game_reference, **kwargs):
+  def __init__(self, game_reference: GameReference, **kwargs):
     super().__init__(
         f'boxscores/pbp/{game_reference}.html',
         kwargs.get('output', self._calling_directory()),

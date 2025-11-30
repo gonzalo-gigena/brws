@@ -1,3 +1,5 @@
+from datetime import datetime
+
 REMOVE_DEFAULT = [
     ('tr', {'class': 'thead'}),
     ('tr', {'class': 'over_header'}),
@@ -6,4 +8,8 @@ REMOVE_DEFAULT = [
     ('tfoot', None),
 ]
 
-CURRENT_SEASON_END = 2026
+SEASON_END_YEAR = datetime.now().year if datetime.now().month <= 9 else datetime.now().year + 1
+
+STORAGE_DIRECTORY = './storage'
+
+SLEEP_TIME = 70

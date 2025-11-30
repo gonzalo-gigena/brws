@@ -1,6 +1,7 @@
 import pandas as pd
 
 from brws.endpoints.Boxscores.Rows import AdvancedBoxScoreRow, BasicBoxScoreRow
+from brws.endpoints.types_ import GameReference
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponse
 from brws.library.utils import data_from_table_name
@@ -60,7 +61,7 @@ class StatsResponse(RawHtmlResponse):
 
 
 class Stats(Endpoint):
-  def __init__(self, game_reference, **kwargs):
+  def __init__(self, game_reference: GameReference, **kwargs):
     super().__init__(
         f'boxscores/{game_reference}.html',
         kwargs.get('output', self._calling_directory()),

@@ -2,6 +2,7 @@ import pandas as pd
 
 from brws.endpoints.Team.Rows import HonorsRow
 from brws.endpoints.Team.Tables import HonorsTable
+from brws.endpoints.types_ import Team
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponse
 
@@ -25,7 +26,7 @@ class HonorsResponse(RawHtmlResponse):
 
 
 class Honors(Endpoint):
-  def __init__(self, team, table_id, **kwargs):
+  def __init__(self, team: Team, table_id: HonorsTable, **kwargs):
     self._check_team(team)
     self._check_table(table_id, HonorsTable)
 

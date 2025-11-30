@@ -1,4 +1,5 @@
 from brws.endpoints.Team.Tables import PeopleTables
+from brws.endpoints.types_ import Team
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponse
 from brws.library.utils import get_reference
@@ -37,7 +38,7 @@ class PeopleResponse(RawHtmlResponse):
 
 
 class People(Endpoint):
-  def __init__(self, team, table_id, **kwargs):
+  def __init__(self, team: Team, table_id: PeopleTables, **kwargs):
     self._check_team(team)
     self._check_table(table_id, PeopleTables)
 

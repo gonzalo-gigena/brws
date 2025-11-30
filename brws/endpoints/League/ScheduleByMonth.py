@@ -1,4 +1,6 @@
 from brws.endpoints.League.Tables import LeaguesTables
+from brws.endpoints.types_ import Leagues
+from brws.library.constants import SEASON_END_YEAR
 from brws.library.endpoint import Endpoint
 from brws.library.rawHtmlResponse import RawHtmlResponseSingleTable
 from brws.library.Row import ScheduleRow
@@ -15,7 +17,7 @@ class ScheduleByMonthResponse(RawHtmlResponseSingleTable):
 class ScheduleByMonth(Endpoint):
   __months = []
 
-  def __init__(self, league, season_end_year, month=None, **kwargs):
+  def __init__(self, league: Leagues, season_end_year: int = SEASON_END_YEAR, month: str | None = None, **kwargs):
     self._check_league(league, season_end_year)
 
     month_suffix = f'-{month}' if month else ''
