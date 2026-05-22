@@ -1,3 +1,5 @@
+# tmux new-session -d -s training_session "micromamba run -n brws env
+# PYTHONUNBUFFERED=1 python pipeline.py > output.log 2>&1"
 import os
 from time import sleep, time
 
@@ -17,6 +19,7 @@ from utils import (
   iter_month_schedule_files,
   iter_year_leagues,
   load_schedule_from_months,
+  make_schedule_row,
   req,
 )
 
@@ -78,8 +81,8 @@ class SchedulePipeline:
     schedule = pd.DataFrame()
     for league, season, df in iter_month_schedule_files(self.schedule_dir):
       new_rows = []
-      for index in df.index:
-        game_reference = df['Game Reference'][index]
+      for _, row in df.iterrows():
+        game_reference = row['Game Reference']
         if pd.isna(game_reference):
           continue
 
@@ -87,24 +90,12 @@ class SchedulePipeline:
         series = (df_playoffs.loc[df_playoffs['Game Reference'] == game_reference, 'Series'].values[0]
                   if is_playoffs else None)
 
-        new_rows.append({
-            'League': league,
-            'Season': season,
-            'Date': df['Date'][index],
-            'Start (ET)': df['Start (ET)'][index] if 'Start (ET)' in df.columns else None,
-            'Visitor': df['Visitor'][index],
-            'Visitor PTS': int(df['Visitor PTS'][index]),
-            'Visitor Record': None,
-            'Home': df['Home'][index],
-            'Home PTS': int(df['Home PTS'][index]),
-            'Home Record': None,
-            'Game Reference': game_reference,
-            'OT': df['OT'][index],
-            'Attendance': df['Attendance'][index],
-            'Arena': df['Arena'][index],
-            'Playoffs': is_playoffs,
-            'Series': series,
-        })
+        new_rows.append(make_schedule_row(
+            league=league, season=season,
+            date=row['Date'], row=row,
+            game_reference=game_reference,
+            playoffs=is_playoffs, series=series,
+        ))
 
       schedule = pd.concat([pd.DataFrame(new_rows), schedule], ignore_index=True)
 

@@ -90,3 +90,33 @@ def load_schedule_from_months(directory=SCHEDULE_BY_MONTH_DIR, usecols=None):
     df['Season'] = season
     frames.append(df)
   return pd.concat(frames, ignore_index=True)
+
+
+def read_csv_or_empty(path, columns=None):
+  if not os.path.isfile(path):
+    return pd.DataFrame(columns=columns) if columns else pd.DataFrame()
+  return pd.read_csv(path)
+
+
+def make_schedule_row(*, league, season, date, row, game_reference,
+                      scores=None, playoffs=False, series=None):
+  visitor_record = scores[0] if scores else None
+  home_record = scores[1] if scores else None
+  return {
+      'League': league,
+      'Season': season,
+      'Date': date,
+      'Start (ET)': row['Start (ET)'] if 'Start (ET)' in row else None,
+      'Visitor': row['Visitor'],
+      'Visitor PTS': int(row['Visitor PTS']),
+      'Visitor Record': visitor_record,
+      'Home': row['Home'],
+      'Home PTS': int(row['Home PTS']),
+      'Home Record': home_record,
+      'Game Reference': game_reference,
+      'OT': row['OT'],
+      'Attendance': row['Attendance'],
+      'Arena': row['Arena'],
+      'Playoffs': playoffs,
+      'Series': series,
+  }
