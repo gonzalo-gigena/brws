@@ -3,7 +3,15 @@ from time import sleep
 
 import pandas as pd
 
-from brws.library.constants import SLEEP_TIME, STORAGE_DIRECTORY
+from brws.library.constants import (
+  FIRST_SEASON_YEAR,
+  SEASON_END_YEAR,
+  SLEEP_TIME,
+  STORAGE_DIRECTORY,
+)
+from brws.library.utils import data_from_file_name, get_leagues
+
+SCHEDULE_BY_MONTH_DIR = './schedule_by_month'
 
 
 def req(num_request):
@@ -44,11 +52,7 @@ def fetched():
   return games
 
 
-def calculate_time():
-  df = pd.read_csv('./schedule.csv')
-  filtered = df[df['Game Reference'].notna()]
-  num_of_games = len(filtered)
-
+def calculate_time(num_of_games):
   fetched_games = len(fetched())
 
   print(f'Total number of games {num_of_games}')
@@ -60,3 +64,29 @@ def calculate_time():
   minutes = int((seconds % 3600) // 60)
   seconds = int(seconds % 60)
   print(f'Time -> {hours}:{minutes}:{seconds}')
+
+
+def iter_year_leagues(start_year=FIRST_SEASON_YEAR, end_year=SEASON_END_YEAR):
+  for year in range(start_year, end_year + 1):
+    for league in get_leagues(year):
+      yield year, league
+
+
+def iter_month_schedule_files(directory=SCHEDULE_BY_MONTH_DIR, usecols=None):
+  for file in os.listdir(directory):
+    league, season = data_from_file_name(file)
+    df = pd.read_csv(os.path.join(directory, file), usecols=usecols)
+    yield league, season, df
+
+
+def load_schedule_from_months(directory=SCHEDULE_BY_MONTH_DIR, usecols=None):
+  frames = []
+  for league, season, df in iter_month_schedule_files(directory, usecols=usecols):
+    if 'Game Reference' in df.columns:
+      df = df[df['Game Reference'].notna()].copy()
+    else:
+      df = df.copy()
+    df['League'] = league
+    df['Season'] = season
+    frames.append(df)
+  return pd.concat(frames, ignore_index=True)
