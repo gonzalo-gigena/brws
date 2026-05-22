@@ -1,6 +1,6 @@
 import inspect
 import os
-from typing import Iterable, Optional
+from typing import Any, Dict, Iterable, Optional, Union
 
 import pandas as pd
 
@@ -17,8 +17,8 @@ from brws.library.utils import get_leagues
 
 class Endpoint(HTTP):
   def _check_date(self, day: int, month: int, year: int) -> None:
-    # if the date is invalid, raises an exception
-    date = pd.to_datetime(f'{year}-{month}-{day}')
+    # raises if the date is invalid
+    pd.to_datetime(f'{year}-{month}-{day}')
 
   def _check_league(self, league: Leagues, year: int) -> None:
     if league not in Leagues or league not in get_leagues(year):
@@ -44,9 +44,13 @@ class Endpoint(HTTP):
       raise InvalidType(type_, table)
 
   def get_tables(self) -> Iterable[Table]:
+    if self._data is None:
+      return []
     return self._data.keys()
 
-  def get_table(self, table_name: Optional[Table] = None):
+  def get_table(
+      self, table_name: Optional[Table] = None
+  ) -> Union[pd.DataFrame, Dict[Table, pd.DataFrame], Any]:
     if not table_name:
       return self._data
     if table_name not in self._data.keys():

@@ -1,17 +1,22 @@
 def test_draft():
-    pass
+  pass
+
 
 def test_h2h():
-    pass
+  pass
+
 
 def test_index():
-    pass
+  pass
+
 
 def test_people():
-    pass
+  pass
+
 
 def test_stats():
-    pass
+  pass
+
 
 def test_yby_stats():
-    pass
+  pass

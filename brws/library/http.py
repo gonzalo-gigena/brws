@@ -1,4 +1,3 @@
-from copy import deepcopy
 from typing import Any, Dict, Optional, Type
 
 import requests
@@ -9,9 +8,11 @@ from brws.library.to_dataframe import remove_comments
 
 
 class HTTP:
-  __BASE_URL = 'https://www.basketball-reference.com/'
-  __DEFAULT_TIMEOUT = 10
-  _data: Any = None
+  _BASE_URL = 'https://www.basketball-reference.com/'
+  _DEFAULT_TIMEOUT = 10
+  _DEFAULT_USER_AGENT = (
+      'Mozilla/5.0 (compatible; brws/1.0; +https://github.com/gonzalo-gigena/brws)'
+  )
 
   def __init__(
       self,
@@ -20,7 +21,7 @@ class HTTP:
       **kwargs: Any,
   ) -> None:
     self._endpoint: str = endpoint
-    self._url: str = self.__BASE_URL + self._endpoint
+    self._url: str = self._BASE_URL + self._endpoint
     self._storage: Storage = Storage(self._endpoint.lower(), output)
     self._fetched: bool = False
     self._extract_links: Optional[str] = kwargs.get('extract_links')
@@ -28,6 +29,7 @@ class HTTP:
     self._response: Optional[RawHtmlResponse] = None
     self._table: Optional[str] = kwargs.get('table')
     self._tables: Optional[Any] = kwargs.get('tables')
+    self._data: Any = None
     self._request_options: Dict[str, Any] = self._build_request_options(
         kwargs.get('request_options')
     )
@@ -38,11 +40,16 @@ class HTTP:
   def _build_request_options(
       self, user_options: Optional[Dict[str, Any]]
   ) -> Dict[str, Any]:
-    default_options: Dict[str, Any] = {'timeout': self.__DEFAULT_TIMEOUT}
+    defaults: Dict[str, Any] = {
+        'timeout': self._DEFAULT_TIMEOUT,
+        'headers': {'User-Agent': self._DEFAULT_USER_AGENT},
+    }
     if not user_options:
-      return default_options
-    merged = deepcopy(default_options)
-    merged.update(user_options)
+      return defaults
+    merged: Dict[str, Any] = {**defaults, **user_options}
+    user_headers = user_options.get('headers')
+    if user_headers:
+      merged['headers'] = {**defaults['headers'], **user_headers}
     return merged
 
   def _get_request(self, save: bool) -> str:
@@ -54,7 +61,7 @@ class HTTP:
     self._fetched = True
     return content
 
-  def _load_request(self) -> str:
+  def _load_request(self) -> Optional[str]:
     return self._storage.get(self._url)
 
   def _send_request(self, load: bool, save: bool) -> None:
@@ -64,6 +71,8 @@ class HTTP:
     self._response = self._response_cls(content=content, endpoint=self._endpoint)
 
   def process_raw_html(self) -> None:
+    if self._response is None:
+      raise RuntimeError('process_raw_html called before _send_request')
     # depending on the type of endpoint either table or tables is None
     self._data = self._response.process_data(
         table=self._table, tables=self._tables, extract_links=self._extract_links
