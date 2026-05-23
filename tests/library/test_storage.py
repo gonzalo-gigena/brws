@@ -5,7 +5,6 @@ import pytest
 from brws.library.errors import EmptyContent
 from brws.library.storage import Storage
 
-
 URL = 'http://example.com/x'
 
 

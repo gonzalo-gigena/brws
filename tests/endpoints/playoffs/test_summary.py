@@ -6,7 +6,6 @@ from brws.endpoints.Playoffs.Tables import SummaryTables
 from brws.endpoints.types_ import Leagues
 from brws.library.errors import InvalidLeague
 
-
 BAA = Leagues.BASKETBALL_ASSOCIATION_OF_AMERICA
 NBA = Leagues.NATIONAL_BASKETBALL_ASSOCIATION
 
