@@ -9,7 +9,7 @@ jobs:
   player_stats:
     uses: ./.github/workflows/workflow_template.yml
     with:
-      file_path: update_player_stats.py
+      task: player_stats
     secrets:
       token: ${{ secrets.GH_PAT }}
       email: ${{ secrets.GH_EMAIL }}

@@ -9,7 +9,7 @@ jobs:
   schedule_and_boxscores:
     uses: ./.github/workflows/workflow_template.yml
     with:
-      file_path: update_schedule_and_boxscores.py
+      task: schedule_and_boxscores
     secrets:
       token: ${{ secrets.GH_PAT }}
       email: ${{ secrets.GH_EMAIL }}

@@ -1,6 +1,8 @@
 """Daily delta updates for the './nba' CSV repository."""
 
+import argparse
 import os
+import sys
 
 import pandas as pd
 import requests
@@ -191,5 +193,33 @@ class NbaRepoUpdater:
     self.update_player_stats()
 
 
+# Maps a CLI task name to the corresponding NbaRepoUpdater method. Each
+# GitHub Actions workflow invokes exactly one of these, which keeps the
+# per-run request count bounded and lets us stagger them in cron.
+TASKS = {
+    'schedule_and_boxscores': NbaRepoUpdater.update_schedule_and_boxscores,
+    'shot_chart': NbaRepoUpdater.update_shot_chart,
+    'player_stats': NbaRepoUpdater.update_player_stats,
+    'all': NbaRepoUpdater.run,
+}
+
+
+def _parse_args(argv):
+  parser = argparse.ArgumentParser(description=__doc__)
+  parser.add_argument(
+      'task',
+      nargs='?',
+      default='all',
+      choices=sorted(TASKS),
+      help='Which update to run (default: all).',
+  )
+  return parser.parse_args(argv)
+
+
+def main(argv=None):
+  args = _parse_args(argv)
+  TASKS[args.task](NbaRepoUpdater())
+
+
 if __name__ == '__main__':
-  NbaRepoUpdater().run()
+  main(sys.argv[1:])

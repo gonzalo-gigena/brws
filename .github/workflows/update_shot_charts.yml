@@ -2,12 +2,14 @@ name: Update NBA Shot Charts
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "15 11 * * *"
 
 jobs:
   shot-chart:
     uses: ./.github/workflows/workflow_template.yml
     with:
-      file_path: update_shot_chart.py
+      task: shot_chart
     secrets:
       token: ${{ secrets.GH_PAT }}
       email: ${{ secrets.GH_EMAIL }}

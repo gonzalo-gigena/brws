@@ -3,9 +3,12 @@ name: Workflow Template
 on:
   workflow_call:
     inputs:
-      file_path:
+      task:
         required: true
         type: string
+        description: >-
+          Which updater.py task to run
+          (schedule_and_boxscores, shot_chart, player_stats, or all).
     secrets:
       token:
         required: true
@@ -41,7 +44,7 @@ jobs:
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
       
     - name: Run update script
-      run: python3 ${{ inputs.file_path }}
+      run: python3 updater.py ${{ inputs.task }}
       
     - name: Get yesterday's date
       id: date
